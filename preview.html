@@ -11,6 +11,10 @@ var w = parseInt(p.get('w') || '1440', 10), h = parseInt(p.get('h') || '900', 10
 var f = document.getElementById('f');
 f.style.width = w + 'px'; f.style.height = h + 'px';
 f.style.borderRadius = w < 500 ? '26px' : '12px';
-f.src = './index.html?t=' + Date.now() + (p.get('panel') ? '&panel=' + encodeURIComponent(p.get('panel')) : '');
+var src = './index.html?t=' + Date.now();
+['panel', 'sec', 'still'].forEach(function (k) {
+  if (p.get(k)) src += '&' + k + '=' + encodeURIComponent(p.get(k));
+});
+f.src = src;
 </script>
 </body></html>
