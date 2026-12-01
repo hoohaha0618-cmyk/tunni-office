@@ -355,13 +355,13 @@ input,textarea,select{font-family:inherit;color:inherit}
 
 /* 음성 입력 (🎤) */
 .memoWrap{position:relative}
-.memoWrap .memoIn{padding-right:74px}
-.micBtn{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 9px;
+.memoWrap .memoIn{padding-right:88px}
+.micWrap{position:absolute;right:8px;bottom:8px;z-index:2;display:flex;align-items:center;gap:4px}
+.micBtn{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 9px;
   border-radius:999px;background:#F2F7F3;border:1px solid rgba(47,107,74,.22);color:#2F6B4A;
   box-shadow:0 1px 2px rgba(24,34,30,.06);transition:background .16s,box-shadow .16s,color .16s;cursor:pointer}
 .micBtn .mi{font-size:12.6px;line-height:1;filter:saturate(.9)}
 .micBtn .lbl{display:none;font-size:9.2px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
-.micBtn .lng{font-size:8px;font-weight:900;letter-spacing:.02em;color:#8A998F;line-height:1;transform:translateY(1px)}
 .micBtn:hover{background:#E6F3E9}
 .micBtn:active{transform:scale(.96)}
 .micBtn.na{opacity:.6;border-style:dashed}
@@ -369,7 +369,10 @@ input,textarea,select{font-family:inherit;color:inherit}
   padding-right:11px;animation:micPulse 1.5s infinite}
 .micBtn.on .mi{animation:micBlink 1.5s infinite}
 .micBtn.on .lbl{display:inline}
-.micBtn.on .lng{color:#CFE9D8}
+.lngBtn{height:30px;min-width:27px;padding:0 6px;border-radius:999px;background:#fff;border:1px solid rgba(47,107,74,.18);
+  color:#8A998F;font-size:8.4px;font-weight:900;letter-spacing:.02em;cursor:pointer;box-shadow:0 1px 2px rgba(24,34,30,.04)}
+.lngBtn:hover{background:#F2F7F3;color:#2F6B4A}
+.micWrap.on .lngBtn{display:none}
 .memoIn.listening{border-color:rgba(47,107,74,.55);box-shadow:0 0 0 3px rgba(47,107,74,.12)}
 @keyframes micPulse{0%{box-shadow:0 0 0 0 rgba(47,107,74,.42)}65%{box-shadow:0 0 0 8px rgba(47,107,74,0)}100%{box-shadow:0 0 0 0 rgba(47,107,74,0)}}
 @keyframes micBlink{0%,100%{opacity:1}50%{opacity:.55}}
@@ -1922,6 +1925,7 @@ var TVV = (function () {
   var lang = 'ko-KR';
   var sess = null;
   var notifyFn = null;
+  var langBtns = [];
 
   function notify(msg, icon) {
     if (notifyFn) { try { notifyFn(msg, icon || '🎤'); return; } catch (e) { } }
@@ -1970,13 +1974,15 @@ var TVV = (function () {
       if (s.btn) {
         s.btn.classList.toggle('on', !!on);
         s.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (s.btn.__bar) s.btn.__bar.classList.toggle('on', !!on);
       }
       if (s.ta) s.ta.classList.toggle('listening', !!on);
     } catch (e) { }
   }
   function paintLang() {
-    var all = document.querySelectorAll('.micBtn .lng');
-    for (var i = 0; i < all.length; i++) all[i].textContent = langLabel();
+    for (var i = 0; i < langBtns.length; i++) {
+      if (langBtns[i]) langBtns[i].textContent = langLabel();
+    }
   }
 
   /* ---------------- 문장 조립 ---------------- */
@@ -2087,34 +2093,16 @@ var TVV = (function () {
   }
   function stopAll() { if (sess) stop(sess); }
 
-  function toggleLang(btn) {
+  function toggleLang() {
     if (sess) stop(sess);
     lang = lang === 'ko-KR' ? 'en-US' : 'ko-KR';
     paintLang();
-    notify(lang === 'ko-KR' ? '음성 언어 · <b>한국어</b> (길게 누르면 English)' : '음성 언어 · <b>English</b> (길게 누르면 한국어)', '🌐');
+    notify(lang === 'ko-KR' ? '음성 언어 · <b>한국어</b>' : '음성 언어 · <b>English</b>', '🌐');
   }
 
   /* ---------------- 버튼 부착 ---------------- */
   function bind(btn, ta) {
-    var lp = null;
-    function clearLp() { if (lp !== null) { clearTimeout(lp); lp = null; } }
-
-    if (btn.addEventListener) {
-      btn.addEventListener('pointerdown', function () {
-        clearLp();
-        lp = setTimeout(function () {
-          lp = null;
-          btn.__tvSuppress = true;
-          toggleLang(btn);
-        }, 520);
-      });
-      btn.addEventListener('pointerup', clearLp);
-      btn.addEventListener('pointerleave', clearLp);
-      btn.addEventListener('pointercancel', clearLp);
-      btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    }
     btn.addEventListener('click', function () {
-      if (btn.__tvSuppress) { btn.__tvSuppress = false; return; }
       if (sess && sess.btn === btn) { stop(sess); return; }
       if (!sttOk()) { notify(why(), '🎤'); return; }
       start(btn, ta);
@@ -2133,14 +2121,30 @@ var TVV = (function () {
       ta.parentNode.insertBefore(wrap, ta);
       wrap.appendChild(ta);
 
+      var bar = document.createElement('div');
+      bar.className = 'micWrap';
+      wrap.appendChild(bar);
+
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'micBtn' + (sttOk() ? '' : ' na');
       btn.setAttribute('aria-label', '음성으로 입력');
       btn.setAttribute('aria-pressed', 'false');
-      btn.setAttribute('title', '눌러서 말하면 글로 적힙니다 · 길게 누르면 한/영 전환');
-      btn.innerHTML = '<span class="mi">🎤</span><span class="lbl">듣는 중</span><span class="lng">' + langLabel() + '</span>';
-      wrap.appendChild(btn);
+      btn.setAttribute('title', '눌러서 말하면 글로 적힙니다');
+      btn.innerHTML = '<span class="mi">🎤</span><span class="lbl">듣는 중</span>';
+      bar.appendChild(btn);
+
+      var lngBtn = document.createElement('button');
+      lngBtn.type = 'button';
+      lngBtn.className = 'lngBtn';
+      lngBtn.setAttribute('aria-label', '음성 언어 바꾸기');
+      lngBtn.setAttribute('title', '한국어 / English 전환');
+      lngBtn.textContent = langLabel();
+      lngBtn.onclick = function () { toggleLang(); };
+      bar.appendChild(lngBtn);
+      langBtns.push(lngBtn);
+
+      btn.__bar = bar;
       bind(btn, ta);
     }
   }
