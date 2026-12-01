@@ -2009,9 +2009,9 @@ var TVV = (function () {
     run(s);
   }
 
-  function run(s) {
+  function run(s, restart) {
     var SR = getSR();
-    if (!SR) { end(s, why()); return; }
+    if (!SR) { end(s, restart ? '' : why()); return; }
     var rec;
     try { rec = new SR(); } catch (e) { end(s, why()); return; }
     rec.lang = lang;
@@ -2023,13 +2023,13 @@ var TVV = (function () {
     rec.onstart = function () { setOn(s, true); };
 
     rec.onresult = function (ev) {
-      var fin = '', inter = '';
+      var inter = '';
       for (var i = ev.resultIndex; i < ev.results.length; i++) {
         var r = ev.results[i];
         var t = r[0] ? r[0].transcript : '';
-        if (r.isFinal) fin += t; else inter += t;
+        if (r.isFinal) s.said = glue(s.said, t);
+        else inter += t;
       }
-      if (fin) s.said = glue(s.said, fin);
       setOn(s, true);
       write(s, inter);
     };
@@ -2057,10 +2057,10 @@ var TVV = (function () {
       s.tried++;
       if (s.tried > 120) { end(s); return; }
       clearTimeout(s.timer);
-      s.timer = setTimeout(function () { if (s.want) run(s); }, 160);
+      s.timer = setTimeout(function () { if (s.want) run(s, true); }, 160);
     };
 
-    try { rec.start(); } catch (e) { end(s, errMsg('start')); }
+    try { rec.start(); } catch (e) { end(s, restart ? '' : errMsg('start')); }
   }
 
   function stop(s) {
