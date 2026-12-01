@@ -2566,12 +2566,12 @@ var TVE = window.TVE || {};
       line(P(16.35, y1, 0), P(16.35, y1, H), 'rgba(216,180,99,.9)', 2.4);
       line(P(18.75, y1, 0), P(18.75, y1, H), 'rgba(216,180,99,.9)', 2.4);
       /* 워룸 사인 · 배분 보드 (유리벽 상단) */
-      var sxp0 = x0 + 0.35, sxp1 = x1 - 0.35, zy0 = H + 0.1, zy1 = H + 0.8;
+      var sxp0 = x0 + 2.1, sxp1 = x1 - 2.1, zy0 = H + 0.14, zy1 = H + 0.76;
       var q3 = [P(sxp0, y1 + 0.05, zy0), P(sxp1, y1 + 0.05, zy0), P(sxp1, y1 + 0.05, zy1), P(sxp0, y1 + 0.05, zy1)];
-      poly(q3, '#0A121C');
-      poly(q3, null, 'rgba(227,194,116,.8)', 1.6);
+      poly(q3, '#0B1520');
+      poly(q3, null, 'rgba(235,208,138,.95)', 2);
       planeY(sxp0, sxp1, y1 + 0.04, zy0, zy1, function (w, h) {
-        ctx.fillStyle = '#0A121C'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#0B1520'; ctx.fillRect(0, 0, w, h);
         ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
         ctx.fillStyle = '#F5DFA6';
         ctx.font = '900 ' + (h * 0.46).toFixed(3) + 'px ' + FONT;
@@ -2585,7 +2585,14 @@ var TVE = window.TVE || {};
         ctx.fillText('40 / 30 / 30', w * 0.975, h * 0.52);
       });
       /* 실링 LED 바 */
-      line(P(x0 + 0.2, y0 + 0.05, H + 0.15), P(x1 - 0.2, y0 + 0.05, H + 0.15), 'rgba(90,190,240,.35)', 2);
+      line(P(x0 + 0.3, y0 + 0.05, H + 0.15), P(x1 - 0.3, y0 + 0.05, H + 0.15), 'rgba(120,210,255,.55)', 2.4);
+      /* 내부 LED 띠 — 회의 테이블 위 */
+      var cl = P(x0 + 1.2, (y0 + y1) / 2, H - 0.05), cr = P(x1 - 1.2, (y0 + y1) / 2, H - 0.05);
+      line(cl, cr, 'rgba(190,230,255,.5)', 3);
+      var cg = ctx.createRadialGradient((cl.x + cr.x) / 2, (cl.y + cr.y) / 2, 1, (cl.x + cr.x) / 2, (cl.y + cr.y) / 2, 120 * s);
+      cg.addColorStop(0, 'rgba(150,215,255,.28)'); cg.addColorStop(1, 'rgba(150,215,255,0)');
+      ctx.fillStyle = cg;
+      ctx.beginPath(); ctx.ellipse((cl.x + cr.x) / 2, (cl.y + cr.y) / 2, 120 * s, 52 * s, 0, 0, Math.PI * 2); ctx.fill();
     });
   }
 
@@ -2892,7 +2899,7 @@ var TVE = window.TVE || {};
     poly([c0, c1, c2, c3], '#0A0F16'); poly([c0, c1, c2, c3], null, 'rgba(216,180,99,.5)', 1.2);
     line(P(14.6, 1.1, 0), P(14.6, 1.1, 4.6), 'rgba(216,180,99,.5)', 1.6);
     line(P(19.4, 1.1, 0), P(19.4, 1.1, 4.6), 'rgba(216,180,99,.5)', 1.6);
-    var sg = P(12.4, 0, 5.3);
+    var sg = P(10.4, 0, 5.3);
     ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '900 ' + Math.max(10, 10.4 * cam.s / .55).toFixed(1) + 'px ' + SERIF;
     ctx.fillStyle = '#F5DFA6';
