@@ -1,0 +1,16 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>TUNNI OFFICE — preview</title>
+<style>
+html,body{margin:0;height:100%;background:#1b211d;display:grid;place-items:center;overflow:hidden}
+iframe{border:0;background:#fff;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+</style></head><body>
+<iframe id="f"></iframe>
+<script>
+var p = new URLSearchParams(location.search);
+var w = parseInt(p.get('w') || '1440', 10), h = parseInt(p.get('h') || '900', 10);
+var f = document.getElementById('f');
+f.style.width = w + 'px'; f.style.height = h + 'px';
+f.style.borderRadius = w < 500 ? '26px' : '12px';
+f.src = './index.html?t=' + Date.now() + (p.get('panel') ? '&panel=' + encodeURIComponent(p.get('panel')) : '');
+</script>
+</body></html>
