@@ -2010,9 +2010,9 @@ var TVE = window.TVE || {};
   }
   function ledBack(w, h) {
     var g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, '#081420'); g.addColorStop(.5, '#050B12'); g.addColorStop(1, '#0A1622');
+    g.addColorStop(0, '#0D2637'); g.addColorStop(.5, '#071320'); g.addColorStop(1, '#102C40');
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(120,190,220,.055)';
+    ctx.fillStyle = 'rgba(140,205,235,.09)';
     for (var yy = 0; yy < h; yy += 0.15) ctx.fillRect(0, yy, w, 0.022);
   }
 
@@ -2079,14 +2079,14 @@ var TVE = window.TVE || {};
       for (var c = 0; c < cols; c++) {
         if (MAP_MASK[r].charAt(c) !== '#') continue;
         var rr = rnd(r * 31 + c * 7);
-        ctx.fillStyle = rr > 0.86 ? 'rgba(47,207,139,.55)' : rr > 0.78 ? 'rgba(255,95,95,.42)' : 'rgba(96,150,180,.32)';
+        ctx.fillStyle = rr > 0.86 ? 'rgba(47,225,150,.85)' : rr > 0.76 ? 'rgba(255,90,90,.7)' : 'rgba(115,180,215,.5)';
         ctx.fillRect(c * cw, top + r * ch, cw * 0.92, ch * 0.9);
       }
     }
     /* heat blobs */
-    [[0.14, 0.42, 'rgba(47,207,139,.5)'], [0.30, 0.62, 'rgba(255,95,95,.42)'],
-     [0.55, 0.44, 'rgba(47,207,139,.55)'], [0.72, 0.40, 'rgba(255,95,95,.45)'],
-     [0.64, 0.66, 'rgba(47,207,139,.4)']].forEach(function (b) {
+    [[0.14, 0.42, 'rgba(47,225,150,.8)'], [0.30, 0.62, 'rgba(255,90,90,.7)'],
+     [0.55, 0.44, 'rgba(47,225,150,.85)'], [0.72, 0.40, 'rgba(255,90,90,.75)'],
+     [0.64, 0.66, 'rgba(47,225,150,.65)']].forEach(function (b) {
       var g = ctx.createRadialGradient(b[0] * w, top + b[1] * h * 0.8, 0.05, b[0] * w, top + b[1] * h * 0.8, h * 0.22);
       g.addColorStop(0, b[2]); g.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g;
@@ -2217,7 +2217,7 @@ var TVE = window.TVE || {};
     ctx.fillStyle = '#0B1017';
     ctx.fillRect(a.x - .6, a.y - hpx - .6, (b.x - a.x) + 1.2, hpx + 1.2);
     var g = ctx.createLinearGradient(a.x, a.y - hpx, b.x, a.y);
-    g.addColorStop(0, '#12455F'); g.addColorStop(.5, '#0C2C3E'); g.addColorStop(1, '#071924');
+    g.addColorStop(0, '#1C6E92'); g.addColorStop(.5, '#11455C'); g.addColorStop(1, '#08222F');
     ctx.fillStyle = g;
     ctx.fillRect(a.x + 1, a.y - hpx + 1, (b.x - a.x) - 2, hpx - 2);
     if (kind === 'book') {
@@ -3153,7 +3153,7 @@ var TVE = window.TVE || {};
         vipSay(line);
         vipAuto.wait = 5.5 + Math.random() * 4.0;
       });
-      if (started) { vipAuto.cool = 7 + Math.random() * 7; return; }
+      if (started) { vipAuto.cool = 5 + Math.random() * 6; return; }
     }
     vipAuto.cool = 4;
   }
@@ -3282,7 +3282,7 @@ var TVE = window.TVE || {};
   /* ============================================================
      자율 이동 + 자유 토의 엔진
      ============================================================ */
-  var AGENT = {}, TALK = { active: [], idx: 0, cool: 1.6 };
+  var AGENT = {}, TALK = { active: [], idx: 0, cool: 0.9 };
   var TALK_LOG = [];
   var BUBBLE_BOXES = [];
   var BUBBLE_LAST = {};
@@ -3386,10 +3386,10 @@ var TVE = window.TVE || {};
       if (clash) continue;
       TALK.idx = (TALK.idx + tries + 1) % TALK_GROUPS.length;
       launchTalk(g);
-      TALK.cool = 1.6 + Math.random() * 2.2;
+      TALK.cool = 0.7 + Math.random() * 1.4;
       return;
     }
-    TALK.cool = 1.2;
+    TALK.cool = 0.7;
   }
   function updateTalks(dt) {
     for (var i = TALK.active.length - 1; i >= 0; i--) {
@@ -3435,7 +3435,7 @@ var TVE = window.TVE || {};
       }
       a.soloCool -= dt;
       if (a.soloCool > 0 || a.path.length) return;
-      a.solo = true; a.soloT = 0; a.place = s.place; a.soloCool = 26 + Math.random() * 26;
+      a.solo = true; a.soloT = 0; a.place = s.place; a.soloCool = 15 + Math.random() * 16;
       staffWalk(a, s.spot[0], s.spot[1], function (ag) { ag.say = s.say; ag.sayT = 4.6; ag.sayDur = 4.6; });
     });
   }
