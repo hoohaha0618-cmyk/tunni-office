@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#121A24">
+<meta name="theme-color" content="#F2F5F2">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="TUNNI CAPITAL — 이투니 대표를 위한 월스트리트 트레이딩 플로어 (주식·고배당 ETF·부동산 3본부 가상 오피스)">
 <title>📈 TUNNI CAPITAL · 이투니 대표 트레이딩 플로어</title>
 <style>
@@ -561,67 +561,65 @@ input,textarea,select{font-family:inherit;color:inherit}
   .tierTab .y{font-size:8.6px;margin-top:2px}
 }
 
-/* ================= WALL STREET CHROME (trading floor theme) ================= */
-html,body{background:#121A24}
-#topbar{--ink:#E9F0F7;--ink2:#C3D1DF;--muted:#8698AA;--line:rgba(217,180,92,.18);
-  background:linear-gradient(180deg,#1A2433,#131B26);border-bottom:1px solid rgba(217,180,92,.22);
-  box-shadow:0 1px 0 rgba(0,0,0,.4)}
-.logo{background:linear-gradient(150deg,#22303F,#101821 60%,#3A2C10);box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.10)}
+/* ================= TRADING FLOOR CHROME (light, realistic) ================= */
+html,body{background:#EDF1F5}
+#topbar{--line:rgba(30,45,60,.10);
+  background:linear-gradient(180deg,#FFFFFF,#F7F9FB);border-bottom:1px solid rgba(30,45,60,.12);
+  box-shadow:0 1px 0 rgba(255,255,255,.8)}
+.logo{background:linear-gradient(150deg,#22303F,#16212C 60%,#3A2C10);box-shadow:0 4px 14px rgba(20,40,60,.22),inset 0 1px 0 rgba(255,255,255,.14)}
 .logo:before{background:radial-gradient(circle at 74% 26%,rgba(240,200,119,.55),transparent 42%),radial-gradient(circle at 24% 78%,rgba(90,170,230,.35),transparent 46%)}
 .logo span{color:#F2D79B}
-.btxt .t1{color:#F1E8D6}
-.btxt .t1 em{color:#E8C56A}
-.btxt .t2{color:#8A9CAE}
-.chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#D7E2EE;box-shadow:none}
-.chip .dot{background:#2FCF8B;box-shadow:0 0 0 3px rgba(47,207,139,.16)}
-.chip.btn:hover{background:rgba(217,180,92,.16);border-color:rgba(217,180,92,.45);color:#F5E6C6}
-.chip .cnt{background:linear-gradient(150deg,#EFC46A,#B8862A);color:#1A1206}
-.iconbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#DCE6F0}
-.iconbtn:hover{background:rgba(217,180,92,.16)}
-#stage{background:radial-gradient(120% 90% at 18% -8%,#1B2635 0%,#141C27 40%,#0E141C 100%)}
-#stage:after{background:radial-gradient(120% 100% at 50% 48%,transparent 62%,rgba(0,0,0,.26) 100%)}
-.vbtn{background:rgba(22,31,42,.86);border:1px solid rgba(217,180,92,.24);color:#E3CD9A}
-.vbtn:hover{background:rgba(40,52,68,.95)}
-#hintBar{background:rgba(20,28,38,.86);border:1px solid rgba(217,180,92,.22);color:#C7D5E2}
-#hintBar b{color:#F2C877}
-#hintBar .k{background:rgba(217,180,92,.18);color:#EBD08A}
-#directorNote{background:linear-gradient(160deg,rgba(24,34,48,.97),rgba(14,20,29,.98));border-color:rgba(217,180,92,.3)}
-#talkFeed{background:rgba(20,28,38,.9);border:1px solid rgba(217,180,92,.2)}
-#talkFeed:hover{background:rgba(28,38,50,.96)}
-#talkFeed .tx b{color:#F2C877}
-#talkFeed .tx i{color:#C7D5E2}
-#talkFeed .ck{background:rgba(255,255,255,.07);color:#8FA0B2}
-#approveBadge{background:linear-gradient(120deg,#2A2214,#1B2330 55%,#2A2214);border-color:rgba(217,180,92,.5);color:#F2E2C4;
-  box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 4px rgba(217,180,92,.10)}
-#approveBadge .k{background:rgba(255,255,255,.08);color:#B9C6D4}
-#side{--card:#1B2431;--ink:#E6EEF7;--ink2:#BAC9D8;--muted:#8698AB;--line:rgba(255,255,255,.09);
-  background:linear-gradient(180deg,#151D28,#111822);border-left:1px solid rgba(217,180,92,.18)}
-.sec{background:var(--card);border:1px solid rgba(255,255,255,.07);box-shadow:0 1px 2px rgba(0,0,0,.3)}
-.sec-h{color:#DCE6F0}
-.sec-h .mini{color:#8194A6}
-.briefRow:hover{background:rgba(217,180,92,.08)}
-.briefRow .em{background:rgba(255,255,255,.05);border:1px solid rgba(217,180,92,.18)}
-.briefRow .tx .a{color:#E6EEF7}
-.briefRow .tx .b{color:#8FA1B3}
-.staffTile:hover{background:rgba(217,180,92,.08);border-color:rgba(217,180,92,.28)}
-.staffTile .n{color:#E6EEF7}
-.staffTile .r{color:#8FA1B3}
-.staffTile .dk{color:#7A8C9E}
-.qbtn{background:#222C3A;border:1px solid rgba(217,180,92,.16)}
-.qbtn:hover{background:#2A3646;border-color:rgba(217,180,92,.4)}
-.qbtn .a{color:#E6EEF7}
-.qbtn .b{color:#8FA1B3}
-.qbtn.amber{background:linear-gradient(150deg,#3A2C16,#2A2113);border-color:rgba(217,180,92,.42)}
-#side .note{color:#7E90A2}
-.vipcard{background:linear-gradient(145deg,#152232 0%,#0F1822 46%,#2A2210 100%)}
-#mobileTabs{background:rgba(18,26,36,.96);border-top:1px solid rgba(217,180,92,.2)}
-.mtab{color:#8194A6}
-.mtab.on{color:#F2C877;background:rgba(217,180,92,.14)}
-.mchip{background:rgba(217,180,92,.16);color:#F2C877;border-color:rgba(217,180,92,.35)}
-.mqCard{background:rgba(24,32,44,.96);border:1px solid rgba(217,180,92,.22);color:#E6EEF7}
-.mqCard .s{color:#8FA1B3}
-.mqCard.rec{background:linear-gradient(160deg,#2E2413,#182130);border-color:rgba(217,180,92,.45)}
-#side::-webkit-scrollbar-thumb{background:rgba(217,180,92,.24)}
+.btxt .t1{color:#1B2A23}
+.btxt .t1 em{color:#B07A22}
+.btxt .t2{color:#7C8B85}
+.chip{background:#fff;border:1px solid rgba(30,45,60,.12);color:#41504A;box-shadow:0 1px 2px rgba(30,45,60,.05)}
+.chip .dot{background:#1F9D6B;box-shadow:0 0 0 3px rgba(31,157,107,.14)}
+.chip.btn:hover{background:#FFF8EC;border-color:rgba(192,138,46,.4)}
+.chip .cnt{background:linear-gradient(150deg,#E0B96A,#B0821F);color:#fff}
+.iconbtn{background:#fff;border:1px solid rgba(30,45,60,.12);color:#41504A}
+.iconbtn:hover{background:#FFF8EC}
+#stage{background:radial-gradient(120% 90% at 18% -8%,#FFFFFF 0%,#F4F8FB 38%,#E4EBF2 100%)}
+#stage:after{background:radial-gradient(120% 100% at 50% 48%,transparent 62%,rgba(40,60,80,.16) 100%)}
+.vbtn{background:rgba(255,255,255,.92);border:1px solid rgba(30,45,60,.12);color:#41504A}
+.vbtn:hover{background:#FFF8EC}
+#hintBar{background:rgba(255,255,255,.9);border:1px solid rgba(30,45,60,.10);color:#41504A}
+#hintBar b{color:#B07A22}
+#hintBar .k{background:#F6EBD6;color:#8A6420}
+#directorNote{background:linear-gradient(160deg,rgba(30,44,38,.96),rgba(20,30,26,.97));border-color:rgba(240,200,119,.3)}
+#talkFeed{background:rgba(255,255,255,.94);border:1px solid rgba(30,45,60,.10)}
+#talkFeed:hover{background:#fff}
+#talkFeed .tx b{color:#2C6047}
+#talkFeed .tx i{color:#41504A}
+#talkFeed .ck{background:#EEF3F6;color:#7C8B85}
+#approveBadge{background:linear-gradient(120deg,#FFF6E4,#FFFFFF 55%,#FFF3DF);border-color:rgba(192,138,46,.45);color:#4E3A25}
+#approveBadge .k{background:#F3ECDF;color:#8B7C6C}
+#side{--card:#FFFFFF;--ink:#1C2420;--ink2:#41504A;--muted:#7C8B85;--line:rgba(30,45,60,.10);
+  background:linear-gradient(180deg,#FAFCFD,#F1F5F8);border-left:1px solid rgba(30,45,60,.10)}
+.sec{background:var(--card);border:1px solid rgba(30,45,60,.09);box-shadow:0 1px 2px rgba(30,45,60,.04)}
+.sec-h{color:#41504A}
+.sec-h .mini{color:#7C8B85}
+.briefRow:hover{background:#FFF9EE}
+.briefRow .em{background:#F4F7F4;border:1px solid rgba(60,90,70,.10)}
+.briefRow .tx .a{color:#1C2420}
+.briefRow .tx .b{color:#7C8B85}
+.staffTile:hover{background:#FFF9EE;border-color:rgba(192,138,46,.25)}
+.staffTile .n{color:#1C2420}
+.staffTile .r{color:#7C8B85}
+.staffTile .dk{color:#8FA096}
+.qbtn{background:#F8FAF7;border:1px solid rgba(60,90,70,.10)}
+.qbtn:hover{background:#FFF8EA;border-color:rgba(192,138,46,.35)}
+.qbtn .a{color:#1C2420}
+.qbtn .b{color:#7C8B85}
+.qbtn.amber{background:linear-gradient(150deg,#FCEED7,#F8E1BE);border-color:rgba(192,138,46,.32)}
+.vipcard{background:linear-gradient(145deg,#1E2C25 0%,#18241E 46%,#3A3018 100%)}
+#mobileTabs{background:rgba(255,255,255,.96);border-top:1px solid rgba(30,45,60,.10)}
+.mtab{color:#87978F}
+.mtab.on{color:#B07A22;background:#FBF2E0}
+.mchip{background:#FBF2E0;color:#8A6420;border-color:rgba(192,138,46,.3)}
+.mqCard{background:rgba(255,255,255,.96);border:1px solid rgba(30,45,60,.10);color:#26332C}
+.mqCard .s{color:#7C8B85}
+.mqCard.rec{background:linear-gradient(160deg,#FFF6E6,#FFFFFF);border-color:rgba(192,138,46,.4)}
+#side::-webkit-scrollbar-thumb{background:rgba(70,95,80,.2)}
 
 </style>
 </head>
@@ -1911,22 +1909,22 @@ var TVE = window.TVE || {};
 
   /* ---------- palette : Wall Street trading floor (navy · charcoal · walnut · brass) ---------- */
   var C = {
-    floor: '#333B47', floor2: '#2A313B', plank: 'rgba(255,255,255,.05)',
-    top: '#3E4652', right: '#262D37', front: '#181D25',
-    wall: '#1A2431', glass: 'rgba(146,196,230,.13)', glassEdge: 'rgba(206,170,92,.55)',
-    steel: '#0D1117', steel2: '#1A2029',
-    green: '#2FCF8B', green2: '#45DE9C', green3: '#8DF0C4', moss: '#1B7A55',
-    amber: '#D9A441', amber2: '#F2C877', cream: '#F2EBDC',
-    oak: '#5A3B24', oak2: '#3E2717', stone: '#2E3540', ink: '#0B0E14',
-    up: '#2FCF8B', down: '#FF5F5F', brass: '#D9B45C', brass2: '#F5DFA6', brassDk: '#8A6A2A',
-    walnut: '#6B4A2E', walnut2: '#4A3119', walnutDk: '#26170D',
-    screen: '#070C13', red: '#FF6B6B'
+    floor: '#EFE9DC', floor2: '#E3DACA', plank: 'rgba(140,112,80,.11)',
+    top: '#F6F2E8', right: '#D3C9B4', front: '#B7AC94',
+    wall: '#F4F2EB', glass: 'rgba(206,232,238,.30)', glassEdge: 'rgba(70,84,96,.40)',
+    steel: '#39404A', steel2: '#525A65',
+    green: '#1F9D6B', green2: '#2FAE7A', green3: '#8CCFAE', moss: '#2C6B4F',
+    amber: '#C08A2E', amber2: '#DFAF5F', cream: '#FFFDF8',
+    oak: '#C9A472', oak2: '#A9825A', stone: '#F0EBE1', ink: '#22303A',
+    up: '#1C9E6A', down: '#D1483F', brass: '#C08A2E', brass2: '#E3BF7A', brassDk: '#8A6A2A',
+    walnut: '#8C6238', walnut2: '#6B4A2A', walnutDk: '#4A3218',
+    screen: '#0B1620', red: '#D1483F'
   };
   var MAT = {
-    deskTop: '#6B4A2E', deskRight: '#452D18', deskFront: '#2B1C0E',
-    steelTop: '#3E4652', steelRight: '#262D37', steelFront: '#151A21',
-    leather: '#43312A', leatherLit: '#6A5040', leatherDk: '#2A1E17',
-    planter: '#31281C', planter2: '#1B150C'
+    deskTop: '#C9A472', deskRight: '#A9825A', deskFront: '#8A6844',
+    steelTop: '#E8EBEE', steelRight: '#B9C2CA', steelFront: '#97A2AC',
+    leather: '#6C7876', leatherLit: '#8C9895', leatherDk: '#4E5754',
+    planter: '#EDE7DA', planter2: '#D5CDBB'
   };
 
   /* ---------- projection ---------- */
@@ -1966,9 +1964,9 @@ var TVE = window.TVE || {};
   }
   function shadowEllipse(x, y, rx, ry, alpha) {
     var p = P(x, y, 0);
-    ctx.save(); ctx.globalAlpha = alpha == null ? 0.3 : alpha;
+    ctx.save(); ctx.globalAlpha = (alpha == null ? 0.3 : alpha) * 0.55;
     ctx.beginPath(); ctx.ellipse(p.x, p.y, rx * TW * cam.s, ry * TW * cam.s * 0.5, 0, 0, Math.PI * 2);
-    ctx.fillStyle = '#05080C'; ctx.filter = 'blur(3px)'; ctx.fill(); ctx.filter = 'none'; ctx.restore();
+    ctx.fillStyle = '#6B5A44'; ctx.filter = 'blur(5px)'; ctx.fill(); ctx.filter = 'none'; ctx.restore();
   }
   /* 바닥 위 조명 풀 — 데스크·스크린 주변을 밝혀 가독성을 살린다 */
   function lightPool(x, y, r, col, alpha) {
@@ -2263,8 +2261,8 @@ var TVE = window.TVE || {};
       var s = cam.s, R = 1.12;
       shadowEllipse(cx, cy, 1.9, 1.9, 0.42);
       /* 스톤 베이스 */
-      rect3(cx - R - 0.25, cy - R - 0.25, (R + 0.25) * 2, (R + 0.25) * 2, 0, 0.42, '#2A303A', '#1B2028', '#12161C', 'rgba(200,162,74,.4)');
-      rect3(cx - R, cy - R, R * 2, R * 2, 0.42, 0.5, '#141A22', '#0C1016', '#080B10', 'rgba(200,162,74,.55)');
+      rect3(cx - R - 0.25, cy - R - 0.25, (R + 0.25) * 2, (R + 0.25) * 2, 0, 0.42, '#E2DCCE', '#C6BEAE', '#ADA393', 'rgba(120,110,95,.3)');
+      rect3(cx - R, cy - R, R * 2, R * 2, 0.42, 0.5, '#DFE3E8', '#B4BCC6', '#98A2AC', 'rgba(120,110,95,.3)');
       /* LED 바디 */
       rect3(cx - R, cy - R, R * 2, R * 2, 0.92, 4.0, '#0A121C', '#070C13', '#05090E', 'rgba(200,162,74,.35)');
       /* 두 면의 시세 패널 */
@@ -2428,7 +2426,7 @@ var TVE = window.TVE || {};
     prop(x + w / 2, y, function () {
       var s = cam.s;
       shadowEllipse(x + w / 2, y + 0.45, w * 0.58, 0.6, 0.34);
-      rect3(x, y, w, 0.9, 0, 1.05, '#2A1B0F', '#1A1108', '#120B05', 'rgba(200,162,74,.35)');
+      rect3(x, y, w, 0.9, 0, 1.05, '#C9A472', '#A9825A', '#8A6844', 'rgba(200,162,74,.35)');
       line(P(x + 0.08, y + 0.02, 1.06), P(x + w - 0.08, y + 0.02, 1.06), 'rgba(235,208,138,.55)', 1.4);
       /* 에스프레소 머신 */
       rect3(x + 0.2, y + 0.12, 1.15, 0.6, 1.05, 0.62, '#8C9199', '#4A5058', '#2C323A', 'rgba(0,0,0,.4)');
@@ -2503,11 +2501,11 @@ var TVE = window.TVE || {};
     for (var i = 0; i <= steps; i++) {
       var t = i / steps;
       var mx = a[0] + (b[0] - a[0]) * t, my = a[1] + (b[1] - a[1]) * t;
-      line(P(mx, my, 0.06), P(mx, my, h), 'rgba(200,162,74,.22)', 0.9);
+      line(P(mx, my, 0.06), P(mx, my, h), 'rgba(90,104,118,.2)', 0.9);
     }
     /* 유리 반사 */
     var r0 = P(a[0], a[1], h * 0.9), r1 = P(b[0], b[1], h * 0.55);
-    line(r0, r1, 'rgba(255,255,255,.10)', 3);
+    line(r0, r1, 'rgba(255,255,255,.55)', 3);
   }
 
   /* ---------------- WAR ROOM : 자산배분 전략실 ---------------- */
@@ -2516,10 +2514,10 @@ var TVE = window.TVE || {};
       var s = cam.s, H = 3.3;
       /* 바닥 카펫 */
       var q = [P(x0 + 0.06, y0 + 0.06), P(x1 - 0.06, y0 + 0.06), P(x1 - 0.06, y1 - 0.06), P(x0 + 0.06, y1 - 0.06)];
-      poly(q, 'rgba(44,68,100,.96)');
-      poly(q, null, 'rgba(200,162,74,.28)', 1.2);
+      poly(q, 'rgba(228,238,246,.96)');
+      poly(q, null, 'rgba(120,140,160,.32)', 1.2);
       var q2 = [P(x0 + 0.5, y0 + 0.4), P(x1 - 0.5, y0 + 0.4), P(x1 - 0.5, y1 - 0.4), P(x0 + 0.5, y1 - 0.4)];
-      poly(q2, null, 'rgba(200,162,74,.16)', 1);
+      poly(q2, null, 'rgba(120,140,160,.22)', 1);
       /* 마켓 맵 스크린 */
       screenFrameY(x0 + 0.9, x1 - 0.9, y0 + 0.1, 1.15, 3.15, 'rgba(200,162,74,.7)');
       planeY(x0 + 0.94, x1 - 0.94, y0 + 0.09, 1.19, 3.11, function (w, h) { paintMarketMap(w, h); });
@@ -2563,13 +2561,13 @@ var TVE = window.TVE || {};
       glassSeg([x0, y1], [16.35, y1], H);
       glassSeg([18.75, y1], [x1, y1], H);
       /* 문 프레임 */
-      line(P(16.35, y1, 0), P(16.35, y1, H), 'rgba(216,180,99,.9)', 2.4);
-      line(P(18.75, y1, 0), P(18.75, y1, H), 'rgba(216,180,99,.9)', 2.4);
+      line(P(16.35, y1, 0), P(16.35, y1, H), 'rgba(80,94,108,.85)', 2.4);
+      line(P(18.75, y1, 0), P(18.75, y1, H), 'rgba(80,94,108,.85)', 2.4);
       /* 워룸 사인 · 배분 보드 (유리벽 상단) */
       var sxp0 = x0 + 2.1, sxp1 = x1 - 2.1, zy0 = H + 0.14, zy1 = H + 0.76;
       var q3 = [P(sxp0, y1 + 0.05, zy0), P(sxp1, y1 + 0.05, zy0), P(sxp1, y1 + 0.05, zy1), P(sxp0, y1 + 0.05, zy1)];
-      poly(q3, '#0B1520');
-      poly(q3, null, 'rgba(235,208,138,.95)', 2);
+      poly(q3, '#152230');
+      poly(q3, null, 'rgba(203,214,224,.85)', 2);
       planeY(sxp0, sxp1, y1 + 0.04, zy0, zy1, function (w, h) {
         ctx.fillStyle = '#0B1520'; ctx.fillRect(0, 0, w, h);
         ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -2601,7 +2599,7 @@ var TVE = window.TVE || {};
     prop(x + w / 2, y, function () {
       var s = cam.s;
       shadowEllipse(x + w / 2, y + 0.4, w * 0.6, 0.6, 0.34);
-      rect3(x, y, w, 0.85, 0, 1.02, '#2A1B0F', '#1A1108', '#120B05', 'rgba(200,162,74,.4)');
+      rect3(x, y, w, 0.85, 0, 1.02, '#C9A472', '#A9825A', '#8A6844', 'rgba(200,162,74,.4)');
       rect3(x + 0.15, y + 0.08, w * 0.5, 0.5, 1.02, 0.4, '#20262F', '#141920', '#0C1016');
       var p = P(x + w / 2, y + 0.3, 1.55);
       ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -2651,7 +2649,7 @@ var TVE = window.TVE || {};
     deskChair(5.0, 1.72);
     /* 월넛 크레덴자 */
     prop(1.15, 1.28, function () {
-      rect3(1.15, 1.0, 1.9, 0.55, 0, 2.6, '#2E1D11', '#1C120A', '#120B06', 'rgba(200,162,74,.3)');
+      rect3(1.15, 1.0, 1.9, 0.55, 0, 2.6, '#C9A472', '#A9825A', '#8A6844', 'rgba(200,162,74,.3)');
       for (var i = 0; i < 4; i++) {
         line(P(1.2, 1.0, 0.3 + i * 0.58), P(3.0, 1.0, 0.3 + i * 0.58), 'rgba(235,208,138,.22)', 1);
       }
@@ -2701,7 +2699,7 @@ var TVE = window.TVE || {};
       }
     });
     prop(9.3, 19.2, function () {
-      rect3(9.3, 19.2, 0.7, 2.0, 0, 2.5, '#241609', '#150D05', '#0E0803', 'rgba(200,162,74,.3)');
+      rect3(9.3, 19.2, 0.7, 2.0, 0, 2.5, '#C9A472', '#A9825A', '#8A6844', 'rgba(200,162,74,.3)');
       for (var r = 0; r < 4; r++) {
         line(P(9.35, 19.3 + r * 0.48, 0.4), P(9.95, 19.3 + r * 0.48, 0.4), 'rgba(235,208,138,.18)', 1);
       }
@@ -2733,7 +2731,7 @@ var TVE = window.TVE || {};
     });
     warTable(26.2, 3.0, 5.0, [27.0, 28.7, 30.4]);
     prop(32.2, 3.2, function () {
-      rect3(32.2, 2.2, 0.7, 2.2, 0, 2.2, '#241609', '#150D05', '#0E0803', 'rgba(200,162,74,.3)');
+      rect3(32.2, 2.2, 0.7, 2.2, 0, 2.2, '#C9A472', '#A9825A', '#8A6844', 'rgba(200,162,74,.3)');
       for (var i = 0; i < 3; i++) {
         var p = P(32.55, 2.5 + i * 0.6, 1.4);
         ctx.fillStyle = ['#2FCF8B', '#C8A24A', '#4C7E9F'][i];
@@ -2757,7 +2755,7 @@ var TVE = window.TVE || {};
     boardY(24.2, 29.6, 17.78, 2.35, 4.35, 'SEOUL · GYEONGGI LIVE MAP', '문래자이 19.5억 · 금정 산본11 6.3억', '#9FD3F0', true);
     warTable(25.2, 20.4, 6.2, [26.2, 28.0, 29.8]);
     prop(23.9, 19.2, function () {
-      rect3(23.9, 19.2, 0.7, 2.0, 0, 2.3, '#241609', '#150D05', '#0E0803', 'rgba(200,162,74,.3)');
+      rect3(23.9, 19.2, 0.7, 2.0, 0, 2.3, '#C9A472', '#A9825A', '#8A6844', 'rgba(200,162,74,.3)');
       for (var i = 0; i < 3; i++) {
         var p = P(24.25, 19.6 + i * 0.6, 1.1);
         ctx.fillStyle = '#2A303A'; ctx.fillRect(p.x - 5 * cam.s / .55, p.y - 5, 10 * cam.s / .55, 9 * cam.s / .55);
@@ -2817,23 +2815,23 @@ var TVE = window.TVE || {};
 
   function drawBackdrop() {
     var g0 = ctx.createLinearGradient(0, 0, W * 0.6, H);
-    g0.addColorStop(0, 'rgba(12,19,30,.96)');
-    g0.addColorStop(.42, 'rgba(15,22,34,.9)');
-    g0.addColorStop(1, 'rgba(10,14,22,.98)');
+    g0.addColorStop(0, '#F2F7FB');
+    g0.addColorStop(.42, '#E4ECF4');
+    g0.addColorStop(1, '#D3DEE9');
     ctx.fillStyle = g0; ctx.fillRect(0, 0, W, H);
-    /* 시티 라이트 보케 */
+    /* 창밖 도시의 은은한 빛 */
     for (var i = 0; i < 14; i++) {
       var x = W * (0.02 + i * 0.075), y = H * (0.05 + (i % 4) * 0.06);
-      var r = 60 + (i % 5) * 32;
+      var r = 70 + (i % 5) * 36;
       var g = ctx.createRadialGradient(x, y, 1, x, y, r);
-      g.addColorStop(0, 'rgba(60,130,190,.10)'); g.addColorStop(1, 'rgba(60,130,190,0)');
+      g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     }
     var sg = ctx.createRadialGradient(W * 0.42, H * 0.02, 10, W * 0.46, H * 0.1, W * 0.55);
-    sg.addColorStop(0, 'rgba(90,170,230,.16)'); sg.addColorStop(1, 'rgba(90,170,230,0)');
+    sg.addColorStop(0, 'rgba(255,246,225,.65)'); sg.addColorStop(1, 'rgba(255,246,225,0)');
     ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H * 0.8);
-    /* 그리드 */
-    ctx.strokeStyle = 'rgba(120,180,220,.03)'; ctx.lineWidth = 1;
+    /* 미세 그리드 */
+    ctx.strokeStyle = 'rgba(120,150,180,.06)'; ctx.lineWidth = 1;
     for (var gx = 0; gx < W; gx += 64) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
     for (var gy = 0; gy < H; gy += 64) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
   }
@@ -2843,25 +2841,25 @@ var TVE = window.TVE || {};
     var p0 = P(a[0], a[1], 0), p1 = P(b[0], b[1], 0);
     var p2 = P(b[0], b[1], wh), p3 = P(a[0], a[1], wh);
     var g = ctx.createLinearGradient(p0.x, p0.y, p2.x, p2.y);
-    g.addColorStop(0, '#202C3C');
-    g.addColorStop(.55, '#1B2534');
-    g.addColorStop(1, '#141C27');
+    g.addColorStop(0, '#FBFAF5');
+    g.addColorStop(.55, '#F4F2EB');
+    g.addColorStop(1, '#E9E6DC');
     poly([p0, p1, p2, p3], g);
     /* 상단 유리 밴드 */
     var gb = [P(a[0], a[1], 3.2), P(b[0], b[1], 3.2), P(b[0], b[1], wh - 0.25), P(a[0], a[1], wh - 0.25)];
     var gg = ctx.createLinearGradient(gb[0].x, gb[0].y, gb[2].x, gb[2].y);
-    gg.addColorStop(0, 'rgba(70,130,170,.16)'); gg.addColorStop(1, 'rgba(40,90,130,.10)');
+    gg.addColorStop(0, 'rgba(196,224,236,.55)'); gg.addColorStop(1, 'rgba(214,234,242,.42)');
     poly(gb, gg);
     /* 월넛 베이스 + 황동 라인 */
-    poly([P(a[0], a[1], 0), P(b[0], b[1], 0), P(b[0], b[1], 0.62), P(a[0], a[1], 0.62)], '#2A1B0F');
-    line(P(a[0], a[1], 0.62), P(b[0], b[1], 0.62), 'rgba(216,180,99,.55)', 1.4);
+    poly([P(a[0], a[1], 0), P(b[0], b[1], 0), P(b[0], b[1], 0.62), P(a[0], a[1], 0.62)], '#B08A5E');
+    line(P(a[0], a[1], 0.62), P(b[0], b[1], 0.62), 'rgba(120,90,55,.55)', 1.4);
     /* LED 데이터 패널 구간 */
     (opts.panels || []).forEach(function (seg) {
       var q;
       if (a[0] === b[0]) q = [P(a[0] - 0.03, seg[0], 1.0), P(a[0] - 0.03, seg[1], 1.0), P(a[0] - 0.03, seg[1], 2.95), P(a[0] - 0.03, seg[0], 2.95)];
       else q = [P(seg[0], a[1] - 0.03, 1.0), P(seg[1], a[1] - 0.03, 1.0), P(seg[1], a[1] - 0.03, 2.95), P(seg[0], a[1] - 0.03, 2.95)];
-      poly(q, 'rgba(8,14,22,.92)');
-      poly(q, null, 'rgba(200,162,74,.35)', 1);
+      poly(q, 'rgba(12,20,30,.94)');
+      poly(q, null, 'rgba(70,80,92,.45)', 1);
       var n = Math.round(Math.abs(seg[1] - seg[0]) * 6);
       for (var i = 0; i < n; i++) {
         var t = seg[0] + (i + 0.5) * (seg[1] - seg[0]) / n;
@@ -2879,11 +2877,11 @@ var TVE = window.TVE || {};
     for (var i2 = 0; i2 <= steps; i2++) {
       var t2 = i2 / steps;
       var mx = a[0] + (b[0] - a[0]) * t2, my = a[1] + (b[1] - a[1]) * t2;
-      line(P(mx, my, 0.62), P(mx, my, wh), 'rgba(200,162,74,.18)', 0.9);
+      line(P(mx, my, 0.62), P(mx, my, wh), 'rgba(90,104,118,.20)', 0.9);
     }
-    line(P(a[0], a[1], 3.2), P(b[0], b[1], 3.2), 'rgba(216,180,99,.4)', 1.4);
-    line(P(a[0], a[1], wh), P(b[0], b[1], wh), '#0A0F16', 3.4);
-    line(P(a[0], a[1], wh - 0.06), P(b[0], b[1], wh - 0.06), 'rgba(216,180,99,.35)', 1);
+    line(P(a[0], a[1], 3.2), P(b[0], b[1], 3.2), 'rgba(90,104,118,.38)', 1.4);
+    line(P(a[0], a[1], wh), P(b[0], b[1], wh), '#6E7A86', 3.2);
+    line(P(a[0], a[1], wh - 0.06), P(b[0], b[1], wh - 0.06), 'rgba(160,175,190,.5)', 1);
   }
 
   function drawWalls() {
@@ -2966,48 +2964,48 @@ var TVE = window.TVE || {};
   function drawFloor() {
     var pts = [P(0, 0), P(FLOOR.w, 0), P(FLOOR.w, FLOOR.d), P(0, FLOOR.d)];
     var g = ctx.createLinearGradient(P(0, 0).x, P(0, 0).y, P(FLOOR.w, FLOOR.d).x, P(FLOOR.w, FLOOR.d).y);
-    g.addColorStop(0, '#4C5768'); g.addColorStop(.5, '#3E4756'); g.addColorStop(1, '#2E3642');
+    g.addColorStop(0, '#F6F1E6'); g.addColorStop(.5, '#EDE6D8'); g.addColorStop(1, '#DFD6C4');
     poly(pts, g);
-    /* 대형 다크 플랭크 */
+    /* 라이트 오크 플랭크 */
     for (var x = 0; x <= FLOOR.w; x += 1.2) {
-      line(P(x, 0), P(x, FLOOR.d), 'rgba(0,0,0,.18)', .8);
+      line(P(x, 0), P(x, FLOOR.d), 'rgba(148,120,86,.13)', .8);
     }
     for (var y = 0; y <= FLOOR.d; y += 4.2) {
-      line(P(0, y), P(FLOOR.w, y), 'rgba(255,255,255,.05)', .7);
+      line(P(0, y), P(FLOOR.w, y), 'rgba(255,255,255,.35)', .7);
     }
     /* 중앙 폴리시드 스톤 */
     var ar = roomById('atrium');
     var q = [P(ar.x + .1, ar.y + .1), P(ar.x + ar.w - .1, ar.y + .1), P(ar.x + ar.w - .1, ar.y + ar.d - .1), P(ar.x + .1, ar.y + ar.d - .1)];
-    poly(q, 'rgba(44,54,70,.75)');
-    poly(q, null, 'rgba(217,180,92,.28)', 1.2);
+    poly(q, 'rgba(236,240,244,.85)');
+    poly(q, null, 'rgba(150,140,120,.22)', 1.2);
     /* 엔트런스홀 대리석 */
-    poly([P(11.2, 1.0), P(23.0, 1.0), P(23.0, 2.7), P(11.2, 2.7)], 'rgba(52,62,78,.8)');
-    poly([P(11.2, 1.0), P(23.0, 1.0), P(23.0, 2.7), P(11.2, 2.7)], null, 'rgba(217,180,92,.22)', 1);
+    poly([P(11.2, 1.0), P(23.0, 1.0), P(23.0, 2.7), P(11.2, 2.7)], 'rgba(244,246,248,.9)');
+    poly([P(11.2, 1.0), P(23.0, 1.0), P(23.0, 2.7), P(11.2, 2.7)], null, 'rgba(150,140,120,.2)', 1);
     /* 룸 존 */
     ROOMS.forEach(function (r) {
       if (r.id === 'atrium') return;
       var q2 = [P(r.x + .1, r.y + .1), P(r.x + r.w - .1, r.y + .1), P(r.x + r.w - .1, r.y + r.d - .1), P(r.x + .1, r.y + r.d - .1)];
-      poly(q2, r.id === 'ceo' ? 'rgba(108,74,44,.72)' : r.id === 'stock' ? 'rgba(54,72,100,.68)' : r.id === 'etf' ? 'rgba(52,68,84,.68)' : 'rgba(62,64,88,.68)');
-      poly(q2, null, 'rgba(227,194,116,.42)', 1.4);
+      poly(q2, r.id === 'ceo' ? 'rgba(226,206,178,.55)' : r.id === 'stock' ? 'rgba(206,220,236,.55)' : r.id === 'etf' ? 'rgba(206,226,216,.55)' : 'rgba(224,216,200,.55)');
+      poly(q2, null, 'rgba(140,120,90,.22)', 1.2);
     });
     /* 조명 풀 — 데스크·스크린 아래를 밝혀 가독성 확보 */
-    lightPool(5.0, 3.3, 3.6, 'rgba(255,196,120,.5)');
-    lightPool(5.5, 20.9, 3.8, 'rgba(120,200,255,.42)');
-    lightPool(28.6, 3.5, 3.4, 'rgba(255,206,130,.42)');
-    lightPool(28.2, 20.9, 3.6, 'rgba(140,190,255,.40)');
-    lightPool(17.3, 4.7, 4.4, 'rgba(150,200,255,.40)');
-    lightPool(17.2, 12.4, 4.8, 'rgba(110,190,240,.44)');
-    lightPool(13.2, 14.9, 2.4, 'rgba(120,195,245,.4)');
-    lightPool(21.3, 9.4, 2.2, 'rgba(255,200,130,.4)');
+    lightPool(5.0, 3.3, 3.6, 'rgba(255,244,220,.55)');
+    lightPool(5.5, 20.9, 3.8, 'rgba(255,250,235,.5)');
+    lightPool(28.6, 3.5, 3.4, 'rgba(255,246,225,.5)');
+    lightPool(28.2, 20.9, 3.6, 'rgba(255,250,235,.5)');
+    lightPool(17.3, 4.7, 4.4, 'rgba(246,250,255,.55)');
+    lightPool(17.2, 12.4, 4.8, 'rgba(250,252,255,.6)');
+    lightPool(13.2, 14.9, 2.4, 'rgba(248,251,255,.5)');
+    lightPool(21.3, 9.4, 2.2, 'rgba(255,248,232,.5)');
     polyslab();
   }
   function polyslab() {
     var e1 = P(0, FLOOR.d, 0), e2 = P(FLOOR.w, FLOOR.d, 0), e3 = P(FLOOR.w, FLOOR.d, -0.6), e4 = P(0, FLOOR.d, -0.6);
-    poly([e1, e2, e3, e4], 'rgba(12,17,24,.98)');
+    poly([e1, e2, e3, e4], 'rgba(176,160,134,.98)');
     var f1 = P(FLOOR.w, 0, 0), f2 = P(FLOOR.w, FLOOR.d, 0), f3 = P(FLOOR.w, FLOOR.d, -0.6), f4 = P(FLOOR.w, 0, -0.6);
-    poly([f1, f2, f3, f4], 'rgba(9,13,19,.98)');
-    line(P(0, FLOOR.d, 0), P(FLOOR.w, FLOOR.d, 0), 'rgba(216,180,99,.45)', 1.4);
-    line(P(FLOOR.w, 0, 0), P(FLOOR.w, FLOOR.d, 0), 'rgba(216,180,99,.4)', 1.4);
+    poly([f1, f2, f3, f4], 'rgba(150,134,108,.98)');
+    line(P(0, FLOOR.d, 0), P(FLOOR.w, FLOOR.d, 0), 'rgba(255,255,255,.5)', 1.4);
+    line(P(FLOOR.w, 0, 0), P(FLOOR.w, FLOOR.d, 0), 'rgba(255,255,255,.45)', 1.4);
   }
 
   function drawPartitions() {
@@ -3024,18 +3022,18 @@ var TVE = window.TVE || {};
         var a = sg[0], b = sg[1];
         if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.05) return;
         var q = [P(a[0], a[1], 0), P(b[0], b[1], 0), P(b[0], b[1], wl.h), P(a[0], a[1], wl.h)];
-        poly(q, 'rgba(120,180,215,.07)');
-        poly(q, null, 'rgba(200,162,74,.34)', 1);
-        line(P(a[0], a[1], wl.h), P(b[0], b[1], wl.h), 'rgba(216,180,99,.8)', 1.8);
+        poly(q, 'rgba(214,236,242,.34)');
+        poly(q, null, 'rgba(90,104,118,.38)', 1);
+        line(P(a[0], a[1], wl.h), P(b[0], b[1], wl.h), 'rgba(80,94,108,.85)', 1.8);
         var len = Math.hypot(b[0] - a[0], b[1] - a[1]), steps = Math.max(1, Math.round(len / 1.4));
         for (var i = 0; i <= steps; i++) {
           var t = i / steps, mx = a[0] + (b[0] - a[0]) * t, my = a[1] + (b[1] - a[1]) * t;
-          line(P(mx, my, 0), P(mx, my, wl.h), 'rgba(200,162,74,.14)', 0.9);
+          line(P(mx, my, 0), P(mx, my, wl.h), 'rgba(90,104,118,.18)', 0.9);
         }
         /* 유리 반사광 */
-        line(P(a[0], a[1], wl.h * 0.86), P(b[0], b[1], wl.h * 0.6), 'rgba(255,255,255,.08)', 3);
+        line(P(a[0], a[1], wl.h * 0.86), P(b[0], b[1], wl.h * 0.6), 'rgba(255,255,255,.5)', 3);
         /* 문 프레임 */
-        line(P(a[0], a[1], 0), P(a[0], a[1], wl.h), 'rgba(216,180,99,.5)', 1.6);
+        line(P(a[0], a[1], 0), P(a[0], a[1], wl.h), 'rgba(90,104,118,.55)', 1.6);
       });
     });
   }
@@ -3089,17 +3087,17 @@ var TVE = window.TVE || {};
       ctx.beginPath(); ctx.ellipse(c.x, c.y, r, r * 0.55, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
       poly([P(x, y, 6.0), P(x + w, y, 6.0), P(x + w, y + d, 6.0), P(x, y + d, 6.0)],
-        'rgba(232,242,255,.22)', 'rgba(232,242,255,.55)', 1);
+        'rgba(255,255,255,.75)', 'rgba(210,220,230,.9)', 1);
     });
   }
 
   function drawLightShaft() {
     var lg = ctx.createLinearGradient(P(17.2, 12.4, 8.6).x, P(17.2, 12.4, 8.6).y, P(17.2, 12.4, 0).x, P(17.2, 12.4, 0).y);
-    lg.addColorStop(0, 'rgba(130,200,245,.16)'); lg.addColorStop(1, 'rgba(130,200,245,0)');
+    lg.addColorStop(0, 'rgba(255,250,235,.30)'); lg.addColorStop(1, 'rgba(255,250,235,0)');
     poly([P(14.2, 9.6, 8.6), P(20.2, 9.6, 8.6), P(21.4, 15.6, 0), P(13.0, 15.6, 0)], lg);
     /* 워룸 · 데스크 위 웜 라이트 */
     var wg = ctx.createLinearGradient(P(17.3, 4.8, 7.2).x, P(17.3, 4.8, 7.2).y, P(17.3, 4.8, 0).x, P(17.3, 4.8, 0).y);
-    wg.addColorStop(0, 'rgba(255,206,130,.14)'); wg.addColorStop(1, 'rgba(255,206,130,0)');
+    wg.addColorStop(0, 'rgba(255,248,232,.26)'); wg.addColorStop(1, 'rgba(255,248,232,0)');
     poly([P(13.4, 3.4, 7.2), P(21.2, 3.4, 7.2), P(21.9, 6.4, 0), P(12.9, 6.4, 0)], wg);
   }
 
@@ -4628,7 +4626,7 @@ var TVE = window.TVE || {};
 
     var b = TVS.briefing();
     $('briefList').innerHTML = b.map(function (x) {
-      var chg = x.up == null ? '' : '<span class="chg" style="color:' + (x.up ? '#4BDCA0' : '#FF8A80') + '">' + esc(x.note || '') + '</span>';
+      var chg = x.up == null ? '' : '<span class="chg" style="color:' + (x.up ? '#2C7A4F' : '#BF5340') + '">' + esc(x.note || '') + '</span>';
       return '<div class="briefRow" data-desk="' + x.id + '"><div class="em">' + x.emoji + '</div>' +
         '<div class="tx"><div class="a">' + x.name + ' ' + chg + '</div><div class="b">' + esc(x.headline) + '</div></div>' +
         statusPill(x.approval.status) + '</div>';
