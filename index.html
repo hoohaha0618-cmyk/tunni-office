@@ -2160,7 +2160,7 @@ var TVE = window.TVE || {};
   }
 
   function sofa(x, y, w, d, col) {
-    col = col || '#3C2C22';
+    col = col || '#8E9A96';
     prop(x + w / 2, y + d / 2, function () {
       shadowEllipse(x + w / 2, y + d / 2, w * 0.55, d * 0.7, 0.3);
       rect3(x, y + d * 0.55, w, d * 0.45, 0, 0.55, shade(col, 16), col, shade(col, -14), 'rgba(0,0,0,.45)');
@@ -2658,7 +2658,7 @@ var TVE = window.TVE || {};
       ctx.beginPath(); ctx.arc(o.x, o.y, 4.5 * cam.s, 0, Math.PI * 2); ctx.fillStyle = '#D8B463'; ctx.fill();
     });
     boardX(2.6, 5.2, 9.34, 2.3, 4.3, 'POSITION & APPROVAL', '결재 보드 · 실시간 시세', '#F2C877');
-    sofa(1.4, 5.55, 2.3, 0.95, '#3C2C22');
+    sofa(1.4, 5.55, 2.3, 0.95, '#8E9A96');
     prop(2.55, 4.95, function () {
       shadowEllipse(2.55, 4.95, 0.7, 0.35, 0.24);
       rect3(2.0, 4.7, 1.1, 0.55, 0, 0.4, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.3)');
@@ -2772,7 +2772,7 @@ var TVE = window.TVE || {};
     deskBank(11.9, 13.4, 2.6, 3.0);
     roundTable(15.8, 9.4, 0.6, MAT.deskTop);
     roundTable(21.4, 13.6, 0.55, MAT.deskTop);
-    sofa(11.85, 9.0, 1.75, 0.9, '#3C2C22');
+    sofa(11.85, 9.0, 1.75, 0.9, '#8E9A96');
     plant(22.4, 8.6, 0.95); plant(11.8, 12.2, 0.85); plant(22.6, 16.2, 0.95); plant(14.8, 16.6, 0.8);
     /* 플로어 로고 · 황동 인레이 */
     prop(17.0, 15.9, function () {
@@ -2906,14 +2906,14 @@ var TVE = window.TVE || {};
     ctx.fillStyle = 'rgba(70,86,100,.72)';
     ctx.fillText('GLOBAL MARKETS · PRIVATE FAMILY OFFICE', sg.x, sg.y + 12 * cam.s / .55);
     ctx.restore();
-    ctx.save(); ctx.globalAlpha = .55;
-    poly([P(0, 0), P(FLOOR.w, 0), P(FLOOR.w, 0.85), P(0, 0.85)], '#05080C');
+    ctx.save(); ctx.globalAlpha = .16;
+    poly([P(0, 0), P(FLOOR.w, 0), P(FLOOR.w, 0.85), P(0, 0.85)], '#6B5A44');
     ctx.restore();
 
     /* left wall x = 0 */
     wallPlane([0, 0], [0, FLOOR.d], wh, { panels: [[2.4, 7.4], [12.6, 16.4], [21.2, 24.6]] });
-    ctx.save(); ctx.globalAlpha = .55;
-    poly([P(0, 0), P(0, FLOOR.d), P(0.85, FLOOR.d), P(0.85, 0)], '#05080C');
+    ctx.save(); ctx.globalAlpha = .16;
+    poly([P(0, 0), P(0, FLOOR.d), P(0.85, FLOOR.d), P(0.85, 0)], '#6B5A44');
     ctx.restore();
     /* 대형 지수 보드 — 북벽 (대표실 뒤 / ETF 뒤) */
     wallBoardY(1.6, 8.2, 0.06, 3.5, 5.55, 'KOSPI · KOSDAQ LIVE',
@@ -2964,7 +2964,7 @@ var TVE = window.TVE || {};
   function drawFloor() {
     var pts = [P(0, 0), P(FLOOR.w, 0), P(FLOOR.w, FLOOR.d), P(0, FLOOR.d)];
     var g = ctx.createLinearGradient(P(0, 0).x, P(0, 0).y, P(FLOOR.w, FLOOR.d).x, P(FLOOR.w, FLOOR.d).y);
-    g.addColorStop(0, '#F6F1E6'); g.addColorStop(.5, '#EDE6D8'); g.addColorStop(1, '#DFD6C4');
+    g.addColorStop(0, '#F1EADC'); g.addColorStop(.5, '#E5DCCB'); g.addColorStop(1, '#D5CAB5');
     poly(pts, g);
     /* 라이트 오크 플랭크 */
     for (var x = 0; x <= FLOOR.w; x += 1.2) {
@@ -2985,7 +2985,7 @@ var TVE = window.TVE || {};
     ROOMS.forEach(function (r) {
       if (r.id === 'atrium') return;
       var q2 = [P(r.x + .1, r.y + .1), P(r.x + r.w - .1, r.y + .1), P(r.x + r.w - .1, r.y + r.d - .1), P(r.x + .1, r.y + r.d - .1)];
-      poly(q2, r.id === 'ceo' ? 'rgba(226,206,178,.55)' : r.id === 'stock' ? 'rgba(206,220,236,.55)' : r.id === 'etf' ? 'rgba(206,226,216,.55)' : 'rgba(224,216,200,.55)');
+      poly(q2, r.id === 'ceo' ? 'rgba(224,199,164,.62)' : r.id === 'stock' ? 'rgba(198,215,234,.62)' : r.id === 'etf' ? 'rgba(198,222,210,.62)' : 'rgba(220,210,190,.62)');
       poly(q2, null, 'rgba(140,120,90,.22)', 1.2);
     });
     /* 조명 풀 — 데스크·스크린 아래를 밝혀 가독성 확보 */
