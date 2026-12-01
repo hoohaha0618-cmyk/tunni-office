@@ -1464,7 +1464,7 @@ var TALK_GROUPS = [
   },
   {
     id: 'war-alloc', place: '🧭 WAR ROOM · 자산배분', ids: ['efchair', 'rchair', 'munger'],
-    spots: [[14.3, 3.9], [17.0, 3.9], [19.7, 3.9]],
+    spots: [[14.6, 3.85], [17.0, 3.85], [19.4, 3.85]],
     lines: [
       ['rchair', '고객 자산 40%는 월배당 인컴, 30%는 과천·광명 실물, 나머지 30%는 성장주 갑시다!'],
       ['efchair', '인컴 40%면 세후 3.9%입니다. 실물 30%는 대출 이자가 4.2%라 마이너스예요.'],
@@ -1476,7 +1476,7 @@ var TALK_GROUPS = [
   },
   {
     id: 'war-exec', place: '🧭 WAR ROOM · 집행 점검', ids: ['buffett', 'etax'],
-    spots: [[19.4, 6.27], [20.7, 6.27]],
+    spots: [[14.1, 6.35], [15.3, 6.35]],
     lines: [
       ['buffett', '방금 40/30/30 나왔지? 나는 성장 25%도 많다고 봐.'],
       ['etax', '그런데 세금 넣으면 성장주를 오래 묶어야 합니다. 유동성이 먼저예요.'],
@@ -1557,7 +1557,7 @@ var TALK_GROUPS = [
   },
   {
     id: 'war-rebalance', place: '🧭 WAR ROOM · 리밸런싱', ids: ['rchair', 'efchair'],
-    spots: [[13.9, 6.05], [15.4, 6.2]],
+    spots: [[18.6, 6.35], [19.8, 6.35]],
     lines: [
       ['rchair', '리밸런싱 창 3분 남았습니다. 인컴 비중 40%로 올릴까요?'],
       ['efchair', '올립시다. 대신 성장 25%는 손절선 -8% 걸고 들어갑니다.'],
@@ -2260,27 +2260,27 @@ var TVE = window.TVE || {};
   /* ---------------- 중앙 시세 기둥 (LED market tower) ---------------- */
   function tickerTower(cx, cy) {
     prop(cx, cy, function () {
-      var s = cam.s, R = 0.95;
+      var s = cam.s, R = 1.12;
       shadowEllipse(cx, cy, 1.9, 1.9, 0.42);
       /* 스톤 베이스 */
       rect3(cx - R - 0.25, cy - R - 0.25, (R + 0.25) * 2, (R + 0.25) * 2, 0, 0.42, '#2A303A', '#1B2028', '#12161C', 'rgba(200,162,74,.4)');
       rect3(cx - R, cy - R, R * 2, R * 2, 0.42, 0.5, '#141A22', '#0C1016', '#080B10', 'rgba(200,162,74,.55)');
       /* LED 바디 */
-      rect3(cx - R, cy - R, R * 2, R * 2, 0.92, 3.5, '#0A121C', '#070C13', '#05090E', 'rgba(200,162,74,.35)');
+      rect3(cx - R, cy - R, R * 2, R * 2, 0.92, 4.0, '#0A121C', '#070C13', '#05090E', 'rgba(200,162,74,.35)');
       /* 두 면의 시세 패널 */
-      screenFrameY(cx - R + 0.06, cx + R - 0.06, cy + R + 0.012, 1.0, 4.28, 'rgba(200,162,74,.5)');
+      screenFrameY(cx - R + 0.07, cx + R - 0.07, cy + R + 0.012, 1.0, 4.78, 'rgba(200,162,74,.55)');
       /* 황동 캡 */
-      rect3(cx - R - 0.12, cy - R - 0.12, (R + 0.12) * 2, (R + 0.12) * 2, 4.42, 0.18, '#D8B463', '#8A6A2A', '#6B5220', 'rgba(255,235,180,.5)');
-      var c = P(cx, cy, 4.86);
+      rect3(cx - R - 0.12, cy - R - 0.12, (R + 0.12) * 2, (R + 0.12) * 2, 4.92, 0.2, '#D8B463', '#8A6A2A', '#6B5220', 'rgba(255,235,180,.5)');
+      var c = P(cx, cy, 5.36);
       ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = 'rgba(242,200,119,.98)';
       ctx.font = '900 ' + Math.max(6, 6.2 * s / .55).toFixed(1) + 'px ' + FONT;
       ctx.fillText('TUNNI MARKETS', c.x, c.y);
       ctx.restore();
       /* 글로우 */
-      var gl = ctx.createRadialGradient(P(cx, cy, 4.4).x, P(cx, cy, 4.4).y, 1, P(cx, cy, 4.4).x, P(cx, cy, 4.4).y, 70 * s);
-      gl.addColorStop(0, 'rgba(90,190,240,.22)'); gl.addColorStop(1, 'rgba(90,190,240,0)');
-      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(P(cx, cy, 4.4).x, P(cx, cy, 4.4).y, 70 * s, 0, Math.PI * 2); ctx.fill();
+      var gl = ctx.createRadialGradient(P(cx, cy, 4.9).x, P(cx, cy, 4.9).y, 1, P(cx, cy, 4.9).x, P(cx, cy, 4.9).y, 80 * s);
+      gl.addColorStop(0, 'rgba(90,190,240,.26)'); gl.addColorStop(1, 'rgba(90,190,240,0)');
+      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(P(cx, cy, 4.9).x, P(cx, cy, 4.9).y, 80 * s, 0, Math.PI * 2); ctx.fill();
     });
   }
 
@@ -2462,13 +2462,13 @@ var TVE = window.TVE || {};
       var s = cam.s, H = 3.3;
       /* 바닥 카펫 */
       var q = [P(x0 + 0.06, y0 + 0.06), P(x1 - 0.06, y0 + 0.06), P(x1 - 0.06, y1 - 0.06), P(x0 + 0.06, y1 - 0.06)];
-      poly(q, 'rgba(38,58,86,.96)');
+      poly(q, 'rgba(44,68,100,.96)');
       poly(q, null, 'rgba(200,162,74,.28)', 1.2);
       var q2 = [P(x0 + 0.5, y0 + 0.4), P(x1 - 0.5, y0 + 0.4), P(x1 - 0.5, y1 - 0.4), P(x0 + 0.5, y1 - 0.4)];
       poly(q2, null, 'rgba(200,162,74,.16)', 1);
       /* 마켓 맵 스크린 */
-      screenFrameY(x0 + 0.9, x1 - 0.9, y0 + 0.1, 1.25, 3.0, 'rgba(200,162,74,.6)');
-      planeY(x0 + 0.94, x1 - 0.94, y0 + 0.09, 1.29, 2.96, function (w, h) { paintMarketMap(w, h); });
+      screenFrameY(x0 + 0.9, x1 - 0.9, y0 + 0.1, 1.15, 3.15, 'rgba(200,162,74,.7)');
+      planeY(x0 + 0.94, x1 - 0.94, y0 + 0.09, 1.19, 3.11, function (w, h) { paintMarketMap(w, h); });
       /* 회의 테이블 */
       var tx = x0 + 1.5, tw = (x1 - x0) - 3.0, ty = (y0 + y1) / 2 - 0.65;
       shadowEllipse(tx + tw / 2, ty + 0.65, tw * 0.55, 0.9, 0.4);
@@ -2497,8 +2497,8 @@ var TVE = window.TVE || {};
         line(a, b, 'rgba(216,180,99,.55)', 1.2);
         var p0 = P(lx, ty + 0.65, 3.9);
         var gl = ctx.createRadialGradient(p0.x, p0.y, 1, p0.x, p0.y, 26 * s);
-        gl.addColorStop(0, 'rgba(255,214,140,.4)'); gl.addColorStop(1, 'rgba(255,214,140,0)');
-        ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(p0.x, p0.y, 26 * s, 0, Math.PI * 2); ctx.fill();
+        gl.addColorStop(0, 'rgba(255,214,140,.62)'); gl.addColorStop(1, 'rgba(255,214,140,0)');
+        ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(p0.x, p0.y, 34 * s, 0, Math.PI * 2); ctx.fill();
         roundRect(p0.x - 9 * s, p0.y - 2 * s, 18 * s, 3.4 * s, 1.6 * s);
         ctx.fillStyle = idx === 1 ? '#F2C877' : '#D8B463'; ctx.fill();
       });
@@ -2726,7 +2726,7 @@ var TVE = window.TVE || {};
     plant(11.9, 8.4, 0.75); plant(23.0, 5.0, 0.8);
 
     /* ===== 🏛 엔트런스 · WAR ROOM ===== */
-    warRoom(12.0, 2.85, 22.6, 6.65);
+    warRoom(13.4, 2.55, 20.6, 6.85);
     receptionDesk(19.4, 1.5, 2.5);
     plant(11.6, 2.2, 0.85); plant(23.2, 2.2, 0.85); plant(23.0, 7.1, 0.8); plant(11.5, 6.9, 0.8);
     /* 안내 매트 */
@@ -3044,8 +3044,8 @@ var TVE = window.TVE || {};
     tickOff += (dt || 0) * 1.55;
     if (!TICK_ROWS3.length) { TICK_ROWS3 = tickerRows(3); TICK_ROWS2 = tickerRows(2); }
     /* 중앙 시세 기둥 */
-    planeY(16.32, 18.08, 13.37, 1.06, 4.24, function (w, h) { paintTicker(w, h, tickOff, TICK_ROWS3, 0.7); });
-    planeXx(18.09, 11.55, 13.25, 1.06, 4.24, function (w, h) { paintTicker(w, h, tickOff * 1.2, TICK_ROWS2, 0.72); });
+    planeY(16.22, 18.18, 13.53, 1.06, 4.74, function (w, h) { paintTicker(w, h, tickOff, TICK_ROWS3, 0.62); });
+    planeXx(18.33, 11.35, 13.45, 1.06, 4.74, function (w, h) { paintTicker(w, h, tickOff * 1.2, TICK_ROWS2, 0.66); });
     /* 워룸은 사인 패널로 표시 (동적 티커는 기둥·입구만) */
     /* 입구 상단 */
     planeY(14.45, 19.55, 0.02, 4.62, 5.16, function (w, h) { paintTicker(w, h, tickOff * 1.1, TICK_ROWS2, 0.8); });
@@ -4025,12 +4025,12 @@ var TVE = window.TVE || {};
     /* 🏛 엔트런스 · WAR ROOM */
     block(19.35, 1.45, 21.95, 2.45);  /* reception */
     block(12.05, 0.95, 14.55, 1.95);  /* entrance table */
-    block(11.9, 2.75, 22.7, 2.98);    /* war room north wall */
-    block(11.9, 2.75, 12.12, 6.75);   /* war room west wall */
-    block(22.48, 2.75, 22.7, 6.75);   /* war room east wall */
-    block(11.9, 6.55, 16.35, 6.78);   /* war room south wall (west of door) */
-    block(18.75, 6.55, 22.7, 6.78);   /* war room south wall (east of door) */
-    block(13.45, 4.25, 21.05, 5.65);  /* war room table */
+    block(13.3, 2.45, 20.7, 2.68);    /* war room north wall */
+    block(13.3, 2.45, 13.52, 6.95);   /* war room west wall */
+    block(20.48, 2.45, 20.7, 6.95);   /* war room east wall */
+    block(13.3, 6.75, 16.35, 6.98);   /* war room south wall (west of door) */
+    block(18.75, 6.75, 20.7, 6.98);   /* war room south wall (east of door) */
+    block(14.85, 4.0, 19.15, 5.4);    /* war room table */
   }
 
   function toCell(x, y) {
