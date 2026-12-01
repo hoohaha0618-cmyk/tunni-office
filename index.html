@@ -1580,8 +1580,10 @@ var TVS = (function () {
   }
 
   var S;
+  var RESET = false;
+  try { RESET = (typeof location !== 'undefined' && /[?&]reset=1/.test(location.search)); } catch (e) { }
   try {
-    var raw = localStorage.getItem(KEY);
+    var raw = RESET ? null : localStorage.getItem(KEY);
     S = raw ? JSON.parse(raw) : seed();
   } catch (e) { S = seed(); }
   if (!S || !S.approvals) S = seed();
