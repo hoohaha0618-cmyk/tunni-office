@@ -4657,7 +4657,7 @@ var TVE = window.TVE || {};
         '<button class="mqCard" data-q="stock"><span class="e">📈</span><span>주식 본부<span class="s">3인 토론</span></span></button>' +
         '<button class="mqCard" data-q="etf"><span class="e">💰</span><span>ETF 본부<span class="s">월배당 시뮬</span></span></button>' +
         '<button class="mqCard" data-q="re"><span class="e">🏢</span><span>부동산 본부<span class="s">4단계 평가</span></span></button>' +
-        '<button class="mqCard" data-q="atrium"><span class="e">🌿</span><span>아트리움<span class="s">크로스 토의</span></span></button>';
+        '<button class="mqCard" data-q="atrium"><span class="e">📊</span><span>트레이딩 플로어<span class="s">크로스 토의</span></span></button>';
       $('mQuick').querySelectorAll('[data-q]').forEach(function (el) {
         el.onclick = function () {
           var q = el.getAttribute('data-q');
@@ -4759,7 +4759,7 @@ var TVE = window.TVE || {};
       sub: TVS.dateLabel() + ' · ' + esc(md.tag) + ' · 3인 토론 → 대표 결재',
       body: body,
       foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함에서 3건 한 번에 보기</button>' +
-        '<button class="btn ghost" data-go="atrium">🌿 아트리움</button>',
+        '<button class="btn ghost" data-go="atrium">📊 트레이딩 플로어</button>',
       after: function () { bindApproval('stock'); bindFoot(); }
     });
   }
@@ -5074,16 +5074,16 @@ var TVE = window.TVE || {};
   }
 
   /* ============================================================
-     🌿 아트리움
+     📊 트레이딩 플로어
      ============================================================ */
   function openAtrium() {
     var log = (window.TVE && TVE.talkLog) ? TVE.talkLog() : [];
     var recent = log.slice(-6).reverse();
     var body =
-      '<div class="placeHero"><div class="em">🌿</div><div class="tx">' +
-      '<div class="k">1784 SMART ATRIUM</div>' +
-      '<div class="a">중앙 스마트 아트리움 <em>크로스 토의 · 커피 라운지</em></div>' +
-      '<div class="b">세 본부가 여기서 섞입니다. 주식 3인, ETF 3인, 부동산 3인이 수시로 짝을 바꿔 토론하고, 대표님도 커피를 들고 합류합니다.</div>' +
+      '<div class="placeHero"><div class="em">📊</div><div class="tx">' +
+      '<div class="k">TUNNI TRADING FLOOR</div>' +
+      '<div class="a">트레이딩 플로어 <em>시세 기둥 · WAR ROOM · 더 플로어 바</em></div>' +
+      '<div class="b">세 데스크가 시세 기둥 아래에서 섞입니다. 주식 3인, ETF 3인, 부동산 3인이 호가창과 전광판을 보며 짝을 바꿔 토론하고, 대표님도 커피를 들고 합류합니다.</div>' +
       '</div></div>' +
       '<div class="miniH">💬 방금 오간 이야기<span class="sp"></span><span class="x">실시간</span></div>' +
       (recent.length ? '<div class="debate">' + recent.map(function (e) {
@@ -5091,7 +5091,7 @@ var TVE = window.TVE || {};
           '<span class="st mid">' + esc((e.place || '').replace(/^[^ ]+\s/, '')) + '</span></div>' +
           '<div class="e">' + esc(e.text) + '</div></div></div>';
       }).join('') + '</div>' : '<div class="empty">직원들이 자리로 돌아가는 중입니다…</div>') +
-      '<div class="miniH">🌱 이 아트리움에서 열리는 크로스 토의</div>' +
+      '<div class="miniH">📊 이 플로어에서 열리는 크로스 토의</div>' +
       '<div class="twoCol" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
       [['🎩💼', '가치투자 vs 배당', '버핏 · 한도윤 — “배당은 회사가 좋아서 나오는 것”'],
        ['🚀📊', '성장주 vs 부동산', '캐시 우드 · 윤하늘 — 레버리지와 금리의 대화'],
@@ -5102,9 +5102,9 @@ var TVE = window.TVE || {};
       }).join('') + '</div>' +
       '<div class="note" style="margin-top:10px">화면 속 9인은 지금도 계속 걷고, 모이고, 토론합니다. 바닥을 탭하면 대표님이 그 자리로 걸어갑니다.</div>';
     show({
-      view: 'atrium', cls: 'wide', kicker: 'THE ATRIUM · CROSS DISCUSSION',
-      title: '🌿 중앙 스마트 아트리움',
-      sub: '세 본부가 만나는 곳 · 실시간 토의 로그',
+      view: 'atrium', cls: 'wide', kicker: 'THE FLOOR · CROSS DISCUSSION',
+      title: '📊 트레이딩 플로어',
+      sub: '시세 기둥 아래, 세 본부가 만나는 곳 · 실시간 토의 로그',
       body: body,
       foot: '<button class="btn green" style="flex:1" data-go="stock">📈 주식</button>' +
         '<button class="btn ghost" data-go="etf">💰 ETF</button>' +
