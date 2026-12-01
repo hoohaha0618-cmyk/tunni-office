@@ -829,15 +829,15 @@ var STAFF = [
 var FLOOR = { w: 34, d: 26 };
 var ROOMS = [
   { id: 'ceo', emoji: '👑', name: '투니 대표실', en: 'CEO Suite', x: 1, y: 1, w: 8.6, d: 6.8,
-    sub: '결재 · 보고 수신 허브', staff: null, color: '#B0791F' },
-  { id: 'stock', emoji: '📈', name: '주식 본부', en: 'Stock Investment Desk', x: 1, y: 17.6, w: 9.4, d: 7.2,
-    sub: '코스닥·나스닥 · 자금 유입 트렌드', staff: 'buffett', color: '#8A5A2B' },
-  { id: 'etf', emoji: '💰', name: '고배당 ETF 본부', en: 'Dividend ETF Desk', x: 24.4, y: 1, w: 8.6, d: 6.8,
-    sub: '초급 → 중급 → 상급 · 월배당 설계', staff: 'efchair', color: '#2C6047' },
-  { id: 're', emoji: '🏢', name: '부동산 본부', en: 'Real Estate Desk', x: 23.4, y: 17.6, w: 9.6, d: 7.2,
-    sub: '서울·경기 시세 · 실질손익 분석', staff: 'rchair', color: '#5C4632' },
-  { id: 'atrium', emoji: '🌿', name: '중앙 스마트 아트리움', en: '1784 Atrium', x: 11.2, y: 8.2, w: 11.8, d: 8.6,
-    sub: '크로스 토의 · 커피 라운지', staff: null, color: '#3E7A52' }
+    sub: '결재 · 시세 허브', staff: null, color: '#B0791F' },
+  { id: 'stock', emoji: '📈', name: '주식 본부', en: 'Equity Trading Desk', x: 1, y: 17.6, w: 9.4, d: 7.2,
+    sub: 'KOSDAQ·NASDAQ · 자금 유입 트레이딩', staff: 'buffett', color: '#8A5A2B' },
+  { id: 'etf', emoji: '💰', name: '고배당 ETF 본부', en: 'Dividend Income Desk', x: 24.4, y: 1, w: 8.6, d: 6.8,
+    sub: '초급 → 중급 → 상급 · 월배당 사다리', staff: 'efchair', color: '#2C6047' },
+  { id: 're', emoji: '🏢', name: '부동산 본부', en: 'Real Assets Desk', x: 23.4, y: 17.6, w: 9.6, d: 7.2,
+    sub: '서울·경기 실거래 · 실질손익', staff: 'rchair', color: '#5C4632' },
+  { id: 'atrium', emoji: '📊', name: '트레이딩 플로어', en: 'Trading Floor', x: 11.2, y: 8.2, w: 11.8, d: 8.6,
+    sub: '시세 기둥 · 크로스 토의', staff: null, color: '#3E7A52' }
 ];
 var DESKS = [
   { id: 'stock', emoji: '📈', name: '주식 본부', ids: ['buffett', 'munger', 'wood'] },
@@ -1332,183 +1332,234 @@ var STAFF_HOME = {
   rchair: [25.4, 22.4], ranalyst: [27.8, 22.4], rtax: [30.2, 22.4]
 };
 
-/* 2~3명이 모여 마주 보고 릴레이로 주고받는 토의 */
+/* 2~3명이 모여 마주 보고 릴레이로 주고받는 월스트리트 토의 */
 var TALK_GROUPS = [
   {
-    id: 'stock-desk', place: '📈 주식 본부', ids: ['buffett', 'munger', 'wood'],
+    id: 'stock-desk', place: '📈 주식 트레이딩 데스크', ids: ['buffett', 'munger', 'wood'],
     spots: [[3.6, 19.5], [5.6, 19.5], [7.6, 19.5]],
     lines: [
-      ['wood', '오늘 AI 장비로 4,800억이 들어왔어요. 수급은 거짓말을 안 합니다.'],
-      ['munger', '수급은 거짓말을 안 하지만, 해석은 거짓말을 하지. 3일 뒤에도 남아 있나?'],
-      ['buffett', '나는 이 회사가 10년 뒤에도 이 가격을 벌어들일지부터 봐야겠네.'],
-      ['wood', '증설 사이클 초입이면 3년은 갑니다. 지금이 가장 싼 구간일 수도 있어요.'],
-      ['munger', '가장 싼 구간이라는 말은 늘 틀릴 때 제일 비싸게 부르는 말이야.'],
-      ['buffett', '둘 다 맞아. 그래서 대표님께는 “보유 유지, 추격 금지”로 올리지.']
+      ['wood', '나스닥 선물 반등! AI 반도체 비중 늘릴까요? 지금 안 들어가면 늦어요.'],
+      ['munger', '추격 금지! 현금 20% 쥐고 눌림목 기다립시다. 오늘은 사는 날이 아니야.'],
+      ['buffett', '잠깐. 이 가격에 사면 10년 뒤에 뭘 받는지부터 계산해 봅시다.'],
+      ['wood', 'HPSP 수주 잔고가 남아 있어요. 실적이 받쳐주면 프리미엄은 정당합니다.'],
+      ['munger', '프리미엄은 정당해도, 오늘 들어온 돈은 내일 빠질 수 있어. 호가창 봐.'],
+      ['buffett', '결론은 보유 유지·추격 금지. 대표님께는 그 두 줄로 올립시다.']
     ]
   },
   {
-    id: 'stock-risk', place: '📈 주식 본부 · 마켓월', ids: ['munger', 'wood'],
+    id: 'stock-risk', place: '📈 주식 본부 · 시세 월', ids: ['munger', 'wood'],
     spots: [[4.9, 18.7], [6.6, 18.7]],
     lines: [
-      ['munger', '캐시, 지금 랠리에서 제일 위험한 종목 하나만 꼽아 보게.'],
-      ['wood', '솔직히 말하면 수급만 붙은 2차전지 잔등이에요. AI 장비는 실적이 있어요.'],
-      ['munger', '좋아. 그럼 그 구분을 보고서에 명확히 쓰세. “테마”와 “실적”은 다른 말이야.'],
-      ['wood', '인정할게요. 오늘은 실적 있는 쪽만 남기죠.']
+      ['munger', '캐시, 오늘 랠리에서 제일 위험한 종목 하나만 꼽아 봐.'],
+      ['wood', '솔직히 2차전지예요. 수급만 붙었고 실적은 아직이에요.'],
+      ['munger', '좋아. 그럼 보고서에 “테마”와 “실적”을 갈라서 쓰게.'],
+      ['wood', '인정. 오늘은 실적 있는 쪽만 남기죠. 손절선은 -8% 유지합니다.']
     ]
   },
   {
-    id: 'etf-desk', place: '💰 고배당 ETF 본부', ids: ['efchair', 'eglobal', 'etax'],
+    id: 'etf-desk', place: '💰 배당 인컴 데스크', ids: ['efchair', 'eglobal', 'etax'],
     spots: [[27.2, 2.4], [29.0, 2.4], [30.8, 2.4]],
     lines: [
-      ['efchair', '오늘 대표님께 올릴 안은 세 개야. 세후 기준으로 다시 비교해 보게.'],
-      ['etax', 'C안이 세후 3.8%로 가장 높습니다. 세액공제 148만 원까지 넣으면 실질 4.4%예요.'],
-      ['eglobal', '그런데 C안은 55세 전 인출이 안 됩니다. 대표님은 10년 직접 투자라 괜찮은가요?'],
-      ['efchair', '10년이면 55세 전이야. 그래서 A안 30% 병행을 권하는 거지.'],
-      ['etax', 'A안 병행이면 세후 3.9%에 인출 자유도가 생깁니다. 숫자로는 그게 최적이에요.'],
-      ['efchair', '좋아. 제안서에는 C안 단독, C+A 병행 두 줄로 쓰고 대표님 결재를 받자.']
+      ['efchair', '3분 뒤 리밸런싱 창 열립니다. 세후 기준으로 다시 비교해 보죠.'],
+      ['etax', 'C안 세후 3.8%, A안 3.9%인데 인출 자유도가 달라요. 숫자 먼저 놓읍시다.'],
+      ['eglobal', '12월 칸이 비어 있어요. KODEX 고배당 5%p 늘려야 매달이 안 끊깁니다.'],
+      ['efchair', '좋아요. C안 70 + A안 30 병행으로 가고 대표님 결재 받습니다.'],
+      ['etax', '55세 전 인출 제약은 문서 맨 위에 크게 씁시다.'],
+      ['eglobal', '그리고 JEPI 25%는 유지. 그게 빈 달을 메워요.']
     ]
   },
   {
-    id: 'etf-ladder', place: '💰 고배당 ETF 본부 · 캘린더', ids: ['eglobal', 'etax'],
+    id: 'etf-ladder', place: '💰 배당 캘린더 월', ids: ['eglobal', 'etax'],
     spots: [[26.6, 6.4], [28.2, 6.4]],
     lines: [
-      ['eglobal', '12월 칸이 비어 있어요. 국내 고배당이 12월인데 비중이 너무 작습니다.'],
-      ['etax', '그럼 KODEX 고배당을 5%p 늘리죠. 대신 JEPI는 20%로 줄이고요.'],
+      ['eglobal', '1·4·7·10월은 채웠고, 12월이 얇습니다. 오늘 안 채우면 내년 1월에 빕니다.'],
+      ['etax', '그럼 국내 고배당 5%p, JEPI는 20%로 줄이죠. 세후로는 그게 낫습니다.'],
       ['eglobal', '좋아요. 그러면 매달 최소 40만 원은 들어옵니다.'],
-      ['etax', '배당률보다 그 “매달”이 대표님께는 더 중요합니다.']
+      ['etax', '배당률보다 “매달”이 대표님한테는 더 중요합니다. 그걸로 갑시다.']
     ]
   },
   {
-    id: 're-desk', place: '🏢 부동산 본부', ids: ['rchair', 'ranalyst', 'rtax'],
+    id: 're-desk', place: '🏢 실물자산 데스크', ids: ['rchair', 'ranalyst', 'rtax'],
     spots: [[25.8, 19.5], [28.0, 19.5], [30.2, 19.5]],
     lines: [
-      ['ranalyst', '문래자이 3개월 7건, 호가 +1.8%입니다. 거래가 살아났어요.'],
-      ['rtax', '이자 6,500만 빼면 2년에 4,300만 남습니다. 나쁘지 않지만 최선은 아니에요.'],
+      ['ranalyst', '문래자이 3개월 7건, 호가 +1.8%. 거래가 살아났습니다.'],
+      ['rtax', '이자 6,500만 빼면 2년에 4,300만. 나쁘지 않지만 최선은 아닙니다.'],
       ['rchair', '6억대 예산이면 금정 산본주공11이 실질손익으로 더 낫지 않나.'],
-      ['rtax', '네. 59㎡·GTX-C·6.3억이면 2년 뒤 1,900만 남고, 실거주도 됩니다.'],
-      ['ranalyst', '다만 GTX-C가 이미 가격에 들어갔는지 확인해야 합니다.'],
-      ['rchair', '좋아. 대표님 보고서에는 문래자이=보유, 금정=1순위 검토로 정리하자.']
+      ['rtax', '59㎡·GTX-C·6.3억이면 2년 뒤 1,900만 남고 실거주도 됩니다.'],
+      ['ranalyst', 'GTX-C가 이미 가격에 들어갔는지 거래량부터 확인해야 합니다.'],
+      ['rchair', '문래자이=보유, 금정=1순위. 대표님 보고서는 이 두 줄로 갑시다.']
     ]
   },
   {
-    id: 're-tax', place: '🏢 부동산 본부 · 세무 데스크', ids: ['rtax', 'ranalyst'],
+    id: 're-tax', place: '🏢 부동산 · 세무 데스크', ids: ['rtax', 'ranalyst'],
     spots: [[29.0, 18.6], [30.8, 18.6]],
     lines: [
-      ['rtax', '양도세 2년 보유 조건, 이번 매물은 채워져 있나요?'],
-      ['ranalyst', '문래자이는 2024년 취득이라 2년은 됩니다. 여의도는 재건축 조합원 물량이라 달라요.'],
-      ['rtax', '그럼 여의도는 계산 자체를 다시 해야 합니다. 이익환수 넣으면 8,000만 날아가요.'],
-      ['ranalyst', '보고서에 “규제 리스크”로만 쓰지 말고 숫자로 쓰죠.']
+      ['rtax', '양도세 2년 보유 조건, 이번 매물은 채워져 있습니까?'],
+      ['ranalyst', '문래자이는 2024년 취득이라 됩니다. 여의도는 조합원 물량이라 달라요.'],
+      ['rtax', '그럼 여의도는 이익환수 넣어서 다시 계산해야 합니다. 8,000만 날아가요.'],
+      ['ranalyst', '보고서에 “규제 리스크” 말고 숫자로 씁시다.']
     ]
   },
   {
-    id: 'atrium-value', place: '🌿 아트리움', ids: ['buffett', 'efchair'],
+    id: 'war-alloc', place: '🧭 WAR ROOM · 자산배분', ids: ['efchair', 'rchair', 'munger'],
+    spots: [[14.3, 3.9], [17.0, 3.9], [19.7, 3.9]],
+    lines: [
+      ['rchair', '고객 자산 40%는 월배당 인컴, 30%는 과천·광명 실물, 나머지 30%는 성장주 갑시다!'],
+      ['efchair', '인컴 40%면 세후 3.9%입니다. 실물 30%는 대출 이자가 4.2%라 마이너스예요.'],
+      ['munger', '둘 다 숫자는 맞아. 그런데 고객이 6개월 안에 돈을 뺄 수 있나? 그게 먼저야.'],
+      ['rchair', '환금성은 실물이 최악입니다. 그래서 30%까지만 올립시다.'],
+      ['efchair', '그럼 인컴 45 / 실물 30 / 성장 25. 이 조합이면 6개월 인출도 버팁니다.'],
+      ['munger', '좋아. 오늘 오후 4시에 이 안으로 결재 올립시다. 반대 없지?']
+    ]
+  },
+  {
+    id: 'war-exec', place: '🧭 WAR ROOM · 집행 점검', ids: ['buffett', 'etax'],
+    spots: [[19.4, 6.27], [20.7, 6.27]],
+    lines: [
+      ['buffett', '방금 40/30/30 나왔지? 나는 성장 25%도 많다고 봐.'],
+      ['etax', '그런데 세금 넣으면 성장주를 오래 묶어야 합니다. 유동성이 먼저예요.'],
+      ['buffett', '그래. 결론은 비중이 아니라 “언제 팔지”를 정하는 거야.'],
+      ['etax', '그럼 인출 규칙과 손절선을 한 장에 붙여서 올리죠.']
+    ]
+  },
+  {
+    id: 'floor-watch', place: '📊 트레이딩 플로어 · 시세 기둥', ids: ['wood', 'eglobal'],
+    spots: [[18.4, 10.6], [19.6, 10.6]],
+    lines: [
+      ['wood', '호가창 수급 들어옵니다! 지금 리밸런싱 안 하면 늦어요!'],
+      ['eglobal', '진정해요. 우리 계좌는 월배당이 목표예요. 하루 수급에 안 흔들립니다.'],
+      ['wood', '흔들리는 게 아니라 기회를 잡자는 거예요. 로봇 +3,240억이에요.'],
+      ['eglobal', '좋아요. 그럼 성장 5%p만 옮기고 인컴은 그대로 갑시다.']
+    ]
+  },
+  {
+    id: 'ticker-cross', place: '📊 트레이딩 플로어 · 동측', ids: ['ranalyst', 'rtax'],
+    spots: [[22.2, 12.7], [22.3, 14.0]],
+    lines: [
+      ['ranalyst', '전광판에 금정 +1.1% 떴습니다. 문래자이는 보합이고요.'],
+      ['rtax', '보합이면 기다릴 이유가 됩니다. 지금 사면 취득세만 먼저 냅니다.'],
+      ['ranalyst', 'GTX-C 공정률 나오면 다시 볼게요. 그때가 진짜 신호입니다.'],
+      ['rtax', '좋습니다. 대표님께는 “알림 유지”로 보고하죠.']
+    ]
+  },
+  {
+    id: 'atrium-value', place: '📊 트레이딩 플로어', ids: ['buffett', 'efchair'],
     spots: [[14.6, 11.0], [15.9, 11.9]],
     lines: [
-      ['efchair', '워렌, 배당은 결국 기업이 번 돈을 나눠 주는 건데, 왜 성장주만 보십니까.'],
-      ['buffett', '나도 배당을 좋아하네. 다만 배당을 위해 회사를 고르지는 않아. 회사가 좋아서 배당이 나오는 거지.'],
-      ['efchair', '그 말은 동의합니다. 그래서 저는 “배당을 늘려 온” 기업만 고릅니다.'],
-      ['buffett', '그러면 우리는 같은 얘기를 하고 있는 걸세. 10년 뒤에도 늘릴 수 있는가.'],
-      ['efchair', '그 질문이면 대표님께 올릴 C안도 설명이 됩니다.']
+      ['efchair', '워렌, 배당은 기업이 번 돈을 나눠 주는 건데 왜 성장주만 보십니까.'],
+      ['buffett', '나도 배당 좋아하네. 다만 배당 때문에 회사를 고르지는 않아.'],
+      ['efchair', '그 말은 동의합니다. 그래서 “배당을 늘려 온” 기업만 고릅니다.'],
+      ['buffett', '그러면 같은 얘기를 하고 있는 걸세. 10년 뒤에도 늘릴 수 있는가.']
     ]
   },
   {
-    id: 'atrium-growth', place: '🌿 아트리움 · 그린월', ids: ['wood', 'ranalyst'],
+    id: 'atrium-growth', place: '📊 트레이딩 플로어 · 북측', ids: ['wood', 'ranalyst'],
     spots: [[19.2, 10.9], [19.6, 12.2]],
     lines: [
-      ['wood', '하늘 님, 부동산은 10년에 두 배인데 혁신주는 5년에 두 배예요. 왜 아직도 아파트를 보세요?'],
-      ['ranalyst', '레버리지 때문이죠. 4억으로 10억 집을 사고, 이자는 세입자가 냅니다.'],
+      ['wood', '부동산은 10년에 두 배, 혁신주는 5년에 두 배예요. 왜 아직 아파트입니까?'],
+      ['ranalyst', '레버리지 때문이죠. 4억으로 10억 집을 사고 이자는 세입자가 냅니다.'],
       ['wood', '금리 4.2%면 세입자가 다 못 내요.'],
-      ['ranalyst', '맞아요. 그래서 지금은 실질손익으로만 봅니다. 대표님께도 그렇게 보고해요.']
+      ['ranalyst', '맞습니다. 그래서 지금은 실질손익으로만 봅니다.']
     ]
   },
   {
-    id: 'coffee-cross', place: '☕ 아트리움 커피바', ids: ['eglobal', 'etax', 'rtax'],
+    id: 'coffee-cross', place: '☕ 더 플로어 바', ids: ['eglobal', 'etax', 'rtax'],
     spots: [[20.4, 10.6], [21.4, 10.6], [22.2, 10.6]],
     lines: [
-      ['eglobal', '커피 한 잔 하면서 하나만 정합시다. 대표님 10년 계획에 부동산이랑 배당이 겹치지 않게요.'],
-      ['rtax', '부동산은 대출 4.2% 이자, 배당은 세후 3.9%. 지금은 배당이 이자보다 낮아요.'],
+      ['eglobal', '한 잔 하면서 하나만 정합시다. 부동산이랑 배당이 겹치지 않게요.'],
+      ['rtax', '부동산 이자 4.2%, 배당 세후 3.9%. 지금은 배당이 이자보다 낮아요.'],
       ['etax', '대신 배당은 쪼개서 살 수 있고, 부동산은 한 번에 6억이 들어갑니다.'],
-      ['eglobal', '그래서 결론은 “둘 다”네요. 비중만 정하면 됩니다.'],
+      ['eglobal', '결론은 “둘 다”네요. 비중만 정하면 됩니다.'],
       ['rtax', '비중은 의장님들이 정리하고, 우리는 숫자만 정확히 올립시다.']
     ]
   },
   {
-    id: 'atrium-mentor', place: '🌿 아트리움 · 스텝스', ids: ['buffett', 'munger'],
+    id: 'atrium-mentor', place: '📊 트레이딩 플로어 · 남측', ids: ['buffett', 'munger'],
     spots: [[15.0, 13.6], [16.0, 14.4]],
     lines: [
-      ['munger', '워렌, 요즘 애들은 3일 수급으로 10년을 판단하려고 해.'],
-      ['buffett', '그래도 캐시는 논리가 있네. 적어도 왜 사는지는 말하지.'],
-      ['munger', '그건 인정. 문제는 논리가 맞아도 가격이 틀릴 수 있다는 거지.'],
-      ['buffett', '그래서 우리가 옆에 있는 걸세. 멍거가 반대하면 반은 줄이면 돼.']
+      ['munger', '요즘 애들은 3일 수급으로 10년을 판단하려고 해.'],
+      ['buffett', '그래도 캐시는 논리가 있네. 적어도 왜 사는지는 말해.'],
+      ['munger', '문제는 논리가 맞아도 가격이 틀릴 수 있다는 거지.'],
+      ['buffett', '그래서 우리가 옆에 있는 걸세. 내가 반대하면 반은 줄이면 돼.']
     ]
   },
   {
-    id: 'etf-stock-cross', place: '🌿 아트리움 커피바', ids: ['wood', 'eglobal'],
+    id: 'etf-stock-cross', place: '☕ 더 플로어 바', ids: ['wood', 'eglobal'],
     spots: [[20.0, 14.6], [21.0, 15.2]],
     lines: [
-      ['wood', '소피아, 월배당 7%면 성장을 포기하는 거 아닌가요?'],
-      ['eglobal', '성장을 포기한 게 아니라 순서를 바꾼 거예요. 먼저 현금흐름, 그다음 복리.'],
-      ['wood', '흠. 그 논리면 JEPI 25%는 이해가 가네요.'],
+      ['wood', '소피아, 월배당 7%면 성장을 포기하는 거 아닙니까?'],
+      ['eglobal', '성장을 포기한 게 아니라 순서를 바꾼 겁니다. 현금흐름 다음에 복리.'],
+      ['wood', '그 논리면 JEPI 25%는 이해가 갑니다.'],
       ['eglobal', '대표님은 10년 뒤 월 150만 원이 목표예요. 그 숫자에 맞춘 겁니다.']
+    ]
+  },
+  {
+    id: 'war-rebalance', place: '🧭 WAR ROOM · 리밸런싱', ids: ['rchair', 'efchair'],
+    spots: [[13.9, 6.05], [15.4, 6.2]],
+    lines: [
+      ['rchair', '리밸런싱 창 3분 남았습니다. 인컴 비중 40%로 올릴까요?'],
+      ['efchair', '올립시다. 대신 성장 25%는 손절선 -8% 걸고 들어갑니다.'],
+      ['rchair', '좋아요. 실물은 30% 동결, 금정 알림은 유지하고요.'],
+      ['efchair', '그 조합이면 고객 인출에도 안 흔들립니다. 집행하죠.']
     ]
   }
 ];
 
 /* 혼자 자리에서 일어나 오피스 곳곳을 도는 동선 */
 var SOLO_TRIPS = [
-  { id: 'buffett', spot: [13.6, 11.2], place: '🌿 아트리움', dur: 11, say: '가격이 아니라 사업을 봐야지. 오늘도 마찬가지야.' },
-  { id: 'munger', spot: [22.6, 11.8], place: '🌿 아트리움 동측', dur: 10, say: '다들 흥분할 때가 제일 위험해. 반대로 한번 볼까.' },
+  { id: 'buffett', spot: [13.6, 11.2], place: '📊 트레이딩 플로어', dur: 11, say: '가격이 아니라 사업을 봐야지. 오늘도 마찬가지야.' },
+  { id: 'munger', spot: [22.6, 11.8], place: '📊 트레이딩 플로어 동측', dur: 10, say: '다들 흥분할 때가 제일 위험해. 반대로 한번 볼까.' },
   { id: 'wood', spot: [5.0, 18.3], place: '📈 주식 본부 입구', dur: 9, say: '자금은 이미 움직이고 있어. 늦으면 안 되는데.' },
-  { id: 'efchair', spot: [17.4, 10.2], place: '🌿 아트리움', dur: 10, say: '이번 달 분배금 캘린더부터 다시 맞추자.' },
-  { id: 'eglobal', spot: [21.0, 11.4], place: '☕ 커피바 앞', dur: 9, say: 'JEPI 비중은 조금 줄이는 게 낫겠어.' },
-  { id: 'etax', spot: [18.6, 8.9], place: '🌿 아트리움 북측', dur: 10, say: '연금저축 600만, 아직 안 채웠네. 먼저 채우자.' },
+  { id: 'efchair', spot: [17.4, 10.2], place: '📊 시세 기둥 앞', dur: 10, say: '이번 달 분배금 캘린더부터 다시 맞추자.' },
+  { id: 'eglobal', spot: [21.0, 11.4], place: '☕ 더 플로어 바 앞', dur: 9, say: 'JEPI 비중은 조금 줄이는 게 낫겠어.' },
+  { id: 'etax', spot: [18.6, 8.9], place: '📊 트레이딩 플로어 북측', dur: 10, say: '연금저축 600만, 아직 안 채웠네. 먼저 채우자.' },
   { id: 'rchair', spot: [25.0, 18.6], place: '🏢 부동산 본부 입구', dur: 10, say: '문래자이랑 금정, 실질손익으로 다시 놓고 보자.' },
   { id: 'ranalyst', spot: [28.8, 18.4], place: '🏢 부동산 본부 · 지도', dur: 11, say: 'GTX-C 호재가 이미 가격에 들어갔나? 거래량부터 보자.' },
-  { id: 'rtax', spot: [30.2, 18.6], place: '🏢 부동산 본부 · 세무', dur: 9, say: '2년 보유 조건과 이자 4.2%, 둘 다 다시 계산해야 해.' }
+  { id: 'rtax', spot: [30.2, 18.6], place: '🏢 부동산 · 세무', dur: 9, say: '2년 보유 조건과 이자 4.2%, 둘 다 다시 계산해야 해.' }
 ];
 
 /* ---------- 이투니 대표(CEO 아바타) 자율 산책 ---------- */
 var VIP_STROLL = [
-  { place: '🌿 아트리움', spot: [15.4, 12.0], say: '오늘 결재할 게 세 건이라던데, 하나씩 보자.' },
-  { place: '☕ 아트리움 커피바', spot: [21.2, 10.8], say: '커피 한 잔 들고 ETF 본부부터 볼까.' },
-  { place: '📈 주식 본부 입구', spot: [5.0, 18.6], say: '코스닥이 올랐다는데, 자금이 어디로 갔는지 보자.' },
-  { place: '💰 ETF 본부 앞', spot: [28.6, 6.3], say: '월 150만 원, 10년이면 가능한 숫자인가.' },
+  { place: '📊 트레이딩 플로어', spot: [15.4, 12.0], say: '시세 기둥부터 보자. 오늘 어디로 돈이 들어왔나.' },
+  { place: '☕ 더 플로어 바', spot: [21.2, 10.8], say: '커피 한 잔 들고 배당 데스크부터 볼까.' },
+  { place: '📈 주식 본부 입구', spot: [5.0, 18.6], say: '나스닥 선물이 올랐다는데, 자금은 어디로 갔지.' },
+  { place: '💰 배당 데스크 앞', spot: [28.6, 6.3], say: '월 150만 원, 10년이면 가능한 숫자인가.' },
   { place: '🏢 부동산 본부 입구', spot: [28.2, 18.4], say: '문래자이 실거래 알림은 아직 조용하네.' },
   { place: '👑 대표실', spot: [5.2, 4.4], say: '역시 숫자는 의장들이 정리해 주는 게 낫다.' },
-  { place: '🌿 아트리움 스텝스', spot: [15.2, 13.2], say: '잠깐 앉아서 세 본부 의견을 정리해 볼까.' },
-  { place: '🏛️ 로비', spot: [17.0, 4.2], say: '오늘도 여기서부터 시작이네.' },
-  { place: '🌿 아트리움 북측', spot: [17.4, 9.4], say: '세 본부가 같은 숫자를 보고 있는지 확인해야지.' },
-  { place: '🏢 부동산 본부 세무 데스크', spot: [30.6, 19.0], say: '취득세까지 넣으면 남는 게 얼마지?' }
+  { place: '🧭 WAR ROOM 앞', spot: [17.4, 7.3], say: '저 안에서 지금 자산배분 격론이 벌어지고 있겠지.' },
+  { place: '🏛 엔트런스', spot: [17.0, 1.9], say: '오늘도 여기서부터 시작이네. 장 열렸나?' },
+  { place: '📊 트레이딩 플로어 북측', spot: [17.4, 9.4], say: '세 데스크가 같은 숫자를 보고 있는지 확인해야지.' },
+  { place: '🏢 부동산 · 세무 데스크', spot: [30.6, 19.0], say: '취득세까지 넣으면 남는 게 얼마지?' }
 ];
 
-/* ---------- 이투니 대표 자율 합류 대화 (커피 · 스몰토크) ---------- */
+/* ---------- 이투니 대표 자율 합류 대화 (바 · 스몰토크) ---------- */
 var VIP_SOCIAL = [
   {
-    id: 'chair-coffee', place: '☕ 아트리움 커피바', coffee: true, partner: 'efchair',
+    id: 'chair-coffee', place: '☕ 더 플로어 바', coffee: true, partner: 'efchair',
     vipSpot: [20.8, 11.4], staffSpot: [20.8, 10.4],
     lines: [
-      ['vip', '한 의장님, 오늘 올린 ETF 제안서 세 안 다 봤어요.'],
-      ['efchair', '대표님, 세후 기준으로는 C안이 가장 빠릅니다. 다만 10년 안에 인출할 일이 있으면 A안을 30% 섞어야 해요.'],
+      ['vip', '한 의장님, 올린 ETF 제안서 세 안 다 봤어요.'],
+      ['efchair', '대표님, 세후로는 C안이 가장 빠릅니다. 다만 10년 안에 인출할 일이 있으면 A안 30%를 섞어야 해요.'],
       ['vip', '10년 뒤 월 150만 원, 그 숫자만 보고 있어요.'],
       ['efchair', '그 숫자면 C안 단독도 가능합니다. 세액공제까지 넣으면 9년 차에 도달합니다.'],
       ['vip', '그럼 C안으로 가죠. 대신 55세 전 인출 제약은 문서에 크게 써 주세요.'],
-      ['efchair', '알겠습니다. 결재서에 그 문구를 맨 위에 넣겠습니다.']
+      ['efchair', '알겠습니다. 결재서 맨 위에 그 문구를 넣겠습니다.']
     ]
   },
   {
-    id: 'buffett-atrium', place: '🌿 아트리움', coffee: false, partner: 'buffett',
+    id: 'buffett-atrium', place: '📊 트레이딩 플로어', coffee: false, partner: 'buffett',
     vipSpot: [14.6, 10.2], staffSpot: [16.0, 10.4],
     lines: [
-      ['vip', '워렌, 오늘 코스닥 랠리 어떻게 보세요?'],
-      ['buffett', '좋은 회사가 오른 건지, 좋은 이야기가 오른 건지 먼저 구분해야 합니다.'],
+      ['vip', '워렌, 오늘 나스닥 선물 반등 어떻게 보세요?'],
+      ['buffett', '좋은 회사가 오른 건지, 좋은 이야기가 오른 건지 먼저 갈라야 합니다.'],
       ['vip', '제가 AI 반도체를 좀 담아 두긴 했는데요.'],
-      ['buffett', '그럼 오늘은 사지 마시고, 왜 샀는지 한 줄로 적어 보세요. 그게 안 써지면 팔아야 합니다.'],
+      ['buffett', '그럼 오늘은 사지 마시고, 왜 샀는지 한 줄로 적어 보세요. 안 써지면 팔아야 합니다.'],
       ['vip', '한 줄로 적는 거, 오늘 해 볼게요.'],
       ['buffett', '그거면 충분합니다.']
     ]
   },
   {
-    id: 'rchair-door', place: '🏢 부동산 본부', coffee: false, partner: 'rchair',
+    id: 'rchair-door', place: '🏢 실물자산 데스크', coffee: false, partner: 'rchair',
     vipSpot: [26.6, 19.4], staffSpot: [27.6, 19.6],
     lines: [
       ['vip', '강 의장님, 6억대면 금정이 낫다고요?'],
@@ -1520,10 +1571,10 @@ var VIP_SOCIAL = [
     ]
   },
   {
-    id: 'munger-atrium', place: '🌿 아트리움 스텝스', coffee: false, partner: 'munger',
+    id: 'munger-atrium', place: '📊 트레이딩 플로어 남측', coffee: false, partner: 'munger',
     vipSpot: [16.4, 14.6], staffSpot: [17.4, 15.2],
     lines: [
-      ['vip', '멍거, 오늘 보고서에 “추격 금지”라고 써 놨던데요.'],
+      ['vip', '멍거, 오늘 보고서에 “추격 금지”라고 크게 써 놨던데요.'],
       ['munger', '대표님이 제일 자주 어기는 규칙이라서 크게 썼네.'],
       ['vip', '하하, 맞아요. 오르면 더 사고 싶어지니까요.'],
       ['munger', '그 마음을 아는 게 리스크 관리의 시작입니다. 규칙을 종이에 쓰세요.'],
@@ -1532,11 +1583,11 @@ var VIP_SOCIAL = [
     ]
   },
   {
-    id: 'eglobal-coffee', place: '☕ 아트리움 커피바', coffee: true, partner: 'eglobal',
+    id: 'eglobal-coffee', place: '☕ 더 플로어 바', coffee: true, partner: 'eglobal',
     vipSpot: [21.6, 11.4], staffSpot: [21.6, 10.4],
     lines: [
       ['vip', '소피아, 매달 들어오는 배당이 그렇게 중요한가요?'],
-      ['eglobal', '금액보다 “매달”이 중요합니다. 한 달은 국내, 한 달은 미국, 이렇게 끊기지 않게 만드는 거예요.'],
+      ['eglobal', '금액보다 “매달”이 중요합니다. 한 달은 국내, 한 달은 미국, 끊기지 않게요.'],
       ['vip', '12월이 비면 안 되겠네요.'],
       ['eglobal', '그래서 KODEX 고배당 5%p 늘렸습니다. 12월에 최소 40만 원은 들어옵니다.'],
       ['vip', '좋아요. 커피값은 그 배당으로 내죠.'],
@@ -1547,11 +1598,32 @@ var VIP_SOCIAL = [
 
 /* 본부장이 대표님께 다가와 띄우는 말풍선 */
 var GUIDE_NUDGES = [
-  '대표님, 오늘 결재 세 건 올려 두었습니다. 커피 한 잔 하시고 봐 주세요.',
-  '주식 본부 보고서에 손절선 규칙 한 줄만 확인해 주시면 됩니다.',
-  'ETF 세 안 세후 비교표, 결재함에 정리해 두었습니다.',
+  '대표님, 리밸런싱 창 3분 남았습니다. 결재 세 건 먼저 봐 주세요.',
+  '주식 데스크에 손절선 -8% 규칙 한 줄만 확인해 주시면 됩니다.',
+  'ETF 세 안 세후 비교표, 결재함에 올려 두었습니다. C안이 제일 빠릅니다.',
   '부동산은 금정을 1순위로 올렸습니다. 주말 임장 일정만 정해 주세요.',
-  '세 본부 숫자가 서로 맞는지 제가 마지막으로 확인했습니다.'
+  'WAR ROOM에서 배분안 40/30/30 나왔습니다. 대표님 사인만 남았습니다.',
+  '세 데스크 숫자가 서로 맞는지 제가 마지막으로 확인했습니다.'
+];
+
+/* ---------- 실시간 시세 티커 (전광판) ---------- */
+var TICKER = [
+  { sym: 'KOSPI', last: '3,412.08', chg: '+0.72%', up: true },
+  { sym: 'KOSDAQ', last: '1,048.62', chg: '+1.84%', up: true },
+  { sym: 'NASDAQ', last: '24,183.40', chg: '+0.62%', up: true },
+  { sym: 'S&P500', last: '6,921.75', chg: '+0.31%', up: true },
+  { sym: 'USD/KRW', last: '1,342.50', chg: '-0.40%', up: false },
+  { sym: 'HPSP', last: '48,300', chg: '+6.2%', up: true },
+  { sym: '알테오젠', last: '312,500', chg: '+4.8%', up: true },
+  { sym: 'NVDA', last: '198.42', chg: '+1.9%', up: true },
+  { sym: '에코프로비엠', last: '182,400', chg: '-2.9%', up: false },
+  { sym: 'SCHD', last: '31.28', chg: '+0.4%', up: true },
+  { sym: 'JEPI', last: '58.71', chg: '+0.2%', up: true },
+  { sym: '문래자이', last: '19.5억', chg: '+1.8%', up: true },
+  { sym: '금정 산본11', last: '6.3억', chg: '+1.1%', up: true },
+  { sym: 'UST10Y', last: '4.02%', chg: '-0.03', up: false },
+  { sym: 'VIX', last: '14.2', chg: '-3.1%', up: false },
+  { sym: 'WTI', last: '68.4', chg: '+0.9%', up: true }
 ];
 
 /* ============================================================
@@ -1775,15 +1847,24 @@ var TVE = window.TVE || {};
   var FONT = '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif';
   var SERIF = '"Iowan Old Style","Palatino Linotype",Georgia,serif';
 
-  /* ---------- palette : white / glass / brushed steel / oak / bio green ---------- */
+  /* ---------- palette : Wall Street trading floor (navy · charcoal · walnut · brass) ---------- */
   var C = {
-    floor: '#E7DCC8', floor2: '#DCCFB8', plank: 'rgba(120,96,66,.13)',
-    top: '#F3EBDD', right: '#C9B694', front: '#A9906C',
-    wall: '#F7F4EC', glass: 'rgba(206,232,230,.42)', glassEdge: 'rgba(38,46,52,.5)',
-    steel: '#2A2E33', steel2: '#3E444B',
-    green: '#3E7A52', green2: '#5E9B6E', green3: '#8FBF93', moss: '#6E8F5E',
-    amber: '#DE8A2B', amber2: '#F2B45C', cream: '#FFFDF8',
-    oak: '#C9A272', oak2: '#A9825A', stone: '#EFEAE0', ink: '#22303A'
+    floor: '#232A34', floor2: '#1B212A', plank: 'rgba(255,255,255,.05)',
+    top: '#39404B', right: '#232A33', front: '#161B23',
+    wall: '#131A24', glass: 'rgba(146,196,230,.11)', glassEdge: 'rgba(206,170,92,.55)',
+    steel: '#0D1117', steel2: '#1A2029',
+    green: '#2FCF8B', green2: '#45DE9C', green3: '#8DF0C4', moss: '#1B7A55',
+    amber: '#D9A441', amber2: '#F2C877', cream: '#F2EBDC',
+    oak: '#5A3B24', oak2: '#3E2717', stone: '#2A303A', ink: '#0B0E14',
+    up: '#2FCF8B', down: '#FF5F5F', brass: '#C8A24A', brass2: '#EDD49A', brassDk: '#8A6A2A',
+    walnut: '#5C3D26', walnut2: '#3E2818', walnutDk: '#26170D',
+    screen: '#070C13', red: '#FF6B6B'
+  };
+  var MAT = {
+    deskTop: '#4B3220', deskRight: '#33200F', deskFront: '#231508',
+    steelTop: '#39404B', steelRight: '#242A33', steelFront: '#151A21',
+    leather: '#3A2A20', leatherLit: '#5A4231', leatherDk: '#241811',
+    planter: '#2C2318', planter2: '#191309'
   };
 
   /* ---------- projection ---------- */
@@ -1812,9 +1893,9 @@ var TVE = window.TVE || {};
       P(x, y, z0 + h), P(x + w, y, z0 + h), P(x + w, y + d, z0 + h), P(x, y + d, z0 + h)
     ];
     var b1 = P(x + w, y, z0), b2 = P(x + w, y + d, z0), b3 = P(x, y + d, z0);
-    poly([p[3], p[2], b2, b3], cFront || C.front, edge, 0.8);
-    poly([p[1], p[2], b2, b1], cRight || C.right, edge, 0.8);
-    poly(p, cTop || C.top, edge, 0.8);
+    poly([p[3], p[2], b2, b3], cFront || C.front, edge, 0.7);
+    poly([p[1], p[2], b2, b1], cRight || C.right, edge, 0.7);
+    poly(p, cTop || C.top, edge, 0.7);
   }
   function shade(hex, amt) {
     var n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
@@ -1823,9 +1904,134 @@ var TVE = window.TVE || {};
   }
   function shadowEllipse(x, y, rx, ry, alpha) {
     var p = P(x, y, 0);
-    ctx.save(); ctx.globalAlpha = alpha == null ? 0.18 : alpha;
+    ctx.save(); ctx.globalAlpha = alpha == null ? 0.3 : alpha;
     ctx.beginPath(); ctx.ellipse(p.x, p.y, rx * TW * cam.s, ry * TW * cam.s * 0.5, 0, 0, Math.PI * 2);
-    ctx.fillStyle = '#3A2416'; ctx.filter = 'blur(3px)'; ctx.fill(); ctx.filter = 'none'; ctx.restore();
+    ctx.fillStyle = '#05080C'; ctx.filter = 'blur(3px)'; ctx.fill(); ctx.filter = 'none'; ctx.restore();
+  }
+  function rnd(seed) { var x = Math.sin(seed * 12.9898 + 4.1414) * 43758.5453; return x - Math.floor(x); }
+
+  /* ---------- screen planes : text and charts printed on a wall in the isometric view ---------- */
+  function planeY(x0, x1, y, z0, z1, paint) {
+    var o = P(x0, y, z1);
+    ctx.save();
+    ctx.transform(TW * cam.s, TH * cam.s, 0, ZH * cam.s, o.x, o.y);
+    ctx.beginPath(); ctx.rect(0, 0, x1 - x0, z1 - z0); ctx.clip();
+    paint(x1 - x0, z1 - z0);
+    ctx.restore();
+  }
+  function planeXx(x, y0, y1, z0, z1, paint) {
+    var o = P(x, y1, z1);
+    ctx.save();
+    ctx.transform(TW * cam.s, -TH * cam.s, 0, ZH * cam.s, o.x, o.y);
+    ctx.beginPath(); ctx.rect(0, 0, y1 - y0, z1 - z0); ctx.clip();
+    paint(y1 - y0, z1 - z0);
+    ctx.restore();
+  }
+  function screenFrameY(x0, x1, y, z0, z1, accent) {
+    var q = [P(x0, y, z0), P(x1, y, z0), P(x1, y, z1), P(x0, y, z1)];
+    poly(q, '#060A10');
+    poly(q, null, accent || 'rgba(200,162,74,.5)', 1.2);
+    /* bezel */
+    var e = 0.05;
+    poly([P(x0 + e, y - 0.02, z0 + e), P(x1 - e, y - 0.02, z0 + e), P(x1 - e, y - 0.02, z1 - e), P(x0 + e, y - 0.02, z1 - e)],
+      'rgba(6,10,16,.9)');
+  }
+  function ledBack(w, h) {
+    var g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#081420'); g.addColorStop(.5, '#050B12'); g.addColorStop(1, '#0A1622');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(120,190,220,.055)';
+    for (var yy = 0; yy < h; yy += 0.15) ctx.fillRect(0, yy, w, 0.022);
+  }
+
+  /* marquee of red / green market numbers scrolling to the left */
+  function paintTicker(w, h, off, rows, fsK) {
+    ledBack(w, h);
+    var n = rows.length || 1;
+    var rh = h / n;
+    for (var r = 0; r < n; r++) {
+      var row = rows[r];
+      var fs = rh * (fsK || 0.66);
+      ctx.font = '900 ' + fs.toFixed(3) + 'px ' + FONT;
+      var segs = [], total = 0;
+      for (var i = 0; i < row.length; i++) {
+        var it = row[i];
+        var rest = ' ' + it.last + '  ' + it.chg + '   ';
+        var ws = ctx.measureText(it.sym + ' ').width, wr = ctx.measureText(rest).width;
+        segs.push({ sym: it.sym, rest: rest, ws: ws, wr: wr, up: it.up });
+        total += ws + wr;
+      }
+      if (!total) continue;
+      var x = -(off % total);
+      var y = r * rh + rh * 0.74;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      var guard = 0;
+      while (x < w && guard++ < 40) {
+        for (var k = 0; k < segs.length && x < w; k++) {
+          var sg = segs[k];
+          ctx.fillStyle = 'rgba(236,232,216,.86)';
+          ctx.fillText(sg.sym, x, y);
+          ctx.fillStyle = sg.up ? C.up : C.down;
+          ctx.shadowColor = sg.up ? 'rgba(47,207,139,.55)' : 'rgba(255,95,95,.5)';
+          ctx.shadowBlur = 3;
+          ctx.fillText(sg.rest, x + sg.ws, y);
+          ctx.shadowBlur = 0;
+          x += sg.ws + sg.wr;
+        }
+      }
+    }
+  }
+
+  /* big allocation map for the war room wall */
+  var MAP_MASK = [
+    '                                        ',
+    '   ####         ####                    ',
+    '  ######       ######    #####          ',
+    '  #######     #########  #######        ',
+    '   #####     ##########  ########       ',
+    '    ###      #########   ########       ',
+    '     ##       #######     #######       ',
+    '      #        #####       #####        ',
+    '                ###         ###         ',
+    '                ###         #####       ',
+    '                 #          ######      ',
+    '                             ####       ',
+    '                              ###       ',
+    '                                        '
+  ];
+  function paintMarketMap(w, h) {
+    ledBack(w, h);
+    var cols = MAP_MASK[0].length, rows = MAP_MASK.length;
+    var cw = w / cols, ch = (h * 0.78) / rows, top = h * 0.13;
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        if (MAP_MASK[r].charAt(c) !== '#') continue;
+        var rr = rnd(r * 31 + c * 7);
+        ctx.fillStyle = rr > 0.86 ? 'rgba(47,207,139,.55)' : rr > 0.78 ? 'rgba(255,95,95,.42)' : 'rgba(96,150,180,.32)';
+        ctx.fillRect(c * cw, top + r * ch, cw * 0.92, ch * 0.9);
+      }
+    }
+    /* heat blobs */
+    [[0.14, 0.42, 'rgba(47,207,139,.5)'], [0.30, 0.62, 'rgba(255,95,95,.42)'],
+     [0.55, 0.44, 'rgba(47,207,139,.55)'], [0.72, 0.40, 'rgba(255,95,95,.45)'],
+     [0.64, 0.66, 'rgba(47,207,139,.4)']].forEach(function (b) {
+      var g = ctx.createRadialGradient(b[0] * w, top + b[1] * h * 0.8, 0.05, b[0] * w, top + b[1] * h * 0.8, h * 0.22);
+      g.addColorStop(0, b[2]); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(b[0] * w, top + b[1] * h * 0.8, h * 0.22, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillStyle = 'rgba(242,200,119,.95)';
+    ctx.font = '900 ' + (h * 0.105).toFixed(3) + 'px ' + FONT;
+    ctx.fillText('GLOBAL ALLOCATION MAP · 24H', w * 0.045, h * 0.03);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(47,207,139,.95)';
+    ctx.font = '900 ' + (h * 0.085).toFixed(3) + 'px ' + FONT;
+    ctx.fillText('40% INCOME · 30% REAL · 30% GROWTH', w * 0.955, h * 0.905);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(255,95,95,.9)';
+    ctx.font = '900 ' + (h * 0.085).toFixed(3) + 'px ' + FONT;
+    ctx.fillText('▼ SHANGHAI · DAX', w * 0.045, h * 0.905);
   }
 
   /* ---------- glass partitions with a door gap ---------- */
@@ -1851,148 +2057,154 @@ var TVE = window.TVE || {};
   function plant(x, y, s) {
     s = s || 1;
     prop(x, y, function () {
-      shadowEllipse(x, y, 0.55 * s, 0.55 * s, 0.16);
-      var potTop = 0.55 * s;
-      rect3(x - 0.32 * s, y - 0.32 * s, 0.64 * s, 0.64 * s, 0, potTop, '#E9E2D4', '#D3CBB9', '#BDB4A0');
-      var base = P(x, y, potTop);
-      var up = 1.35 * s * ZH * cam.s;
-      var r = 0.62 * s * TW * cam.s;
+      shadowEllipse(x, y, 0.6 * s, 0.6 * s, 0.34);
+      rect3(x - 0.32 * s, y - 0.32 * s, 0.64 * s, 0.64 * s, 0, 0.62 * s, MAT.planter, MAT.planter2, '#120D07', 'rgba(200,162,74,.3)');
+      var base = P(x, y, 0.62 * s);
+      var up = 1.5 * s * ZH * cam.s;
+      var r = 0.64 * s * TW * cam.s;
       var grd = ctx.createRadialGradient(base.x - r * 0.3, base.y - up - r * 0.4, 1, base.x, base.y - up, r * 1.5);
-      grd.addColorStop(0, '#8FC79A'); grd.addColorStop(1, '#2F6B48');
+      grd.addColorStop(0, '#3F8F63'); grd.addColorStop(.6, '#20603F'); grd.addColorStop(1, '#123A26');
       ctx.beginPath(); ctx.ellipse(base.x, base.y - up, r, r * 0.92, 0, 0, Math.PI * 2); ctx.fillStyle = grd; ctx.fill();
-      ctx.beginPath(); ctx.ellipse(base.x - r * 0.45, base.y - up * 0.72, r * 0.5, r * 0.45, -0.2, 0, Math.PI * 2); ctx.fillStyle = '#5A9C6C'; ctx.fill();
-      ctx.beginPath(); ctx.ellipse(base.x + r * 0.5, base.y - up * 0.5, r * 0.45, r * 0.4, 0.3, 0, Math.PI * 2); ctx.fillStyle = '#417F58'; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(base.x - r * 0.45, base.y - up * 0.72, r * 0.5, r * 0.45, -0.2, 0, Math.PI * 2); ctx.fillStyle = '#2E7A50'; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(base.x + r * 0.5, base.y - up * 0.5, r * 0.45, r * 0.4, 0.3, 0, Math.PI * 2); ctx.fillStyle = '#1C5738'; ctx.fill();
     });
   }
 
   function deskChair(x, y) {
-    shadowEllipse(x, y, 0.32, 0.32, 0.12);
+    shadowEllipse(x, y, 0.34, 0.34, 0.26);
     prop(x, y, function () {
       var p = P(x, y, 0);
       var s = cam.s;
       ctx.save(); ctx.translate(p.x, p.y);
-      ctx.beginPath(); ctx.ellipse(0, 0, 0.34 * TW * s, 0.2 * TW * s, 0, 0, Math.PI * 2); ctx.fillStyle = '#454B52'; ctx.fill();
-      ctx.beginPath(); ctx.ellipse(0, -0.46 * ZH * s, 0.3 * TW * s, 0.3 * TW * s, 0, 0, Math.PI * 2); ctx.fillStyle = '#5B626A'; ctx.fill();
-      ctx.beginPath(); ctx.ellipse(0, -0.62 * ZH * s, 0.26 * TW * s, 0.34 * TW * s, 0, 0, Math.PI * 2); ctx.fillStyle = '#6E7680'; ctx.fill();
+      /* 바퀴 다리 */
+      ctx.strokeStyle = 'rgba(10,12,16,.9)'; ctx.lineWidth = Math.max(1, 1.4 * s);
+      for (var i = -1; i <= 1; i += 2) {
+        ctx.beginPath(); ctx.moveTo(0, -0.2 * ZH * s); ctx.lineTo(i * 0.28 * TW * s, 0.02 * TW * s); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.ellipse(0, 0, 0.34 * TW * s, 0.16 * TW * s, 0, 0, Math.PI * 2); ctx.fillStyle = '#0C1016'; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, -0.44 * ZH * s, 0.3 * TW * s, 0.26 * TW * s, 0, 0, Math.PI * 2); ctx.fillStyle = MAT.leatherDk; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, -0.6 * ZH * s, 0.26 * TW * s, 0.34 * TW * s, 0, 0, Math.PI * 2); ctx.fillStyle = MAT.leather; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, -0.64 * ZH * s, 0.2 * TW * s, 0.26 * TW * s, 0, 0, Math.PI * 2); ctx.fillStyle = MAT.leatherLit; ctx.globalAlpha = .5; ctx.fill(); ctx.globalAlpha = 1;
       ctx.restore();
     });
   }
 
   function sofa(x, y, w, d, col) {
-    col = col || '#7E8A80';
+    col = col || '#3C2C22';
     prop(x + w / 2, y + d / 2, function () {
-      shadowEllipse(x + w / 2, y + d / 2, w * 0.55, d * 0.7, 0.13);
-      rect3(x, y + d * 0.55, w, d * 0.45, 0, 0.55, shade(col, 26), col, shade(col, -18), 'rgba(20,20,20,.12)');
-      rect3(x, y, w, d * 0.55, 0.55, 0.62, shade(col, 40), shade(col, 8), shade(col, -24), 'rgba(20,20,20,.10)');
+      shadowEllipse(x + w / 2, y + d / 2, w * 0.55, d * 0.7, 0.3);
+      rect3(x, y + d * 0.55, w, d * 0.45, 0, 0.55, shade(col, 16), col, shade(col, -14), 'rgba(0,0,0,.45)');
+      rect3(x, y, w, d * 0.55, 0.55, 0.62, shade(col, 26), shade(col, 2), shade(col, -20), 'rgba(0,0,0,.4)');
+      /* 버튼 장식 */
+      for (var i = 0; i < 3; i++) {
+        var p = P(x + w * (0.2 + i * 0.3), y + d * 0.28, 1.15);
+        /* noop */ void p;
+      }
     });
   }
 
   function roundTable(x, y, r, col) {
     prop(x, y, function () {
-      shadowEllipse(x, y, r * 1.1, r * 1.1, 0.14);
+      shadowEllipse(x, y, r * 1.15, r * 1.15, 0.3);
       var p = P(x, y, 0), top = P(x, y, 0.74), s = cam.s;
-      ctx.beginPath(); ctx.moveTo(p.x - r * TW * s * 0.32, p.y); ctx.lineTo(top.x - r * TW * s * 0.32, top.y);
-      ctx.lineTo(top.x + r * TW * s * 0.32, top.y); ctx.lineTo(p.x + r * TW * s * 0.32, p.y); ctx.closePath();
-      ctx.fillStyle = '#8A6A48'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(p.x - r * TW * s * 0.3, p.y); ctx.lineTo(top.x - r * TW * s * 0.3, top.y);
+      ctx.lineTo(top.x + r * TW * s * 0.3, top.y); ctx.lineTo(p.x + r * TW * s * 0.3, p.y); ctx.closePath();
+      ctx.fillStyle = '#2A1B0F'; ctx.fill();
       ctx.beginPath(); ctx.ellipse(top.x, top.y, r * TW * s, r * TW * s * 0.55, 0, 0, Math.PI * 2);
-      ctx.fillStyle = col || '#E6DAC4'; ctx.fill(); ctx.strokeStyle = 'rgba(90,70,40,.28)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = col || MAT.deskTop; ctx.fill();
+      ctx.strokeStyle = 'rgba(235,208,138,.45)'; ctx.lineWidth = 1; ctx.stroke();
     });
   }
 
-  function monitor(x, y, w, z) {
-    prop(x, y, function () {
-      var a = P(x - w / 2, y, z || 1.05), b = P(x + w / 2, y, z || 1.05);
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-      ctx.lineTo(b.x, b.y - 0.7 * ZH * cam.s); ctx.lineTo(a.x, a.y - 0.7 * ZH * cam.s); ctx.closePath();
-      ctx.fillStyle = '#1E2227'; ctx.fill();
-      var g = ctx.createLinearGradient(a.x, a.y - 0.7 * ZH * cam.s, b.x, b.y);
-      g.addColorStop(0, '#2E5A72'); g.addColorStop(1, '#16323F');
-      ctx.fillStyle = g; ctx.fillRect(a.x + 2, a.y - 0.7 * ZH * cam.s + 2, (b.x - a.x) - 4, (0.7 * ZH * cam.s) - 4);
-    });
+  /* ---------- trading screens ---------- */
+  function candleChart(px, py, w, h, seed) {
+    var n = Math.max(4, Math.round(w / 5));
+    var step = w / n;
+    for (var i = 0; i < n; i++) {
+      var r = rnd(seed + i * 3.1), r2 = rnd(seed + i * 7.7);
+      var cw = Math.max(1.1, step * 0.5);
+      var x = px + i * step + (step - cw) / 2;
+      var base = py + h * (0.3 + r * 0.42);
+      var hh = h * (0.1 + r2 * 0.28);
+      var isUp = rnd(seed + i * 5.3) > 0.4;
+      ctx.fillStyle = isUp ? 'rgba(47,207,139,.92)' : 'rgba(255,95,95,.92)';
+      ctx.fillRect(x, base - hh, cw, hh);
+      ctx.fillRect(x + cw * 0.4, base - hh - h * 0.1, Math.max(.6, cw * 0.2), h * 0.1);
+      ctx.fillRect(x + cw * 0.4, base, Math.max(.6, cw * 0.2), h * 0.08);
+    }
+  }
+  function drawScreen(cx, y, w, z, seed, kind) {
+    var a = P(cx - w / 2, y, z), b = P(cx + w / 2, y, z);
+    var s = cam.s;
+    var hpx = 0.56 * ZH * s;
+    if (b.x - a.x < 3) { hpx = Math.max(4, hpx); }
+    /* 스탠드 */
+    ctx.fillStyle = '#0A0E14';
+    ctx.fillRect((a.x + b.x) / 2 - Math.max(.8, 1.2 * s), a.y, Math.max(1.6, 2.4 * s), 3 * s);
+    /* 베젤 */
+    ctx.fillStyle = '#0A0E14';
+    ctx.fillRect(a.x, a.y - hpx, b.x - a.x, hpx);
+    var g = ctx.createLinearGradient(a.x, a.y - hpx, b.x, a.y);
+    g.addColorStop(0, '#0B1E2A'); g.addColorStop(1, '#050D16');
+    ctx.fillStyle = g;
+    ctx.fillRect(a.x + 1, a.y - hpx + 1, (b.x - a.x) - 2, hpx - 2);
+    if (kind === 'book') {
+      /* 호가창 */
+      for (var i = 0; i < 5; i++) {
+        var ww = (b.x - a.x) * (0.2 + rnd(seed + i * 2.3) * 0.55);
+        ctx.fillStyle = i % 2 ? 'rgba(47,207,139,.5)' : 'rgba(255,95,95,.45)';
+        ctx.fillRect(a.x + 1.5, a.y - hpx + 2 + i * (hpx - 4) / 5, ww, Math.max(1, (hpx - 6) / 5));
+      }
+    } else if (b.x - a.x > 7) {
+      candleChart(a.x + 2, a.y - hpx * 0.8, (b.x - a.x) - 4, hpx * 0.62, seed);
+      ctx.fillStyle = 'rgba(47,207,139,.22)';
+      ctx.fillRect(a.x + 1, a.y - 2.4, (b.x - a.x) - 2, 1.2);
+    }
+    /* 화면 반사광 */
+    ctx.fillStyle = 'rgba(150,210,240,.06)';
+    ctx.beginPath(); ctx.moveTo(a.x + 1, a.y - hpx + 1); ctx.lineTo(a.x + (b.x - a.x) * 0.35, a.y - hpx + 1);
+    ctx.lineTo(a.x + (b.x - a.x) * 0.12, a.y - 1); ctx.lineTo(a.x + 1, a.y - 1); ctx.closePath(); ctx.fill();
+  }
+  function monitorBank(cx, y, span, z, seed, kind) {
+    var n = 3, each = span / n;
+    for (var k = 0; k < n; k++) {
+      drawScreen(cx - span / 2 + each * (k + 0.5), y, each * 0.92, z + (k === 1 ? 0.1 : 0), seed * 7 + k * 3, (k === 2 || kind === 'book') ? 'book' : 'chart');
+    }
   }
 
   function rug(x, y, w, d, col1, col2) {
     prop(x + w / 2, y + d / 2, function () {
       var p = [P(x, y), P(x + w, y), P(x + w, y + d), P(x, y + d)];
-      poly(p, col1 || 'rgba(222,208,186,.55)');
+      poly(p, col1 || 'rgba(20,30,48,.86)');
       var q = [P(x + 0.3, y + 0.3), P(x + w - 0.3, y + 0.3), P(x + w - 0.3, y + d - 0.3), P(x + 0.3, y + d - 0.3)];
-      poly(q, null, col2 || 'rgba(150,120,80,.22)', 1);
+      poly(q, null, col2 || 'rgba(200,162,74,.32)', 1.1);
     });
   }
 
-  /* ---------------- vertical garden / atrium tree ---------------- */
-  function bigTree(x, y) {
-    prop(x, y, function () {
-      shadowEllipse(x, y, 2.4, 2.4, 0.15);
-      var b = P(x, y, 0), t = P(x, y, 5.4), s = cam.s;
-      var w0 = 0.55 * TW * s, w1 = 0.26 * TW * s;
-      ctx.beginPath(); ctx.moveTo(b.x - w0, b.y); ctx.quadraticCurveTo(b.x - w1 * 1.4, (b.y + t.y) / 2, t.x - w1, t.y);
-      ctx.lineTo(t.x + w1, t.y); ctx.quadraticCurveTo(b.x + w1 * 1.4, (b.y + t.y) / 2, b.x + w0, b.y);
-      ctx.closePath();
-      var g = ctx.createLinearGradient(b.x - w0, 0, b.x + w0, 0);
-      g.addColorStop(0, '#9A7A52'); g.addColorStop(.45, '#7A5C38'); g.addColorStop(1, '#5A4226');
-      ctx.fillStyle = g; ctx.fill();
-      var blobs = [
-        [0, -2.6, 3.3, '#2C6047'], [-2.0, -1.2, 2.4, '#35704F'], [2.1, -1.4, 2.5, '#3E7A56'],
-        [-0.7, -3.9, 2.4, '#4C8B62'], [1.2, -3.6, 2.1, '#2F6B4A'], [-2.8, -2.6, 1.7, '#4A8A60'],
-        [0.2, -5.1, 1.9, '#5A9C6C'], [3.1, -2.6, 1.5, '#35704F']
-      ];
-      blobs.forEach(function (b2) {
-        var c = P(x + b2[0] * 0.95, y + b2[1] * 0.36, 6.4 + (-b2[1]) * 0.62);
-        var r = b2[2] * TW * s * 0.51;
-        var gg = ctx.createRadialGradient(c.x - r * .35, c.y - r * .45, r * .12, c.x, c.y, r);
-        gg.addColorStop(0, shade(b2[3], 34)); gg.addColorStop(1, b2[3]);
-        ctx.beginPath(); ctx.ellipse(c.x, c.y, r, r * 0.9, 0, 0, Math.PI * 2); ctx.fillStyle = gg; ctx.fill();
-      });
-    });
-  }
-
-  /* 1784 중앙 스마트 아트리움 — 수직 정원 기둥 + 스카이라이트 링 */
-  function atriumCore(cx, cy) {
+  /* ---------------- 중앙 시세 기둥 (LED market tower) ---------------- */
+  function tickerTower(cx, cy) {
     prop(cx, cy, function () {
-      shadowEllipse(cx, cy, 1.5, 1.5, 0.15);
-      /* 스톤 플랜터 */
-      rect3(cx - 1.05, cy - 1.05, 2.1, 2.1, 0, 0.55, '#F4EFE4', '#DCD5C6', '#C8C0AF', 'rgba(90,80,60,.16)');
-      var base = P(cx, cy, 0.55), top = P(cx, cy, 4.9), s = cam.s;
-      /* 유리 기둥 */
-      var wTop = 0.55 * TW * s, wBot = 0.78 * TW * s;
-      ctx.beginPath();
-      ctx.moveTo(base.x - wBot, base.y); ctx.lineTo(top.x - wTop, top.y);
-      ctx.lineTo(top.x + wTop, top.y); ctx.lineTo(base.x + wBot, base.y);
-      ctx.closePath();
-      var gg = ctx.createLinearGradient(base.x - wBot, 0, base.x + wBot, 0);
-      gg.addColorStop(0, 'rgba(206,232,230,.55)'); gg.addColorStop(.5, 'rgba(236,246,240,.35)'); gg.addColorStop(1, 'rgba(196,222,220,.5)');
-      ctx.fillStyle = gg; ctx.fill();
-      ctx.strokeStyle = 'rgba(42,46,51,.35)'; ctx.lineWidth = 1.2; ctx.stroke();
-      /* 수직 정원 — 기둥 안쪽 이끼·잎 */
-      var rows = 16;
-      for (var i = 0; i < rows; i++) {
-        var t = i / rows;
-        var yy = base.y + (top.y - base.y) * (0.08 + t * 0.9);
-        var ww = (wBot + (wTop - wBot) * t) * 0.86;
-        for (var k = -1; k <= 1; k++) {
-          var px = base.x + k * ww * 0.42 + Math.sin(i * 1.7 + k) * ww * 0.1;
-          ctx.beginPath(); ctx.ellipse(px, yy, (1.7 + ((i + k + 3) % 3)) * s, (1.5 + ((i + k + 2) % 3)) * s, 0, 0, Math.PI * 2);
-          ctx.fillStyle = ['#4E8A62', '#6EA878', '#3E7A52', '#8FBF93'][(i + k + 4) % 4]; ctx.fill();
-        }
-      }
-      /* 상단 링 */
-      ctx.beginPath(); ctx.ellipse(top.x, top.y, wTop * 1.15, wTop * 0.5, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(42,46,51,.5)'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(top.x, top.y, wTop * 1.15, wTop * 0.5, 0, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,253,240,.5)'; ctx.fill();
-      /* 유리 기둥 위 연결 프레임 */
-      [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) {
-        var a = P(cx + d[0] * 1.0, cy + d[1] * 1.0, 0.55), b = P(cx + d[0] * 1.0, cy + d[1] * 1.0, 3.6);
-        line(a, b, 'rgba(42,46,51,.28)', 1.4);
-      });
-      /* 화단 이름 */
-      var nm = P(cx, cy + 1.28, 0.08);
-      ctx.save(); ctx.textAlign = 'center';
-      ctx.font = '900 ' + Math.max(6, 6.4 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillStyle = 'rgba(70,90,66,.6)';
-      ctx.fillText('1784 SMART ATRIUM', nm.x, nm.y);
+      var s = cam.s, R = 0.95;
+      shadowEllipse(cx, cy, 1.9, 1.9, 0.42);
+      /* 스톤 베이스 */
+      rect3(cx - R - 0.25, cy - R - 0.25, (R + 0.25) * 2, (R + 0.25) * 2, 0, 0.42, '#2A303A', '#1B2028', '#12161C', 'rgba(200,162,74,.4)');
+      rect3(cx - R, cy - R, R * 2, R * 2, 0.42, 0.5, '#141A22', '#0C1016', '#080B10', 'rgba(200,162,74,.55)');
+      /* LED 바디 */
+      rect3(cx - R, cy - R, R * 2, R * 2, 0.92, 3.5, '#0A121C', '#070C13', '#05090E', 'rgba(200,162,74,.35)');
+      /* 두 면의 시세 패널 */
+      screenFrameY(cx - R + 0.06, cx + R - 0.06, cy + R + 0.012, 1.0, 4.28, 'rgba(200,162,74,.5)');
+      /* 황동 캡 */
+      rect3(cx - R - 0.12, cy - R - 0.12, (R + 0.12) * 2, (R + 0.12) * 2, 4.42, 0.18, '#D8B463', '#8A6A2A', '#6B5220', 'rgba(255,235,180,.5)');
+      var c = P(cx, cy, 4.86);
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(242,200,119,.98)';
+      ctx.font = '900 ' + Math.max(6, 6.2 * s / .55).toFixed(1) + 'px ' + FONT;
+      ctx.fillText('TUNNI MARKETS', c.x, c.y);
       ctx.restore();
+      /* 글로우 */
+      var gl = ctx.createRadialGradient(P(cx, cy, 4.4).x, P(cx, cy, 4.4).y, 1, P(cx, cy, 4.4).x, P(cx, cy, 4.4).y, 70 * s);
+      gl.addColorStop(0, 'rgba(90,190,240,.22)'); gl.addColorStop(1, 'rgba(90,190,240,0)');
+      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(P(cx, cy, 4.4).x, P(cx, cy, 4.4).y, 70 * s, 0, Math.PI * 2); ctx.fill();
     });
   }
 
@@ -2000,102 +2212,257 @@ var TVE = window.TVE || {};
   function boardY(x0, x1, y, z0, z1, title, sub, accent, bars) {
     prop((x0 + x1) / 2, y, function () {
       var q = [P(x0, y, z0), P(x1, y, z0), P(x1, y, z1), P(x0, y, z1)];
-      poly(q, 'rgba(22,30,38,.94)');
-      poly(q, null, 'rgba(42,46,51,.9)', 2.2);
-      var c = P((x0 + x1) / 2, y, (z0 + z1) / 2 + (z1 - z0) * 0.24);
-      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = '900 ' + Math.max(6.4, 7.4 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.shadowColor = accent; ctx.shadowBlur = 12;
-      ctx.fillStyle = '#F4FBF7'; ctx.fillText(title, c.x, c.y);
-      ctx.font = '700 ' + Math.max(5.2, 5.6 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillStyle = accent; ctx.fillText(sub, c.x, c.y + 9 * cam.s / .55);
-      ctx.restore();
-      if (bars) {
-        var base = P(x0 + 0.35, y, z0 + 0.35), s = cam.s;
-        for (var i = 0; i < 5; i++) {
-          var h = (0.28 + (i % 3) * 0.28) * ZH * s;
-          var bx = base.x + i * (x1 - x0 - 0.4) / 5 * TW * s;
-          ctx.fillStyle = i % 3 === 1 ? accent : 'rgba(143,191,147,.85)';
-          ctx.fillRect(bx, base.y - h, 0.36 * TW * s, h);
+      poly(q, '#080D14');
+      poly(q, null, 'rgba(200,162,74,.45)', 1.4);
+      planeY(x0, x1, y - 0.01, z0, z1, function (w, h) {
+        ledBack(w, h);
+        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        ctx.fillStyle = accent;
+        ctx.font = '900 ' + Math.max(0.1, h * 0.2).toFixed(3) + 'px ' + FONT;
+        ctx.fillText(title, w * 0.05, h * 0.1);
+        ctx.fillStyle = 'rgba(226,238,246,.72)';
+        ctx.font = '800 ' + Math.max(0.07, h * 0.12).toFixed(3) + 'px ' + FONT;
+        ctx.fillText(sub, w * 0.05, h * 0.34);
+        if (bars) {
+          var n = 9, bw = (w * 0.9) / n;
+          for (var i = 0; i < n; i++) {
+            var up = rnd(i * 3.7) > 0.42;
+            var bh = h * (0.1 + rnd(i * 5.1) * 0.3);
+            ctx.fillStyle = up ? 'rgba(47,207,139,.85)' : 'rgba(255,95,95,.8)';
+            ctx.fillRect(w * 0.05 + i * bw, h * 0.94 - bh, bw * 0.62, bh);
+          }
+        } else {
+          for (var k = 0; k < 3; k++) {
+            ctx.fillStyle = k === 0 ? 'rgba(47,207,139,.8)' : k === 1 ? 'rgba(242,200,119,.8)' : 'rgba(255,95,95,.7)';
+            ctx.fillRect(w * 0.05, h * (0.62 + k * 0.11), w * (0.9 - k * 0.2), h * 0.045);
+          }
         }
-      }
+      });
     });
   }
   function boardX(y0, y1, x, z0, z1, title, sub, accent) {
     prop(x, (y0 + y1) / 2, function () {
       var q = [P(x, y0, z0), P(x, y1, z0), P(x, y1, z1), P(x, y0, z1)];
-      poly(q, 'rgba(22,30,38,.94)');
-      poly(q, null, 'rgba(42,46,51,.9)', 2.2);
-      var c = P(x, (y0 + y1) / 2, (z0 + z1) / 2);
-      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = '900 ' + Math.max(6, 6.8 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillStyle = '#F4FBF7'; ctx.shadowColor = accent; ctx.shadowBlur = 10;
-      ctx.fillText(title, c.x, c.y);
-      ctx.font = '700 ' + Math.max(5, 5.4 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillStyle = accent; ctx.fillText(sub, c.x, c.y + 8 * cam.s / .55);
-      ctx.restore();
-    });
-  }
-
-  /* ---------------- 3인 워룸 테이블 ---------------- */
-  function warTable(x, y, w, seats) {
-    prop(x + w / 2, y, function () {
-      shadowEllipse(x + w / 2, y + 0.6, w * 0.55, 0.75, 0.13);
-      rect3(x, y, w, 1.2, 0, 0.74, '#F2E9D7', '#B79C76', '#9C815C', 'rgba(80,60,35,.22)');
-      /* 하단 전선 트레이 */
-      rect3(x + 0.2, y + 0.98, w - 0.4, 0.12, 0.18, 0.12, '#DDD6C8', '#B8B1A3', '#A29B8D');
-      seats.forEach(function (sx) { monitor(sx, y + 0.18, 0.86, 1.42); });
-      seats.forEach(function (sx) { deskChair(sx, y + 1.62); });
-      /* 회의용 태블릿·컵 */
-      var p = P(x + 0.9, y + 0.55, 0.8), s = cam.s;
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, 0.14 * TW * s, 0.09 * TW * s, 0, 0, Math.PI * 2); ctx.fillStyle = '#FFFDF8'; ctx.fill();
-      var q2 = P(x + w - 1.0, y + 0.55, 0.8);
-      ctx.beginPath(); ctx.ellipse(q2.x, q2.y, 0.14 * TW * s, 0.09 * TW * s, 0, 0, Math.PI * 2); ctx.fillStyle = '#FFFDF8'; ctx.fill();
-    });
-  }
-
-  /* ---------------- 커피바 ---------------- */
-  function coffeeBar(x, y, w) {
-    prop(x + w / 2, y, function () {
-      shadowEllipse(x + w / 2, y + 0.45, w * 0.55, 0.6, 0.14);
-      rect3(x, y, w, 0.9, 0, 1.05, '#EFE8DA', '#C9C2B4', '#B0A898', 'rgba(70,60,45,.16)');
-      rect3(x + 0.2, y + 0.1, 1.3, 0.6, 1.05, 0.55, '#C9CED4', '#8E959C', '#767D84');
-      rect3(x + 1.9, y + 0.12, 0.8, 0.5, 1.05, 0.28, '#E4E8EC', '#B4BCC4', '#9AA2AA');
-      var q = [P(x + 0.3, y + 0.02, 2.5), P(x + w - 0.3, y + 0.02, 2.5), P(x + w - 0.3, y + 0.02, 3.9), P(x + 0.3, y + 0.02, 3.9)];
-      poly(q, 'rgba(26,32,28,.92)'); poly(q, null, 'rgba(201,162,114,.7)', 1.2);
-      var t = P(x + w / 2, y + 0.02, 3.35);
-      ctx.save(); ctx.textAlign = 'center'; ctx.fillStyle = '#F4C98A';
-      ctx.font = '900 ' + Math.max(6, 6.8 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillText('ATRIUM COFFEE · TUNNI ROAST', t.x, t.y);
-      ctx.fillStyle = 'rgba(255,255,255,.55)';
-      ctx.font = '600 ' + Math.max(5.2, 5.4 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillText('flat white · hand drip · barley tea', t.x, t.y + 9 * cam.s / .55);
-      ctx.restore();
-      /* 스툴 */
-      [0.55, 1.35, 2.15].forEach(function (dx) {
-        var sx = x + dx * w / 2.8 + 0.3, p0 = P(sx, y + 1.35, 0.62), s = cam.s;
-        line(P(sx, y + 1.35, 0), p0, '#5A6068', 2 * s);
-        ctx.beginPath(); ctx.ellipse(p0.x, p0.y, 0.28 * TW * s, 0.16 * TW * s, 0, 0, Math.PI * 2);
-        ctx.fillStyle = '#C9A272'; ctx.fill();
+      poly(q, '#080D14');
+      poly(q, null, 'rgba(200,162,74,.45)', 1.4);
+      planeXx(x + 0.01, y0, y1, z0, z1, function (w, h) {
+        ledBack(w, h);
+        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        ctx.fillStyle = accent;
+        ctx.font = '900 ' + Math.max(0.1, h * 0.16).toFixed(3) + 'px ' + FONT;
+        ctx.fillText(title, w * 0.07, h * 0.1);
+        ctx.fillStyle = 'rgba(226,238,246,.7)';
+        ctx.font = '800 ' + Math.max(0.07, h * 0.1).toFixed(3) + 'px ' + FONT;
+        ctx.fillText(sub, w * 0.07, h * 0.32);
+        for (var i = 0; i < 4; i++) {
+          ctx.fillStyle = i % 2 ? 'rgba(47,207,139,.55)' : 'rgba(255,95,95,.45)';
+          ctx.fillRect(w * 0.07, h * (0.5 + i * 0.11), w * (0.82 - i * 0.1), h * 0.05);
+        }
       });
     });
   }
 
-  /* ---------------- 계단식 우드 스탠드 ---------------- */
-  function stepSeating(x, y, w, d) {
+  /* ---------------- 트레이딩 데스크 (멀티 모니터) ---------------- */
+  function warTable(x, y, w, seats) {
+    prop(x + w / 2, y, function () {
+      shadowEllipse(x + w / 2, y + 0.6, w * 0.58, 0.8, 0.36);
+      rect3(x, y, w, 1.2, 0, 0.74, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.3)');
+      /* 황동 인레이 + 서류 */
+      line(P(x + 0.12, y + 1.12, 0.75), P(x + w - 0.12, y + 1.12, 0.75), 'rgba(235,208,138,.45)', 1.1);
+      /* 하단 전선 트레이 */
+      rect3(x + 0.2, y + 1.0, w - 0.4, 0.13, 0.14, 0.13, '#1B212A', '#11161D', '#0B0F15');
+      /* 좌석별 멀티 모니터 */
+      seats.forEach(function (sx, i) { monitorBank(sx, y + 0.16, 1.5, 1.02, i + 1); });
+      seats.forEach(function (sx) { deskChair(sx, y + 1.68); });
+      /* 서류 · 전화기 · 컵 */
+      var p = P(x + 0.75, y + 0.55, 0.78), s = cam.s;
+      ctx.fillStyle = 'rgba(232,226,212,.9)';
+      ctx.fillRect(p.x - 3 * s, p.y - 5 * s, 8 * s, 5 * s);
+      ctx.fillStyle = 'rgba(200,162,74,.35)';
+      ctx.fillRect(p.x - 3 * s, p.y - 5 * s, 8 * s, 1.2 * s);
+      var q2 = P(x + w - 0.85, y + 0.55, 0.78);
+      ctx.beginPath(); ctx.ellipse(q2.x, q2.y, 0.16 * TW * s, 0.1 * TW * s, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#EFEFEA'; ctx.fill();
+      for (var i2 = 0; i2 < 2; i2++) {
+        var ph = P(x + w - 0.55, y + 0.95 - i2 * 0.22, 0.8);
+        ctx.fillStyle = '#151A21';
+        ctx.fillRect(ph.x - 3 * s, ph.y - 2 * s, 7 * s, 3 * s);
+        ctx.fillStyle = i2 ? 'rgba(47,207,139,.85)' : 'rgba(255,95,95,.8)';
+        ctx.fillRect(ph.x + 2 * s, ph.y - 1.6 * s, 1.4 * s, 1.2 * s);
+      }
+    });
+  }
+
+  /* ---------------- 커피 · 위스키 바 ---------------- */
+  function coffeeBar(x, y, w) {
+    prop(x + w / 2, y, function () {
+      var s = cam.s;
+      shadowEllipse(x + w / 2, y + 0.45, w * 0.58, 0.6, 0.34);
+      rect3(x, y, w, 0.9, 0, 1.05, '#2A1B0F', '#1A1108', '#120B05', 'rgba(200,162,74,.35)');
+      line(P(x + 0.08, y + 0.02, 1.06), P(x + w - 0.08, y + 0.02, 1.06), 'rgba(235,208,138,.55)', 1.4);
+      /* 에스프레소 머신 */
+      rect3(x + 0.2, y + 0.12, 1.15, 0.6, 1.05, 0.62, '#8C9199', '#4A5058', '#2C323A', 'rgba(0,0,0,.4)');
+      ctx.fillStyle = 'rgba(242,200,119,.85)';
+      ctx.fillRect(P(x + 0.28, y + 0.2, 1.5).x, P(x + 0.28, y + 0.2, 1.5).y - 2, 12 * s, 2);
+      /* 병 선반 (백라이트) */
+      var q = [P(x + 0.3, y + 0.02, 2.45), P(x + w - 0.3, y + 0.02, 2.45), P(x + w - 0.3, y + 0.02, 3.75), P(x + 0.3, y + 0.02, 3.75)];
+      poly(q, 'rgba(10,14,20,.94)'); poly(q, null, 'rgba(200,162,74,.6)', 1.2);
+      var t = P(x + w / 2, y + 0.02, 3.48);
+      ctx.save(); ctx.textAlign = 'center';
+      ctx.fillStyle = '#F2C877';
+      ctx.font = '900 ' + Math.max(6, 6.6 * cam.s / .55).toFixed(1) + 'px ' + FONT;
+      ctx.fillText('THE FLOOR BAR', t.x, t.y);
+      ctx.fillStyle = 'rgba(255,255,255,.5)';
+      ctx.font = '600 ' + Math.max(5, 5.2 * cam.s / .55).toFixed(1) + 'px ' + FONT;
+      ctx.fillText('espresso · bourbon · sparkling', t.x, t.y + 8.5 * cam.s / .55);
+      ctx.restore();
+      /* 병 */
+      for (var i = 0; i < 6; i++) {
+        var bx = P(x + 0.45 + i * (w - 0.9) / 6, y + 0.02, 2.55);
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(198,126,52,.9)' : i % 3 === 1 ? 'rgba(120,160,90,.85)' : 'rgba(180,120,60,.8)';
+        ctx.fillRect(bx.x - 1.4 * s, bx.y - 12 * s, 3 * s, 12 * s);
+        ctx.fillRect(bx.x - 0.7 * s, bx.y - 17 * s, 1.4 * s, 5 * s);
+      }
+      /* 스툴 */
+      [0.55, 1.35, 2.15].forEach(function (dx) {
+        var sx = x + dx * w / 2.8 + 0.3, p0 = P(sx, y + 1.4, 0.66);
+        line(P(sx, y + 1.4, 0), p0, '#3A4048', 2 * s);
+        ctx.beginPath(); ctx.ellipse(p0.x, p0.y, 0.28 * TW * s, 0.16 * TW * s, 0, 0, Math.PI * 2);
+        ctx.fillStyle = MAT.leather; ctx.fill();
+        ctx.strokeStyle = 'rgba(235,208,138,.3)'; ctx.lineWidth = 1; ctx.stroke();
+      });
+    });
+  }
+
+  /* ---------------- 트레이딩 플로어 데스크 뱅크 ---------------- */
+  function deskBank(x, y, w, d) {
     prop(x + w / 2, y + d / 2, function () {
-      for (var i = 0; i < 3; i++) {
-        var z0 = i * 0.42;
-        rect3(x + i * 0.0, y + d - (i + 1) * (d / 3), w, d / 3, 0, z0 + 0.42,
-          i === 2 ? '#E3D3B8' : '#EEE2CB', '#C2A982', '#A98D66', 'rgba(90,70,45,.16)');
+      /* 2열 대향 데스크 */
+      var rows = [y + 0.2, y + d - 1.55];
+      rows.forEach(function (ry, ri) {
+        rect3(x, ry, w, 0.95, 0, 0.74, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.28)');
+        line(P(x + 0.1, ry + 0.9, 0.75), P(x + w - 0.1, ry + 0.9, 0.75), 'rgba(235,208,138,.4)', 1);
+        var n = 2;
+        for (var i = 0; i < n; i++) {
+          var cx = x + w * (0.28 + i * 0.44);
+          monitorBank(cx, ry + (ri ? -0.02 : 0.98), 1.25, 1.0, ri * 3 + i + 2);
+          deskChair(cx, ry + (ri ? -0.55 : 1.5));
+        }
+        /* 서류 뭉치 */
+        var pp = P(x + w - 0.25, ry + 0.45, 0.78), s = cam.s;
+        ctx.fillStyle = 'rgba(228,222,206,.85)';
+        ctx.fillRect(pp.x - 3 * s, pp.y - 4 * s, 7 * s, 4 * s);
+      });
+      /* 중앙 파티션 + LED 스트립 */
+      rect3(x + 0.1, y + d / 2 - 0.12, w - 0.2, 0.24, 0.74, 0.75, '#1D232C', '#12171E', '#0A0E14', 'rgba(200,162,74,.25)');
+      line(P(x + 0.12, y + d / 2, 1.5), P(x + w - 0.12, y + d / 2, 1.5), 'rgba(90,190,240,.55)', 1.6);
+    });
+  }
+
+  /* ---------------- 글래스 월 ---------------- */
+  function glassSeg(a, b, h, opts) {
+    opts = opts || {};
+    var q = [P(a[0], a[1], 0), P(b[0], b[1], 0), P(b[0], b[1], h), P(a[0], a[1], h)];
+    poly(q, opts.tint || 'rgba(120,180,215,.10)');
+    poly(q, null, 'rgba(200,162,74,.42)', 1.1);
+    /* 황동 프레임 */
+    line(P(a[0], a[1], h), P(b[0], b[1], h), 'rgba(216,180,99,.95)', 2.2);
+    line(P(a[0], a[1], 0.06), P(b[0], b[1], 0.06), 'rgba(216,180,99,.6)', 1.6);
+    var len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    var steps = Math.max(1, Math.round(len / 1.1));
+    for (var i = 0; i <= steps; i++) {
+      var t = i / steps;
+      var mx = a[0] + (b[0] - a[0]) * t, my = a[1] + (b[1] - a[1]) * t;
+      line(P(mx, my, 0.06), P(mx, my, h), 'rgba(200,162,74,.22)', 0.9);
+    }
+    /* 유리 반사 */
+    var r0 = P(a[0], a[1], h * 0.9), r1 = P(b[0], b[1], h * 0.55);
+    line(r0, r1, 'rgba(255,255,255,.10)', 3);
+  }
+
+  /* ---------------- WAR ROOM : 자산배분 전략실 ---------------- */
+  function warRoom(x0, y0, x1, y1) {
+    prop((x0 + x1) / 2, (y0 + y1) / 2 + 0.1, function () {
+      var s = cam.s, H = 3.3;
+      /* 바닥 카펫 */
+      var q = [P(x0 + 0.06, y0 + 0.06), P(x1 - 0.06, y0 + 0.06), P(x1 - 0.06, y1 - 0.06), P(x0 + 0.06, y1 - 0.06)];
+      poly(q, 'rgba(26,40,62,.94)');
+      poly(q, null, 'rgba(200,162,74,.28)', 1.2);
+      var q2 = [P(x0 + 0.5, y0 + 0.4), P(x1 - 0.5, y0 + 0.4), P(x1 - 0.5, y1 - 0.4), P(x0 + 0.5, y1 - 0.4)];
+      poly(q2, null, 'rgba(200,162,74,.16)', 1);
+      /* 마켓 맵 스크린 */
+      screenFrameY(x0 + 0.9, x1 - 0.9, y0 + 0.1, 1.25, 3.0, 'rgba(200,162,74,.6)');
+      planeY(x0 + 0.94, x1 - 0.94, y0 + 0.09, 1.29, 2.96, function (w, h) { paintMarketMap(w, h); });
+      /* 회의 테이블 */
+      var tx = x0 + 1.5, tw = (x1 - x0) - 3.0, ty = (y0 + y1) / 2 - 0.65;
+      shadowEllipse(tx + tw / 2, ty + 0.65, tw * 0.55, 0.9, 0.4);
+      rect3(tx, ty, tw, 1.3, 0, 0.76, '#3B2617', '#28180D', '#1B1008', 'rgba(200,162,74,.4)');
+      line(P(tx + 0.12, ty + 0.05, 0.77), P(tx + tw - 0.12, ty + 0.05, 0.77), 'rgba(235,208,138,.5)', 1.2);
+      /* 테이블 위 서류 · 노트북 · 물병 */
+      for (var i = 0; i < 5; i++) {
+        var dx = tx + 0.5 + i * (tw - 1.0) / 5;
+        var pp = P(dx, ty + 0.45 + (i % 2) * 0.35, 0.8);
+        ctx.fillStyle = i % 2 ? 'rgba(232,226,212,.9)' : 'rgba(140,180,205,.35)';
+        ctx.fillRect(pp.x - 4 * s, pp.y - 3 * s, 9 * s, 5 * s);
+        ctx.fillStyle = 'rgba(47,207,139,.5)';
+        ctx.fillRect(pp.x - 4 * s, pp.y - 3 * s, 9 * s, 1 * s);
       }
-      /* 쿠션 */
-      for (var k = 0; k < 3; k++) {
-        var cx0 = x + 0.4 + k * (w - 0.8) / 3;
-        rect3(cx0, y + d - (d / 3) * 0.62, (w - 1.0) / 3, 0.5, 1.26, 0.16, '#8FBF93', '#5E9B6E', '#417F58');
-      }
-      /* 사이드 테이블 */
-      roundTable(x + w - 0.7, y + d * 0.24, 0.42, '#E6DAC4');
+      var lap = P(tx + tw * 0.32, ty + 0.28, 0.82);
+      ctx.fillStyle = '#151A21'; ctx.fillRect(lap.x - 5 * s, lap.y - 3 * s, 11 * s, 4 * s);
+      ctx.fillStyle = 'rgba(90,190,240,.55)'; ctx.fillRect(lap.x - 4 * s, lap.y - 2.4 * s, 9 * s, 3 * s);
+      /* 의자 */
+      var seatN = 4, seatS = 4;
+      for (var k = 0; k < seatN; k++) deskChair(tx + 0.7 + k * (tw - 1.4) / (seatN - 1), ty - 0.42);
+      for (var m = 0; m < seatS; m++) deskChair(tx + 0.7 + m * (tw - 1.4) / (seatS - 1), ty + 1.72);
+      /* 황동 펜던트 */
+      [0.3, 0.5, 0.7].forEach(function (t2, idx) {
+        var lx = tx + tw * t2;
+        var a = P(lx, ty + 0.65, 5.0), b = P(lx, ty + 0.65, 3.95);
+        line(a, b, 'rgba(216,180,99,.55)', 1.2);
+        var p0 = P(lx, ty + 0.65, 3.9);
+        var gl = ctx.createRadialGradient(p0.x, p0.y, 1, p0.x, p0.y, 26 * s);
+        gl.addColorStop(0, 'rgba(255,214,140,.4)'); gl.addColorStop(1, 'rgba(255,214,140,0)');
+        ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(p0.x, p0.y, 26 * s, 0, Math.PI * 2); ctx.fill();
+        roundRect(p0.x - 9 * s, p0.y - 2 * s, 18 * s, 3.4 * s, 1.6 * s);
+        ctx.fillStyle = idx === 1 ? '#F2C877' : '#D8B463'; ctx.fill();
+      });
+      /* 유리벽 */
+      glassSeg([x0, y0], [x1, y0], H, { tint: 'rgba(120,180,215,.07)' });
+      glassSeg([x0, y0], [x0, y1], H);
+      glassSeg([x1, y0], [x1, y1], H);
+      glassSeg([x0, y1], [16.35, y1], H);
+      glassSeg([18.75, y1], [x1, y1], H);
+      /* 문 프레임 */
+      line(P(16.35, y1, 0), P(16.35, y1, H), 'rgba(216,180,99,.9)', 2.4);
+      line(P(18.75, y1, 0), P(18.75, y1, H), 'rgba(216,180,99,.9)', 2.4);
+      /* 사인 */
+      var sg = P((x0 + x1) / 2, y1 + 0.02, H + 0.42);
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(242,200,119,.98)';
+      ctx.font = '900 ' + Math.max(7, 7.4 * s / .55).toFixed(1) + 'px ' + FONT;
+      ctx.fillText('WAR ROOM · 자산배분 전략실', sg.x, sg.y);
+      ctx.fillStyle = 'rgba(220,232,240,.55)';
+      ctx.font = '700 ' + Math.max(5.4, 5.6 * s / .55).toFixed(1) + 'px ' + FONT;
+      ctx.fillText('ALLOCATION · RISK · EXECUTION', sg.x, sg.y + 10 * s / .55);
+      ctx.restore();
+      /* 실링 LED 바 */
+      line(P(x0 + 0.2, y0 + 0.05, H + 0.15), P(x1 - 0.2, y0 + 0.05, H + 0.15), 'rgba(90,190,240,.35)', 2);
+    });
+  }
+
+  /* ---------------- 리셉션 ---------------- */
+  function receptionDesk(x, y, w) {
+    prop(x + w / 2, y, function () {
+      var s = cam.s;
+      shadowEllipse(x + w / 2, y + 0.4, w * 0.6, 0.6, 0.34);
+      rect3(x, y, w, 0.85, 0, 1.02, '#2A1B0F', '#1A1108', '#120B05', 'rgba(200,162,74,.4)');
+      rect3(x + 0.15, y + 0.08, w * 0.5, 0.5, 1.02, 0.4, '#20262F', '#141920', '#0C1016');
+      var p = P(x + w / 2, y + 0.3, 1.55);
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(242,200,119,.95)';
+      ctx.font = '900 ' + Math.max(5.6, 6 * s / .55).toFixed(1) + 'px ' + FONT;
+      ctx.fillText('TUNNI CAPITAL', p.x, p.y);
+      ctx.restore();
     });
   }
 
@@ -2103,184 +2470,199 @@ var TVE = window.TVE || {};
   function buildProps() {
     PROPS = [];
 
-    /* ===== 👑 투니 대표실 ===== */
-    rug(1.5, 1.4, 7.0, 5.8, 'rgba(214,196,166,.34)');
+    /* ===== 👑 투니 대표실 — CEO SUITE ===== */
+    rug(1.4, 1.3, 7.2, 6.1, 'rgba(18,28,44,.9)', 'rgba(200,162,74,.42)');
     prop(5.0, 2.9, function () {
-      shadowEllipse(5.0, 2.9, 1.9, 0.9, 0.14);
-      rect3(3.3, 2.2, 3.4, 1.2, 0, 0.78, '#F0E6D2', '#C9A272', '#A98A62', 'rgba(80,55,30,.28)');
-      rect3(3.55, 2.4, 1.1, 0.72, 0.78, 0.06, '#3A3F45', '#2C3035', '#23272B');
+      var s = cam.s;
+      shadowEllipse(5.0, 2.9, 2.0, 0.95, 0.42);
+      /* 다크 월넛 대표 데스크 */
+      rect3(3.3, 2.2, 3.4, 1.2, 0, 0.78, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.4)');
+      line(P(3.42, 2.26, 0.79), P(6.58, 2.26, 0.79), 'rgba(235,208,138,.5)', 1.2);
+      /* 모니터 뱅크 */
+      monitorBank(4.35, 2.34, 1.7, 0.82, 3);
+      /* 황동 스탠드 램프 */
+      var lp = P(6.2, 2.32, 0.82), lt = P(6.2, 2.32, 1.6);
+      line(lp, lt, 'rgba(216,180,99,.9)', 2);
+      var gl = ctx.createRadialGradient(P(6.2, 2.32, 1.66).x, P(6.2, 2.32, 1.66).y, 1, P(6.2, 2.32, 1.66).x, P(6.2, 2.32, 1.66).y, 24 * s);
+      gl.addColorStop(0, 'rgba(255,214,140,.5)'); gl.addColorStop(1, 'rgba(255,214,140,0)');
+      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(P(6.2, 2.32, 1.66).x, P(6.2, 2.32, 1.66).y, 24 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(P(6.2, 2.32, 1.68).x, P(6.2, 2.32, 1.68).y, 7 * s, 4 * s, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#F2C877'; ctx.fill();
       /* 명패 */
       var p = P(5.9, 2.75, 0.92);
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(-0.5);
-      ctx.fillStyle = '#1F3A2C'; ctx.fillRect(-19 * cam.s / .55, -4 * cam.s / .55, 38 * cam.s / .55, 9 * cam.s / .55);
-      ctx.fillStyle = '#FFE8BC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = '900 ' + (4.8 * cam.s / .55).toFixed(1) + 'px ' + FONT;
+      ctx.fillStyle = '#161A20'; ctx.fillRect(-19 * s / .55, -4 * s / .55, 38 * s / .55, 9 * s / .55);
+      ctx.strokeStyle = 'rgba(235,208,138,.8)'; ctx.lineWidth = 1;
+      ctx.strokeRect(-19 * s / .55, -4 * s / .55, 38 * s / .55, 9 * s / .55);
+      ctx.fillStyle = '#F2C877'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '900 ' + (4.8 * s / .55).toFixed(1) + 'px ' + FONT;
       ctx.fillText('TUNNI · CEO', 0, 0.5); ctx.restore();
       /* 서류 트레이 */
-      var q = P(4.0, 2.62, 0.82);
-      ctx.fillStyle = '#F6F0E2'; ctx.fillRect(q.x - 12 * cam.s / .55, q.y - 2, 24 * cam.s / .55, 7 * cam.s / .55);
-      ctx.strokeStyle = 'rgba(90,70,40,.3)'; ctx.strokeRect(q.x - 12 * cam.s / .55, q.y - 2, 24 * cam.s / .55, 7 * cam.s / .55);
+      var q = P(3.9, 2.62, 0.82);
+      ctx.fillStyle = 'rgba(232,226,212,.92)'; ctx.fillRect(q.x - 12 * s / .55, q.y - 2, 24 * s / .55, 7 * s / .55);
+      ctx.strokeStyle = 'rgba(200,162,74,.4)'; ctx.strokeRect(q.x - 12 * s / .55, q.y - 2, 24 * s / .55, 7 * s / .55);
     });
     deskChair(5.0, 1.72);
+    /* 월넛 크레덴자 */
     prop(1.15, 1.28, function () {
-      rect3(1.15, 1.0, 1.9, 0.55, 0, 2.9, '#EDE4D2', '#C6B393', '#A99274', 'rgba(80,60,35,.2)');
+      rect3(1.15, 1.0, 1.9, 0.55, 0, 2.6, '#2E1D11', '#1C120A', '#120B06', 'rgba(200,162,74,.3)');
       for (var i = 0; i < 4; i++) {
-        line(P(1.2, 1.0, 0.3 + i * 0.62), P(3.0, 1.0, 0.3 + i * 0.62), 'rgba(120,90,55,.32)', 1);
+        line(P(1.2, 1.0, 0.3 + i * 0.58), P(3.0, 1.0, 0.3 + i * 0.58), 'rgba(235,208,138,.22)', 1);
       }
+      /* 황동 오브제 */
+      var o = P(1.55, 0.96, 1.0);
+      ctx.beginPath(); ctx.arc(o.x, o.y, 4.5 * cam.s, 0, Math.PI * 2); ctx.fillStyle = '#D8B463'; ctx.fill();
     });
-    boardX(2.6, 5.2, 9.34, 2.3, 4.3, '결재 보드', 'APPROVAL BOARD', '#F2B45C');
-    sofa(1.4, 5.55, 2.3, 0.95, '#7E8A80');
+    boardX(2.6, 5.2, 9.34, 2.3, 4.3, 'POSITION & APPROVAL', '결재 보드 · 실시간 시세', '#F2C877');
+    sofa(1.4, 5.55, 2.3, 0.95, '#3C2C22');
     prop(2.55, 4.95, function () {
-      shadowEllipse(2.55, 4.95, 0.7, 0.35, 0.1);
-      rect3(2.0, 4.7, 1.1, 0.55, 0, 0.4, '#EFE6D4', '#C9A272', '#A98A62');
+      shadowEllipse(2.55, 4.95, 0.7, 0.35, 0.24);
+      rect3(2.0, 4.7, 1.1, 0.55, 0, 0.4, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.3)');
       var p = P(2.55, 4.85, 0.5);
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, 0.16 * TW * cam.s, 0.1 * TW * cam.s, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#FFFDF8'; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, 0.15 * TW * cam.s, 0.09 * TW * cam.s, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#EFEFEA'; ctx.fill();
     });
-    roundTable(7.6, 6.0, 0.85, '#EADFC9');
+    roundTable(7.6, 6.0, 0.85, MAT.deskTop);
     deskChair(6.75, 6.0); deskChair(8.45, 6.0);
     plant(8.9, 1.55, 1.0); plant(1.55, 7.25, 0.85); plant(8.95, 7.25, 0.9);
     prop(4.3, 7.55, function () {
       var q = [P(3.4, 7.25), P(5.3, 7.25), P(5.3, 7.75), P(3.4, 7.75)];
-      poly(q, 'rgba(70,60,45,.12)');
+      poly(q, 'rgba(200,162,74,.12)');
       var p = P(4.35, 7.45, 0.02);
       ctx.save(); ctx.textAlign = 'center';
-      ctx.font = '800 ' + (6.4 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillStyle = 'rgba(80,70,50,.5)'; ctx.fillText('CEO · 이투니', p.x, p.y); ctx.restore();
+      ctx.font = '900 ' + (6.2 * cam.s / .55).toFixed(1) + 'px ' + FONT;
+      ctx.fillStyle = 'rgba(242,200,119,.6)'; ctx.fillText('CEO · 이투니', p.x, p.y); ctx.restore();
     });
 
-    /* ===== 📈 주식 본부 ===== */
-    rug(2.0, 19.9, 7.2, 2.9, 'rgba(196,180,152,.30)');
-    boardY(5.9, 9.95, 17.78, 2.35, 4.35, 'KOSDAQ · NASDAQ LIVE', '자금 유입 · AI 반도체 +4,820억', '#8FE9C0', true);
+    /* ===== 📈 주식 본부 — TRADING DESK ===== */
+    rug(2.0, 19.9, 7.2, 2.9, 'rgba(20,30,46,.85)', 'rgba(200,162,74,.3)');
+    boardY(5.9, 9.95, 17.78, 2.35, 4.35, 'KOSDAQ · NASDAQ LIVE', 'AI 반도체 +4,820억 · 외인 3일 연속 순매수', '#8FE9C0', true);
     warTable(2.2, 20.4, 6.6, [3.4, 5.5, 7.6]);
     prop(2.0, 18.45, function () {
-      rect3(2.0, 18.2, 2.4, 0.5, 0, 0.9, '#EFE8D9', '#C6B393', '#A99274');
-      var p = P(3.2, 18.25, 1.05);
+      var s = cam.s;
+      rect3(2.0, 18.2, 2.4, 0.5, 0, 0.9, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.3)');
+      /* 포지션 보드 */
+      rect3(2.15, 18.25, 2.1, 0.3, 0.9, 0.75, '#0C1118', '#080C12', '#05080D', 'rgba(200,162,74,.35)');
+      var p = P(3.2, 18.25, 1.75);
       ctx.save(); ctx.textAlign = 'center';
-      ctx.font = '900 ' + (5.6 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillStyle = '#3E7A52'; ctx.fillText('FLOW RADAR', p.x, p.y); ctx.restore();
-    });
-    prop(9.3, 19.2, function () {
-      rect3(9.3, 19.2, 0.7, 2.0, 0, 2.5, '#E9E1D1', '#C0B198', '#A5967C');
-      for (var r = 0; r < 4; r++) {
-        line(P(9.35, 19.3 + r * 0.48, 0.4), P(9.95, 19.3 + r * 0.48, 0.4), 'rgba(110,90,60,.25)', 1);
+      ctx.fillStyle = '#8FE9C0';
+      ctx.font = '900 ' + (5.4 * s / .55).toFixed(1) + 'px ' + FONT;
+      ctx.fillText('FLOW RADAR', p.x, p.y); ctx.restore();
+      for (var i = 0; i < 5; i++) {
+        var b = P(2.3 + i * 0.4, 18.3, 1.05);
+        ctx.fillStyle = i % 3 === 1 ? 'rgba(255,95,95,.8)' : 'rgba(47,207,139,.8)';
+        ctx.fillRect(b.x - 2 * s, b.y - (3 + i * 1.6) * s, 4 * s, (3 + i * 1.6) * s);
       }
     });
+    prop(9.3, 19.2, function () {
+      rect3(9.3, 19.2, 0.7, 2.0, 0, 2.5, '#241609', '#150D05', '#0E0803', 'rgba(200,162,74,.3)');
+      for (var r = 0; r < 4; r++) {
+        line(P(9.35, 19.3 + r * 0.48, 0.4), P(9.95, 19.3 + r * 0.48, 0.4), 'rgba(235,208,138,.18)', 1);
+      }
+      /* 터미널 */
+      var t = P(9.98, 20.1, 1.7);
+      ctx.fillStyle = '#0A0E14'; ctx.fillRect(t.x - 2, t.y - 16 * cam.s, 5 * cam.s, 16 * cam.s);
+      ctx.fillStyle = 'rgba(47,207,139,.5)'; ctx.fillRect(t.x, t.y - 14 * cam.s, 2.4 * cam.s, 12 * cam.s);
+    });
     plant(1.5, 24.3, 1.0); plant(9.9, 23.9, 0.9); plant(1.55, 18.0, 0.75);
-    /* 월스트리트 우드 패널 */
+    /* 월넛 패널 */
     prop(9.86, 22.6, function () {
       var q = [P(9.9, 21.9, 1.1), P(9.9, 23.6, 1.1), P(9.9, 23.6, 3.2), P(9.9, 21.9, 3.2)];
-      poly(q, 'rgba(146,110,72,.55)'); poly(q, null, 'rgba(70,50,30,.35)', 1);
-      for (var i = 0; i < 6; i++) line(P(9.9, 21.9 + i * 0.28, 1.1), P(9.9, 21.9 + i * 0.28, 3.2), 'rgba(60,40,20,.12)', 1);
+      poly(q, 'rgba(70,44,26,.85)'); poly(q, null, 'rgba(200,162,74,.3)', 1);
+      for (var i = 0; i < 6; i++) line(P(9.9, 21.9 + i * 0.28, 1.1), P(9.9, 21.9 + i * 0.28, 3.2), 'rgba(0,0,0,.22)', 1);
     });
 
     /* ===== 💰 고배당 ETF 본부 ===== */
-    rug(25.8, 2.7, 5.9, 2.4, 'rgba(196,212,190,.28)');
-    boardY(25.6, 31.4, 1.02, 2.4, 4.4, 'DIVIDEND LADDER 12M', '매달 빈 달이 없는 배당 사다리', '#F2B45C', false);
+    rug(25.8, 2.7, 5.9, 2.4, 'rgba(20,32,44,.85)', 'rgba(200,162,74,.28)');
+    boardY(25.6, 31.4, 1.02, 2.4, 4.4, 'DIVIDEND LADDER 12M', '매달 빈 달이 없는 배당 사다리 · 세후 3.9%', '#F2C877', false);
     prop(28.5, 1.02, function () {
-      /* 12칸 분배금 캘린더 */
       var base = P(25.9, 1.02, 2.7), s = cam.s;
       for (var i = 0; i < 12; i++) {
         var bx = base.x + i * 0.44 * TW * s;
-        ctx.fillStyle = i % 3 === 0 ? '#F2B45C' : i % 3 === 1 ? '#8FE9C0' : '#C9A272';
-        ctx.globalAlpha = .85;
-        ctx.fillRect(bx, base.y - 0.16 * ZH * s, 0.3 * TW * s, 0.16 * ZH * s);
+        ctx.fillStyle = i % 3 === 0 ? '#F2C877' : i % 3 === 1 ? '#2FCF8B' : '#C8A24A';
+        ctx.globalAlpha = .9;
+        ctx.fillRect(bx, base.y - 0.18 * ZH * s, 0.3 * TW * s, 0.18 * ZH * s);
         ctx.globalAlpha = 1;
       }
     });
     warTable(26.2, 3.0, 5.0, [27.0, 28.7, 30.4]);
     prop(32.2, 3.2, function () {
-      rect3(32.2, 2.2, 0.7, 2.2, 0, 2.2, '#E9E1D1', '#C0B198', '#A5967C');
+      rect3(32.2, 2.2, 0.7, 2.2, 0, 2.2, '#241609', '#150D05', '#0E0803', 'rgba(200,162,74,.3)');
       for (var i = 0; i < 3; i++) {
         var p = P(32.55, 2.5 + i * 0.6, 1.4);
-        ctx.fillStyle = ['#3E7A52', '#C9A272', '#4C6E8F'][i];
+        ctx.fillStyle = ['#2FCF8B', '#C8A24A', '#4C7E9F'][i];
         ctx.fillRect(p.x - 6 * cam.s / .55, p.y - 4, 12 * cam.s / .55, 8 * cam.s / .55);
       }
     });
-    /* 초급→중급→상급 계단 진열 */
     prop(25.4, 1.9, function () {
       for (var i = 0; i < 3; i++) {
-        rect3(24.9 + i * 0.0, 1.4 + i * 0.35, 1.1, 0.33, 0, 0.4 + i * 0.3,
-          '#F3EBDD', '#C9B694', '#A9906C');
+        rect3(24.9, 1.4 + i * 0.35, 1.1, 0.33, 0, 0.4 + i * 0.3, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.25)');
         var p = P(25.45, 1.56 + i * 0.35, 0.55 + i * 0.3);
         ctx.save(); ctx.textAlign = 'center';
         ctx.font = '900 ' + (4.6 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-        ctx.fillStyle = i === 2 ? '#8A5A2B' : '#2C6047';
+        ctx.fillStyle = i === 2 ? '#F2C877' : '#8FF0C4';
         ctx.fillText(['초급', '중급', '상급'][i], p.x, p.y); ctx.restore();
       }
     });
     plant(24.9, 7.2, 0.95); plant(32.6, 1.5, 0.85); plant(32.7, 6.9, 0.9);
 
     /* ===== 🏢 부동산 본부 ===== */
-    rug(25.0, 19.9, 6.8, 2.9, 'rgba(206,190,166,.30)');
-    boardY(24.2, 29.6, 17.78, 2.35, 4.35, 'SEOUL · GYEONGGI MAP', '문래자이 19.5억 · 금정 6.3억', '#9FD3F0', true);
+    rug(25.0, 19.9, 6.8, 2.9, 'rgba(26,28,40,.85)', 'rgba(200,162,74,.3)');
+    boardY(24.2, 29.6, 17.78, 2.35, 4.35, 'SEOUL · GYEONGGI LIVE MAP', '문래자이 19.5억 · 금정 산본11 6.3억', '#9FD3F0', true);
     warTable(25.2, 20.4, 6.2, [26.2, 28.0, 29.8]);
     prop(23.9, 19.2, function () {
-      rect3(23.9, 19.2, 0.7, 2.0, 0, 2.3, '#E9E1D1', '#C0B198', '#A5967C');
+      rect3(23.9, 19.2, 0.7, 2.0, 0, 2.3, '#241609', '#150D05', '#0E0803', 'rgba(200,162,74,.3)');
       for (var i = 0; i < 3; i++) {
         var p = P(24.25, 19.6 + i * 0.6, 1.1);
-        ctx.fillStyle = '#8A7A62'; ctx.fillRect(p.x - 5 * cam.s / .55, p.y - 5, 10 * cam.s / .55, 9 * cam.s / .55);
+        ctx.fillStyle = '#2A303A'; ctx.fillRect(p.x - 5 * cam.s / .55, p.y - 5, 10 * cam.s / .55, 9 * cam.s / .55);
+        ctx.fillStyle = 'rgba(242,200,119,.5)'; ctx.fillRect(p.x - 4 * cam.s / .55, p.y - 4, 8 * cam.s / .55, 2);
       }
     });
-    prop(31.9, 19.1, function () { rect3(31.9, 18.6, 0.9, 1.0, 0, 0.9, '#EFE8D9', '#C6B393', '#A99274'); });
+    prop(31.9, 19.1, function () { rect3(31.9, 18.6, 0.9, 1.0, 0, 0.9, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.3)'); });
     plant(24.2, 24.2, 0.95); plant(32.6, 24.2, 0.9); plant(32.65, 18.3, 0.8);
 
-    /* ===== 🌿 중앙 스마트 아트리움 ===== */
-    atriumCore(17.2, 12.4);
-    bigTree(17.2, 12.4);
-    rug(12.4, 10.2, 9.6, 5.2, 'rgba(196,214,190,.20)', 'rgba(90,130,95,.22)');
+    /* ===== 🛰 트레이딩 플로어 (중앙) ===== */
+    tickerTower(17.2, 12.4);
+    rug(12.4, 10.2, 9.6, 5.2, 'rgba(16,26,42,.5)', 'rgba(200,162,74,.22)');
     coffeeBar(19.8, 8.9, 2.8);
-    stepSeating(11.9, 13.4, 2.6, 3.0);
-    roundTable(15.8, 9.4, 0.6, '#EADFC9');
-    roundTable(21.4, 13.6, 0.55, '#EADFC9');
-    sofa(11.85, 9.0, 1.75, 0.9, '#8FA08F');
-    prop(12.7, 9.45, function () { /* 사이드 테이블 */ });
+    deskBank(11.9, 13.4, 2.6, 3.0);
+    roundTable(15.8, 9.4, 0.6, MAT.deskTop);
+    roundTable(21.4, 13.6, 0.55, MAT.deskTop);
+    sofa(11.85, 9.0, 1.75, 0.9, '#3C2C22');
     plant(22.4, 8.6, 0.95); plant(11.8, 12.2, 0.85); plant(22.6, 16.2, 0.95); plant(14.8, 16.6, 0.8);
-    /* 플로어 로고 */
-    /* 로비 안내 데스크 */
-    prop(17.0, 2.9, function () {
-      shadowEllipse(17.0, 2.9, 1.8, 0.7, 0.12);
-      rect3(15.7, 2.5, 2.6, 0.85, 0, 1.0, '#EFE8DA', '#C9C2B4', '#B0A898');
-      var p = P(17.0, 2.55, 1.02);
-      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#22322A';
-      ctx.fillRect(p.x - 34 * cam.s / .55, p.y - 9 * cam.s / .55, 68 * cam.s / .55, 15 * cam.s / .55);
-      ctx.strokeStyle = 'rgba(240,180,92,.55)'; ctx.lineWidth = 1;
-      ctx.strokeRect(p.x - 34 * cam.s / .55, p.y - 9 * cam.s / .55, 68 * cam.s / .55, 15 * cam.s / .55);
-      ctx.font = '900 ' + (5.6 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillStyle = '#F4D9A4'; ctx.fillText('TUNNI OFFICE', p.x, p.y - 1.5 * cam.s / .55); ctx.restore();
+    /* 플로어 로고 · 황동 인레이 */
+    prop(17.0, 15.9, function () {
+      var p = P(17.0, 15.9, 0.02);
+      ctx.save(); ctx.textAlign = 'center';
+      ctx.font = '900 ' + Math.max(7, 8.6 * cam.s / .55).toFixed(1) + 'px ' + FONT;
+      ctx.fillStyle = 'rgba(242,200,119,.22)';
+      ctx.fillText('T U N N I   C A P I T A L', p.x, p.y); ctx.restore();
     });
-    plant(11.9, 2.2, 0.9); plant(22.9, 2.2, 0.9); plant(23.0, 5.0, 0.8); plant(11.6, 6.0, 0.85);
+    plant(11.9, 8.4, 0.75); plant(23.0, 5.0, 0.8);
+
+    /* ===== 🏛 엔트런스 · WAR ROOM ===== */
+    warRoom(12.0, 2.85, 22.6, 6.65);
+    receptionDesk(19.4, 1.5, 2.5);
+    plant(11.6, 2.2, 0.85); plant(23.2, 2.2, 0.85); plant(23.0, 7.1, 0.8); plant(11.5, 6.9, 0.8);
+    /* 안내 매트 */
     /* 로비 커뮤니티 테이블 */
-    prop(13.3, 4.1, function () {
-      shadowEllipse(13.3, 4.1, 1.5, 0.6, 0.12);
-      rect3(12.0, 3.6, 2.6, 1.0, 0, 0.74, '#EFE4CE', '#C9A272', '#A98A62', 'rgba(80,60,35,.2)');
-      var p = P(13.3, 3.75, 0.9);
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, 0.16 * TW * cam.s, 0.1 * TW * cam.s, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#FFFDF8'; ctx.fill();
+    prop(13.3, 1.35, function () {
+      shadowEllipse(13.3, 1.35, 1.4, 0.6, 0.24);
+      rect3(12.1, 1.0, 2.4, 0.9, 0, 0.72, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.3)');
+      var p = P(13.3, 1.15, 0.74);
+      ctx.fillStyle = 'rgba(242,200,119,.55)';
+      ctx.fillRect(p.x - 3 * cam.s, p.y - 9 * cam.s, 6 * cam.s, 9 * cam.s);
     });
-    deskChair(12.4, 5.0); deskChair(13.3, 5.0); deskChair(14.2, 5.0);
-    /* 로비 라운지 체어 */
-    prop(19.4, 2.7, function () {
-      rect3(18.9, 2.2, 1.0, 0.95, 0, 0.42, '#E9E1D1', '#8FA08F', '#6E7C6E');
-      rect3(18.9, 2.2, 1.0, 0.3, 0.42, 0.62, '#F0EADF', '#9FB0A0', '#7E8C7E');
-    });
-    prop(21.3, 2.7, function () {
-      rect3(20.8, 2.2, 1.0, 0.95, 0, 0.42, '#E9E1D1', '#8FA08F', '#6E7C6E');
-      rect3(20.8, 2.2, 1.0, 0.3, 0.42, 0.62, '#F0EADF', '#9FB0A0', '#7E8C7E');
-    });
-    roundTable(20.35, 3.35, 0.42, '#EADFC9');
-    /* 복도 화분 */
-    plant(10.4, 9.6, 0.8); plant(23.9, 6.3, 0.8); plant(23.85, 16.9, 0.8); plant(10.3, 16.6, 0.8);
+    plant(11.4, 1.4, 0.8);
 
     /* ===== 안내 매트 ===== */
     prop(17.0, 1.0, function () {
       var q = [P(15.4, 0.55), P(18.6, 0.55), P(18.6, 1.7), P(15.4, 1.7)];
-      poly(q, 'rgba(60,70,60,.10)');
+      poly(q, 'rgba(200,162,74,.10)');
       var p = P(17.0, 1.15, 0.02);
       ctx.save(); ctx.textAlign = 'center';
       ctx.font = '800 ' + (6.6 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillStyle = 'rgba(70,80,70,.55)'; ctx.fillText('WELCOME · TUNNI FAMILY OFFICE', p.x, p.y); ctx.restore();
+      ctx.fillStyle = 'rgba(242,200,119,.5)'; ctx.fillText('WELCOME · TUNNI CAPITAL', p.x, p.y); ctx.restore();
     });
   }
 
@@ -2288,21 +2670,26 @@ var TVE = window.TVE || {};
   var WALL_H = 6.2;
 
   function drawBackdrop() {
-    var g0 = ctx.createLinearGradient(0, 0, W * 0.55, H);
-    g0.addColorStop(0, 'rgba(228,242,236,.85)');
-    g0.addColorStop(.45, 'rgba(248,248,242,.5)');
-    g0.addColorStop(1, 'rgba(250,248,240,0)');
+    var g0 = ctx.createLinearGradient(0, 0, W * 0.6, H);
+    g0.addColorStop(0, 'rgba(12,19,30,.96)');
+    g0.addColorStop(.42, 'rgba(15,22,34,.9)');
+    g0.addColorStop(1, 'rgba(10,14,22,.98)');
     ctx.fillStyle = g0; ctx.fillRect(0, 0, W, H);
-    for (var i = 0; i < 11; i++) {
-      var x = W * (0.02 + i * 0.096), y = H * (0.06 + (i % 4) * 0.055);
-      var r = 70 + (i % 5) * 34;
+    /* 시티 라이트 보케 */
+    for (var i = 0; i < 14; i++) {
+      var x = W * (0.02 + i * 0.075), y = H * (0.05 + (i % 4) * 0.06);
+      var r = 60 + (i % 5) * 32;
       var g = ctx.createRadialGradient(x, y, 1, x, y, r);
-      g.addColorStop(0, 'rgba(112,166,124,.18)'); g.addColorStop(1, 'rgba(112,166,124,0)');
+      g.addColorStop(0, 'rgba(60,130,190,.10)'); g.addColorStop(1, 'rgba(60,130,190,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     }
-    var sg = ctx.createRadialGradient(W * 0.24, H * 0.04, 10, W * 0.3, H * 0.08, W * 0.5);
-    sg.addColorStop(0, 'rgba(255,250,226,.5)'); sg.addColorStop(1, 'rgba(255,250,226,0)');
-    ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H * 0.7);
+    var sg = ctx.createRadialGradient(W * 0.42, H * 0.02, 10, W * 0.46, H * 0.1, W * 0.55);
+    sg.addColorStop(0, 'rgba(90,170,230,.16)'); sg.addColorStop(1, 'rgba(90,170,230,0)');
+    ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H * 0.8);
+    /* 그리드 */
+    ctx.strokeStyle = 'rgba(120,180,220,.03)'; ctx.lineWidth = 1;
+    for (var gx = 0; gx < W; gx += 64) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+    for (var gy = 0; gy < H; gy += 64) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
   }
 
   function wallPlane(a, b, wh, opts) {
@@ -2310,125 +2697,155 @@ var TVE = window.TVE || {};
     var p0 = P(a[0], a[1], 0), p1 = P(b[0], b[1], 0);
     var p2 = P(b[0], b[1], wh), p3 = P(a[0], a[1], wh);
     var g = ctx.createLinearGradient(p0.x, p0.y, p2.x, p2.y);
-    g.addColorStop(0, 'rgba(255,254,250,.98)');
-    g.addColorStop(.55, 'rgba(250,248,242,.96)');
-    g.addColorStop(1, 'rgba(240,238,230,.96)');
+    g.addColorStop(0, '#131B26');
+    g.addColorStop(.55, '#111924');
+    g.addColorStop(1, '#0C131C');
     poly([p0, p1, p2, p3], g);
-    var gb = [P(a[0], a[1], 3.0), P(b[0], b[1], 3.0), P(b[0], b[1], wh - 0.3), P(a[0], a[1], wh - 0.3)];
+    /* 상단 유리 밴드 */
+    var gb = [P(a[0], a[1], 3.2), P(b[0], b[1], 3.2), P(b[0], b[1], wh - 0.25), P(a[0], a[1], wh - 0.25)];
     var gg = ctx.createLinearGradient(gb[0].x, gb[0].y, gb[2].x, gb[2].y);
-    gg.addColorStop(0, 'rgba(202,228,228,.52)'); gg.addColorStop(1, 'rgba(228,242,238,.46)');
+    gg.addColorStop(0, 'rgba(70,130,170,.16)'); gg.addColorStop(1, 'rgba(40,90,130,.10)');
     poly(gb, gg);
-    /* 우드 베이스 */
-    poly([P(a[0], a[1], 0), P(b[0], b[1], 0), P(b[0], b[1], 0.9), P(a[0], a[1], 0.9)], '#8A6A48');
-    /* 수직 정원 구간 */
-    (opts.green || []).forEach(function (seg) {
-      var q = [P(seg[0], a[1], 1.0), P(seg[1], a[1], 1.0), P(seg[1], a[1], 2.95), P(seg[0], a[1], 2.95)];
-      if (a[0] === b[0]) q = [P(a[0], seg[0], 1.0), P(a[0], seg[1], 1.0), P(a[0], seg[1], 2.95), P(a[0], seg[0], 2.95)];
-      poly(q, '#356B4C');
-      var n = Math.round(Math.abs(seg[1] - seg[0]) * 7);
+    /* 월넛 베이스 + 황동 라인 */
+    poly([P(a[0], a[1], 0), P(b[0], b[1], 0), P(b[0], b[1], 0.62), P(a[0], a[1], 0.62)], '#2A1B0F');
+    line(P(a[0], a[1], 0.62), P(b[0], b[1], 0.62), 'rgba(216,180,99,.55)', 1.4);
+    /* LED 데이터 패널 구간 */
+    (opts.panels || []).forEach(function (seg) {
+      var q;
+      if (a[0] === b[0]) q = [P(a[0] - 0.03, seg[0], 1.0), P(a[0] - 0.03, seg[1], 1.0), P(a[0] - 0.03, seg[1], 2.95), P(a[0] - 0.03, seg[0], 2.95)];
+      else q = [P(seg[0], a[1] - 0.03, 1.0), P(seg[1], a[1] - 0.03, 1.0), P(seg[1], a[1] - 0.03, 2.95), P(seg[0], a[1] - 0.03, 2.95)];
+      poly(q, 'rgba(8,14,22,.92)');
+      poly(q, null, 'rgba(200,162,74,.35)', 1);
+      var n = Math.round(Math.abs(seg[1] - seg[0]) * 6);
       for (var i = 0; i < n; i++) {
-        var t = seg[0] + Math.random() * (seg[1] - seg[0]);
-        var hz = 1.12 + Math.random() * 1.6;
-        var pp = a[0] === b[0] ? P(a[0], t, hz) : P(t, a[1], hz);
-        ctx.beginPath(); ctx.arc(pp.x, pp.y, (1.2 + Math.random() * 2.2) * (cam.s / .55), 0, Math.PI * 2);
-        ctx.fillStyle = ['#4E8A62', '#5E9B6E', '#74AE7E', '#417F58'][i % 4]; ctx.fill();
+        var t = seg[0] + (i + 0.5) * (seg[1] - seg[0]) / n;
+        var hz = 1.15 + rnd(i * 3.3 + seg[0]) * 1.6;
+        var ww = 0.04 + rnd(i * 1.7) * 0.05;
+        var pp = a[0] === b[0] ? P(a[0] - 0.04, t, hz) : P(t, a[1] - 0.04, hz);
+        var up = rnd(i * 5.9) > 0.45;
+        ctx.fillStyle = up ? 'rgba(47,207,139,.55)' : 'rgba(255,95,95,.45)';
+        ctx.fillRect(pp.x - ww * TW * cam.s * 0.5, pp.y - 1.2, ww * TW * cam.s, 2.4);
       }
     });
+    /* 세로 황동 멀린 */
     var len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    var steps = Math.max(1, Math.round(len / 2.2));
-    for (var i = 0; i <= steps; i++) {
-      var t2 = i / steps;
+    var steps = Math.max(1, Math.round(len / 2.4));
+    for (var i2 = 0; i2 <= steps; i2++) {
+      var t2 = i2 / steps;
       var mx = a[0] + (b[0] - a[0]) * t2, my = a[1] + (b[1] - a[1]) * t2;
-      line(P(mx, my, 0.9), P(mx, my, wh), 'rgba(42,46,51,.34)', 1.4);
+      line(P(mx, my, 0.62), P(mx, my, wh), 'rgba(200,162,74,.18)', 0.9);
     }
-    line(P(a[0], a[1], 3.0), P(b[0], b[1], 3.0), 'rgba(42,46,51,.5)', 1.6);
-    line(P(a[0], a[1], wh), P(b[0], b[1], wh), '#2A2E33', 3.2);
-    line(P(a[0], a[1], 0.9), P(b[0], b[1], 0.9), 'rgba(60,45,25,.45)', 1.6);
+    line(P(a[0], a[1], 3.2), P(b[0], b[1], 3.2), 'rgba(216,180,99,.4)', 1.4);
+    line(P(a[0], a[1], wh), P(b[0], b[1], wh), '#0A0F16', 3.4);
+    line(P(a[0], a[1], wh - 0.06), P(b[0], b[1], wh - 0.06), 'rgba(216,180,99,.35)', 1);
   }
 
   function drawWalls() {
     var wh = WALL_H;
     /* back wall y = 0 */
-    wallPlane([0, 0], [FLOOR.w, 0], wh, { green: [[1.2, 8.4], [11.2, 14.8], [19.6, 23.6], [26.6, 32.8]] });
+    wallPlane([0, 0], [FLOOR.w, 0], wh, { panels: [[1.2, 8.4], [11.2, 14.8], [19.6, 23.6], [26.6, 32.8]] });
     /* 입구 */
     var d0 = P(15.2, 0, 0), d1 = P(18.8, 0, 0), d2 = P(18.8, 0, 4.4), d3 = P(15.2, 0, 4.4);
-    poly([d0, d1, d2, d3], 'rgba(196,226,226,.5)');
-    poly([d0, d1, d2, d3], null, '#2A2E33', 2.6);
-    line(P(17.0, 0, 0), P(17.0, 0, 4.4), '#2A2E33', 1.8);
+    poly([d0, d1, d2, d3], 'rgba(70,130,170,.18)');
+    poly([d0, d1, d2, d3], null, 'rgba(216,180,99,.85)', 2.4);
+    line(P(17.0, 0, 0), P(17.0, 0, 4.4), 'rgba(216,180,99,.6)', 1.6);
     var c0 = P(14.4, 0, 4.6), c1 = P(19.6, 0, 4.6), c2 = P(19.6, 1.35, 4.6), c3 = P(14.4, 1.35, 4.6);
-    poly([c0, c1, c2, c3], '#33413B'); poly([c0, c1, c2, c3], null, 'rgba(0,0,0,.32)', 1);
-    line(P(14.6, 1.1, 0), P(14.6, 1.1, 4.6), '#2A2E33', 2);
-    line(P(19.4, 1.1, 0), P(19.4, 1.1, 4.6), '#2A2E33', 2);
+    poly([c0, c1, c2, c3], '#0A0F16'); poly([c0, c1, c2, c3], null, 'rgba(216,180,99,.5)', 1.2);
+    line(P(14.6, 1.1, 0), P(14.6, 1.1, 4.6), 'rgba(216,180,99,.5)', 1.6);
+    line(P(19.4, 1.1, 0), P(19.4, 1.1, 4.6), 'rgba(216,180,99,.5)', 1.6);
     var sg = P(17, 0, 5.35);
     ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '900 ' + Math.max(10, 10.4 * cam.s / .55).toFixed(1) + 'px ' + SERIF;
-    ctx.fillStyle = '#24483A';
-    ctx.fillText('TUNNI  FAMILY  OFFICE', sg.x, sg.y);
+    ctx.fillStyle = '#EDD49A';
+    ctx.fillText('TUNNI  CAPITAL', sg.x, sg.y);
     ctx.font = '700 ' + Math.max(6, 6.4 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-    ctx.fillStyle = 'rgba(60,80,66,.7)';
-    ctx.fillText('PRIVATE OFFICE · 1784 CAMPUS', sg.x, sg.y + 12 * cam.s / .55);
+    ctx.fillStyle = 'rgba(226,238,246,.55)';
+    ctx.fillText('GLOBAL MARKETS · PRIVATE FAMILY OFFICE', sg.x, sg.y + 12 * cam.s / .55);
     ctx.restore();
-    ctx.save(); ctx.globalAlpha = .10;
-    poly([P(0, 0), P(FLOOR.w, 0), P(FLOOR.w, 0.85), P(0, 0.85)], '#3A2A18');
+    ctx.save(); ctx.globalAlpha = .55;
+    poly([P(0, 0), P(FLOOR.w, 0), P(FLOOR.w, 0.85), P(0, 0.85)], '#05080C');
     ctx.restore();
 
     /* left wall x = 0 */
-    wallPlane([0, 0], [0, FLOOR.d], wh, { green: [[2.4, 7.4], [12.6, 16.4], [21.2, 24.6]] });
-    ctx.save(); ctx.globalAlpha = .10;
-    poly([P(0, 0), P(0, FLOOR.d), P(0.85, FLOOR.d), P(0.85, 0)], '#3A2A18');
+    wallPlane([0, 0], [0, FLOOR.d], wh, { panels: [[2.4, 7.4], [12.6, 16.4], [21.2, 24.6]] });
+    ctx.save(); ctx.globalAlpha = .55;
+    poly([P(0, 0), P(0, FLOOR.d), P(0.85, FLOOR.d), P(0.85, 0)], '#05080C');
     ctx.restore();
-    /* framed art on left wall */
-    var art = [P(0, 9.6, 3.4), P(0, 12.0, 3.4), P(0, 12.0, 5.0), P(0, 9.6, 5.0)];
-    poly(art, '#F6EFE2'); poly(art, null, '#2A2E33', 1.8);
-    var ap = P(0, 10.8, 4.2);
-    ctx.beginPath(); ctx.ellipse(ap.x, ap.y, 15 * cam.s / .55, 9 * cam.s / .55, -0.3, 0, Math.PI * 2);
-    ctx.fillStyle = '#2F6B4A'; ctx.fill();
-    /* right wall x = 34 */
-    wallPlane([FLOOR.w, 0], [FLOOR.w, FLOOR.d], wh, { green: [[2.0, 7.6], [12.0, 16.8], [19.8, 24.8]] });
-    /* south wall y = 26 */
-    wallPlane([0, FLOOR.d], [FLOOR.w, FLOOR.d], wh, { green: [[1.8, 9.0], [11.0, 16.0], [20.4, 32.0]] });
-    /* 대표실 east wall + ETF/RE corner panels */
-    ctx.save(); ctx.globalAlpha = .10;
-    poly([P(0, FLOOR.d), P(FLOOR.w, FLOOR.d), P(FLOOR.w, FLOOR.d - 0.85), P(0, FLOOR.d - 0.85)], '#3A2A18');
-    ctx.restore();
+    /* 공포·탐욕 게이지 (서쪽 벽) */
+    planeXx(0.02, 9.6, 12.0, 3.3, 4.7, function (w, h) {
+      ctx.fillStyle = 'rgba(8,12,18,.95)'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(200,162,74,.5)'; ctx.lineWidth = 0.02; ctx.strokeRect(0, 0, w, h);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillStyle = 'rgba(242,200,119,.9)';
+      ctx.font = '900 ' + (h * 0.24).toFixed(3) + 'px ' + FONT;
+      ctx.fillText('FEAR & GREED', w * 0.06, h * 0.14);
+      ctx.fillStyle = 'rgba(47,207,139,.8)';
+      ctx.font = '900 ' + (h * 0.4).toFixed(3) + 'px ' + FONT;
+      ctx.fillText('72', w * 0.78, h * 0.24);
+      ctx.fillStyle = 'rgba(255,95,95,.7)';
+      ctx.fillRect(w * 0.06, h * 0.72, w * 0.28, h * 0.1);
+      ctx.fillStyle = 'rgba(242,200,119,.9)';
+      ctx.fillRect(w * 0.34, h * 0.72, w * 0.34, h * 0.1);
+      ctx.fillStyle = 'rgba(47,207,139,.85)';
+      ctx.fillRect(w * 0.68, h * 0.72, w * 0.26, h * 0.1);
+    });
+
+    /* right wall x = 34 : 낮은 글래스 파라펫만 */
+    var rp0 = P(FLOOR.w, 0, 0), rp1 = P(FLOOR.w, FLOOR.d, 0), rp2 = P(FLOOR.w, FLOOR.d, 1.05), rp3 = P(FLOOR.w, 0, 1.05);
+    poly([rp0, rp1, rp2, rp3], 'rgba(120,180,215,.08)');
+    line(P(FLOOR.w, 0, 1.05), P(FLOOR.w, FLOOR.d, 1.05), 'rgba(216,180,99,.75)', 2.4);
+    line(P(FLOOR.w, 0, 0.08), P(FLOOR.w, FLOOR.d, 0.08), 'rgba(216,180,99,.35)', 1.2);
+    for (var ry = 0; ry <= FLOOR.d; ry += 2.3) {
+      line(P(FLOOR.w, ry, 0.08), P(FLOOR.w, ry, 1.05), 'rgba(216,180,99,.22)', 0.9);
+    }
+    /* south wall y = 26 : 같은 파라펫 */
+    var sp0 = P(0, FLOOR.d, 0), sp1 = P(FLOOR.w, FLOOR.d, 0), sp2 = P(FLOOR.w, FLOOR.d, 1.05), sp3 = P(0, FLOOR.d, 1.05);
+    poly([sp0, sp1, sp2, sp3], 'rgba(120,180,215,.07)');
+    line(P(0, FLOOR.d, 1.05), P(FLOOR.w, FLOOR.d, 1.05), 'rgba(216,180,99,.7)', 2.4);
+    for (var sx2 = 0; sx2 <= FLOOR.w; sx2 += 2.3) {
+      line(P(sx2, FLOOR.d, 0.08), P(sx2, FLOOR.d, 1.05), 'rgba(216,180,99,.2)', 0.9);
+    }
   }
 
   function drawFloor() {
     var pts = [P(0, 0), P(FLOOR.w, 0), P(FLOOR.w, FLOOR.d), P(0, FLOOR.d)];
     var g = ctx.createLinearGradient(P(0, 0).x, P(0, 0).y, P(FLOOR.w, FLOOR.d).x, P(FLOOR.w, FLOOR.d).y);
-    g.addColorStop(0, '#EFE6D5'); g.addColorStop(.5, '#E7DCC8'); g.addColorStop(1, '#DACDB6');
+    g.addColorStop(0, '#2A313C'); g.addColorStop(.5, '#232A34'); g.addColorStop(1, '#1A2029');
     poly(pts, g);
-    /* 대형 오크 플랭크 */
-    ctx.save();
+    /* 대형 다크 플랭크 */
     for (var x = 0; x <= FLOOR.w; x += 1.2) {
-      line(P(x, 0), P(x, FLOOR.d), 'rgba(120,96,66,.07)', .8);
+      line(P(x, 0), P(x, FLOOR.d), 'rgba(0,0,0,.16)', .8);
     }
     for (var y = 0; y <= FLOOR.d; y += 4.2) {
-      line(P(0, y), P(FLOOR.w, y), 'rgba(255,250,240,.22)', .7);
+      line(P(0, y), P(FLOOR.w, y), 'rgba(255,255,255,.03)', .7);
     }
-    ctx.restore();
-    /* atrium stone floor */
+    /* 중앙 폴리시드 스톤 + 황동 링 */
     var ar = roomById('atrium');
     var q = [P(ar.x + .1, ar.y + .1), P(ar.x + ar.w - .1, ar.y + .1), P(ar.x + ar.w - .1, ar.y + ar.d - .1), P(ar.x + .1, ar.y + ar.d - .1)];
-    poly(q, 'rgba(244,241,233,.55)');
-    poly(q, null, 'rgba(150,140,120,.16)', 1);
-    /* 로비 스톤 */
-    poly([P(11.2, 1.0), P(23.0, 1.0), P(23.0, 8.1), P(11.2, 8.1)], 'rgba(246,243,235,.5)');
-    /* desk zones */
+    poly(q, 'rgba(30,38,50,.55)');
+    poly(q, null, 'rgba(200,162,74,.18)', 1);
+    /* 엔트런스홀 대리석 */
+    poly([P(11.2, 1.0), P(23.0, 1.0), P(23.0, 2.7), P(11.2, 2.7)], 'rgba(38,46,60,.6)');
+    poly([P(11.2, 1.0), P(23.0, 1.0), P(23.0, 2.7), P(11.2, 2.7)], null, 'rgba(200,162,74,.16)', 1);
+    /* 룸 존 */
     ROOMS.forEach(function (r) {
       if (r.id === 'atrium') return;
       var q2 = [P(r.x + .1, r.y + .1), P(r.x + r.w - .1, r.y + .1), P(r.x + r.w - .1, r.y + r.d - .1), P(r.x + .1, r.y + r.d - .1)];
-      poly(q2, r.id === 'ceo' ? 'rgba(240,228,204,.42)' : r.id === 'stock' ? 'rgba(236,226,206,.40)' : r.id === 'etf' ? 'rgba(230,236,224,.42)' : 'rgba(238,230,214,.42)');
-      poly(q2, null, 'rgba(130,110,80,.12)', 1);
+      poly(q2, r.id === 'ceo' ? 'rgba(54,38,24,.55)' : r.id === 'stock' ? 'rgba(26,36,54,.5)' : r.id === 'etf' ? 'rgba(28,36,44,.5)' : 'rgba(30,34,46,.5)');
+      poly(q2, null, 'rgba(200,162,74,.16)', 1);
+      /* 황동 모서리 마커 */
+      var cx2 = P(r.x + .1, r.y + .1, 0.01), cy2 = P(r.x + r.w - .1, r.y + .1, 0.01);
+      line(cx2, cy2, 'rgba(216,180,99,.2)', 1);
     });
-    /* slab edge */
     polyslab();
   }
   function polyslab() {
-    var e1 = P(0, FLOOR.d, 0), e2 = P(FLOOR.w, FLOOR.d, 0), e3 = P(FLOOR.w, FLOOR.d, -0.55), e4 = P(0, FLOOR.d, -0.55);
-    poly([e1, e2, e3, e4], 'rgba(120,104,80,.95)');
-    var f1 = P(FLOOR.w, 0, 0), f2 = P(FLOOR.w, FLOOR.d, 0), f3 = P(FLOOR.w, FLOOR.d, -0.55), f4 = P(FLOOR.w, 0, -0.55);
-    poly([f1, f2, f3, f4], 'rgba(100,86,64,.96)');
+    var e1 = P(0, FLOOR.d, 0), e2 = P(FLOOR.w, FLOOR.d, 0), e3 = P(FLOOR.w, FLOOR.d, -0.6), e4 = P(0, FLOOR.d, -0.6);
+    poly([e1, e2, e3, e4], 'rgba(12,17,24,.98)');
+    var f1 = P(FLOOR.w, 0, 0), f2 = P(FLOOR.w, FLOOR.d, 0), f3 = P(FLOOR.w, FLOOR.d, -0.6), f4 = P(FLOOR.w, 0, -0.6);
+    poly([f1, f2, f3, f4], 'rgba(9,13,19,.98)');
+    line(P(0, FLOOR.d, 0), P(FLOOR.w, FLOOR.d, 0), 'rgba(216,180,99,.45)', 1.4);
+    line(P(FLOOR.w, 0, 0), P(FLOOR.w, FLOOR.d, 0), 'rgba(216,180,99,.4)', 1.4);
   }
 
   function drawPartitions() {
@@ -2445,14 +2862,18 @@ var TVE = window.TVE || {};
         var a = sg[0], b = sg[1];
         if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.05) return;
         var q = [P(a[0], a[1], 0), P(b[0], b[1], 0), P(b[0], b[1], wl.h), P(a[0], a[1], wl.h)];
-        poly(q, 'rgba(214,236,232,.13)');
-        poly(q, null, 'rgba(42,46,51,.34)', 1);
-        line(P(a[0], a[1], wl.h), P(b[0], b[1], wl.h), 'rgba(35,39,44,.85)', 1.8);
+        poly(q, 'rgba(120,180,215,.07)');
+        poly(q, null, 'rgba(200,162,74,.34)', 1);
+        line(P(a[0], a[1], wl.h), P(b[0], b[1], wl.h), 'rgba(216,180,99,.8)', 1.8);
         var len = Math.hypot(b[0] - a[0], b[1] - a[1]), steps = Math.max(1, Math.round(len / 1.4));
         for (var i = 0; i <= steps; i++) {
           var t = i / steps, mx = a[0] + (b[0] - a[0]) * t, my = a[1] + (b[1] - a[1]) * t;
-          line(P(mx, my, 0), P(mx, my, wl.h), 'rgba(42,46,51,.18)', 1);
+          line(P(mx, my, 0), P(mx, my, wl.h), 'rgba(200,162,74,.14)', 0.9);
         }
+        /* 유리 반사광 */
+        line(P(a[0], a[1], wl.h * 0.86), P(b[0], b[1], wl.h * 0.6), 'rgba(255,255,255,.08)', 3);
+        /* 문 프레임 */
+        line(P(a[0], a[1], 0), P(a[0], a[1], wl.h), 'rgba(216,180,99,.5)', 1.6);
       });
     });
   }
@@ -2485,15 +2906,40 @@ var TVE = window.TVE || {};
   }
 
   function drawLightShaft() {
-    var lg = ctx.createLinearGradient(P(17.2, 12.4, 8.4).x, P(17.2, 12.4, 8.4).y, P(17.2, 12.4, 0).x, P(17.2, 12.4, 0).y);
-    lg.addColorStop(0, 'rgba(255,250,226,.30)'); lg.addColorStop(1, 'rgba(255,250,226,0)');
-    poly([P(13.6, 9.6, 8.4), P(20.8, 9.6, 8.4), P(22.0, 15.8, 0), P(12.4, 15.8, 0)], lg);
+    /* 시세 기둥 위 콜드 스포트라이트 */
+    var lg = ctx.createLinearGradient(P(17.2, 12.4, 8.6).x, P(17.2, 12.4, 8.6).y, P(17.2, 12.4, 0).x, P(17.2, 12.4, 0).y);
+    lg.addColorStop(0, 'rgba(130,200,245,.16)'); lg.addColorStop(1, 'rgba(130,200,245,0)');
+    poly([P(14.2, 9.6, 8.6), P(20.2, 9.6, 8.6), P(21.4, 15.6, 0), P(13.0, 15.6, 0)], lg);
+    /* 워룸 · 데스크 위 웜 라이트 */
+    var wg = ctx.createLinearGradient(P(17.3, 4.8, 7.2).x, P(17.3, 4.8, 7.2).y, P(17.3, 4.8, 0).x, P(17.3, 4.8, 0).y);
+    wg.addColorStop(0, 'rgba(255,206,130,.14)'); wg.addColorStop(1, 'rgba(255,206,130,0)');
+    poly([P(13.4, 3.4, 7.2), P(21.2, 3.4, 7.2), P(21.9, 6.4, 0), P(12.9, 6.4, 0)], wg);
+  }
+
+  /* ---------- 실시간 시세 티커 (매 프레임 갱신) ---------- */
+  var tickOff = 0;
+  function tickerRows(n) {
+    var rows = [], per = Math.ceil(TICKER.length / n);
+    for (var r = 0; r < n; r++) rows.push(TICKER.slice(r * per, (r + 1) * per));
+    return rows.filter(function (x) { return x.length; });
+  }
+  var TICK_ROWS3 = [], TICK_ROWS2 = [];
+  function drawTicker(dt) {
+    tickOff += (dt || 0) * 1.55;
+    if (!TICK_ROWS3.length) { TICK_ROWS3 = tickerRows(3); TICK_ROWS2 = tickerRows(2); }
+    /* 중앙 시세 기둥 */
+    planeY(16.32, 18.08, 13.37, 1.06, 4.24, function (w, h) { paintTicker(w, h, tickOff, TICK_ROWS3, 0.7); });
+    planeXx(18.09, 11.55, 13.25, 1.06, 4.24, function (w, h) { paintTicker(w, h, tickOff * 1.2, TICK_ROWS2, 0.72); });
+    /* 워룸 유리벽 상단 띠 */
+    planeY(12.1, 22.5, 6.67, 3.42, 4.02, function (w, h) { paintTicker(w, h, tickOff * 0.8, TICK_ROWS2, 0.78); });
+    /* 입구 상단 */
+    planeY(14.45, 19.55, 0.02, 4.62, 5.16, function (w, h) { paintTicker(w, h, tickOff * 1.1, TICK_ROWS2, 0.8); });
   }
 
   /* ---------- moving service robot (1784) ---------- */
   var robo = {
-    pts: [[16.9, 3.2], [16.9, 7.6], [22.5, 8.6], [22.7, 15.6], [17.6, 16.6], [12.4, 16.2], [10.0, 12.6], [10.0, 8.0], [16.9, 7.4]],
-    seg: 0, t: 0, x: 16.9, y: 3.2, pause: 0, facing: 1
+    pts: [[17.6, 10.6], [19.4, 10.6], [22.8, 10.8], [22.9, 13.0], [22.5, 15.9], [18.6, 16.4], [15.3, 16.3], [15.1, 13.9], [15.0, 11.2]],
+    seg: 0, t: 0, x: 17.6, y: 10.6, pause: 0, facing: 1
   };
   function updateRobo(dt) {
     if (robo.pause > 0) { robo.pause -= dt; return; }
@@ -2514,16 +2960,16 @@ var TVE = window.TVE || {};
     /* body */
     var bw = 8.5 * s, bh = 9 * s, ty = p.y - bh - 6 * s + bob;
     roundRect(p.x - bw, ty, bw * 2, bh, 4 * s);
-    ctx.fillStyle = '#F4F7F5'; ctx.fill();
-    ctx.strokeStyle = 'rgba(60,70,66,.35)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#2A323C'; ctx.fill();
+    ctx.strokeStyle = 'rgba(200,162,74,.5)'; ctx.lineWidth = 1; ctx.stroke();
     /* tray */
-    ctx.fillStyle = '#2A2E33';
+    ctx.fillStyle = '#C8A24A';
     ctx.fillRect(p.x - bw * 0.8, ty - 2.6 * s, bw * 1.6, 2 * s);
     /* face */
     ctx.beginPath(); ctx.arc(p.x - 2.2 * s, ty + bh * .45, 1.5 * s, 0, Math.PI * 2);
-    ctx.fillStyle = '#3E7A52'; ctx.fill();
+    ctx.fillStyle = '#2FCF8B'; ctx.fill();
     ctx.beginPath(); ctx.arc(p.x + 2.2 * s, ty + bh * .45, 1.5 * s, 0, Math.PI * 2);
-    ctx.fillStyle = '#3E7A52'; ctx.fill();
+    ctx.fillStyle = '#2FCF8B'; ctx.fill();
     /* wheels */
     ctx.beginPath(); ctx.ellipse(p.x - 4 * s, p.y - 1.5 * s, 2.2 * s, 1.6 * s, 0, 0, Math.PI * 2); ctx.fillStyle = '#33383D'; ctx.fill();
     ctx.beginPath(); ctx.ellipse(p.x + 4 * s, p.y - 1.5 * s, 2.2 * s, 1.6 * s, 0, 0, Math.PI * 2); ctx.fillStyle = '#33383D'; ctx.fill();
@@ -2736,7 +3182,7 @@ var TVE = window.TVE || {};
       var h = (STAFF_HOME && STAFF_HOME[st.id]) || STAFF_POS[st.id] || [FLOOR.w / 2, FLOOR.d / 2];
       AGENT[st.id] = {
         id: st.id, x: h[0], y: h[1], home: [h[0], h[1]], path: [], walking: false,
-        speed: 2.15 + Math.random() * 0.5, bob: Math.random() * 6.283, face: 1,
+        speed: 2.85 + Math.random() * 0.65, bob: Math.random() * 6.283, face: 1,
         group: null, solo: false, soloT: 0, soloCool: 5 + Math.random() * 14,
         place: null, say: null, sayT: 0, sayDur: 3, onArrive: null, guide: false, social: false
       };
@@ -3438,7 +3884,7 @@ var TVE = window.TVE || {};
     });
     /* 👑 대표실 */
     block(3.3, 2.15, 6.7, 3.45);      /* desk */
-    block(1.15, 0.95, 3.05, 1.6);     /* bookshelf */
+    block(1.15, 0.95, 3.05, 1.6);     /* credenza */
     block(1.4, 5.55, 3.7, 6.55);      /* sofa */
     block(2.0, 4.65, 3.1, 5.3);       /* coffee table */
     block(6.7, 5.1, 8.5, 6.9);        /* meeting table */
@@ -3454,19 +3900,22 @@ var TVE = window.TVE || {};
     block(23.85, 19.15, 24.65, 21.25);/* shelf */
     block(25.2, 20.35, 31.4, 21.65);  /* war table */
     block(31.85, 18.55, 32.85, 19.65);/* cabinet */
-    /* 🌿 아트리움 */
-    blockCircle(17.2, 12.4, 1.3);
-    block(19.8, 8.85, 22.6, 9.85);    /* coffee bar */
-    block(11.85, 13.35, 14.55, 16.45);/* stepped seating */
+    /* 🌿 트레이딩 플로어 */
+    blockCircle(17.2, 12.4, 1.28);
+    block(19.8, 8.85, 22.6, 9.85);    /* floor bar */
+    block(11.85, 13.35, 14.55, 16.45);/* desk bank */
     block(15.15, 8.8, 16.45, 10.0);   /* round table */
     block(20.85, 13.05, 21.95, 14.15);/* round table */
     block(11.8, 8.95, 13.6, 9.95);    /* sofa */
-    /* 로비 데스크 */
-    block(15.7, 2.45, 18.3, 3.4);
-    block(12.0, 3.55, 14.6, 4.62);    /* community table */
-    block(18.85, 2.15, 19.95, 3.2);   /* lounge chair */
-    block(20.75, 2.15, 21.85, 3.2);   /* lounge chair */
-    block(19.9, 2.9, 20.8, 3.8);      /* side table */
+    /* 🏛 엔트런스 · WAR ROOM */
+    block(19.35, 1.45, 21.95, 2.45);  /* reception */
+    block(12.05, 0.95, 14.55, 1.95);  /* entrance table */
+    block(11.9, 2.75, 22.7, 2.98);    /* war room north wall */
+    block(11.9, 2.75, 12.12, 6.75);   /* war room west wall */
+    block(22.48, 2.75, 22.7, 6.75);   /* war room east wall */
+    block(11.9, 6.55, 16.35, 6.78);   /* war room south wall (west of door) */
+    block(18.75, 6.55, 22.7, 6.78);   /* war room south wall (east of door) */
+    block(13.45, 4.25, 21.05, 5.65);  /* war room table */
   }
 
   function toCell(x, y) {
@@ -3580,6 +4029,7 @@ var TVE = window.TVE || {};
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(SC, 0, 0, W, H);
+    drawTicker(dt);
     drawLabels();
     drawRobo();
     STAFF.slice().sort(function (a, b) {
