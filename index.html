@@ -4104,13 +4104,13 @@ var TVE = window.TVE || {};
       }).join('') + '</div>' +
       '<div class="miniH">🧾 토론 결론<span class="sp"></span><span class="x">의장 없이 3인 합의</span></div>' +
       '<div class="reportCard"><div class="h">DEBATE SUMMARY</div><div class="b">' + esc(md.debate.summary) + '</div></div>' +
-      '<div class="miniH">📨 대표님 일일 보고서<span class="sp"></span><span class="x">16:30 상신</span></div>' +
+      '<div id="reportBlock"><div class="miniH">📨 대표님 일일 보고서<span class="sp"></span><span class="x">16:30 상신</span></div>' +
       '<div class="reportCard"><div class="h">DAILY REPORT · ' + TVS.dateLabel() + '</div>' +
       '<div class="b">' + esc(md.report.headline) + '</div>' +
       '<div style="font-size:11.2px;line-height:1.6;color:#41504A;margin-top:7px">' + esc(md.report.summary) + '</div>' +
       '<ul>' + md.report.insights.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<div class="actionBox">🎯 <b>오늘의 액션</b> · ' + esc(md.report.action) + '</div>' +
-      '<div class="riskBox"><b>⚠️ 리스크</b><br>' + md.report.risks.map(esc).join('<br>') + '</div></div>' +
+      '<div class="riskBox"><b>⚠️ 리스크</b><br>' + md.report.risks.map(esc).join('<br>') + '</div></div></div>' +
       approvalBlock('stock', ap);
 
     show({
@@ -4130,7 +4130,8 @@ var TVE = window.TVE || {};
     h += '<div class="statusLine ' + (ap.status === 'approved' ? 'appr' : ap.status === 'hold' ? 'hold' : ap.status === 'revise' ? 'rev' : 'pend') + '">' +
       (ap.status === 'approved' ? '✅ 승인 완료' : ap.status === 'hold' ? '⏸ 보류' : ap.status === 'revise' ? '✏️ 수정 요청' : '⏳ 결재 대기') +
       (ap.memo ? ' <span class="m">· “' + esc(ap.memo) + '”</span>' : '') + '</div>';
-    h += '<textarea class="memoIn" id="apMemo" placeholder="대표 지시·메모 (선택) — 예: 손절선 규칙 유지, 내일 다시 보고"></textarea>';
+    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 금정 1순위 유지, 주말 임장' }[id] || '대표 지시·메모 (선택)';
+    h += '<textarea class="memoIn" id="apMemo" placeholder="' + ph + '"></textarea>';
     h += '<div class="apprBar">' +
       '<button class="btn green" style="flex:1" data-ap="approved">✅ 승인</button>' +
       '<button class="btn ghost" data-ap="hold">⏸ 보류</button>' +
@@ -4205,9 +4206,10 @@ var TVE = window.TVE || {};
       '<div><div class="a">한도윤 의장 · 제안 요지</div><div class="b">10년 뒤 월 150만 원이 목표라면 <b>C안</b>이 세후 기준 가장 빠릅니다. 다만 55세 전 인출 제약이 있어, 여유 자금의 30%는 A안으로 병행하는 것을 권합니다. 결재해 주시면 다음 분기 적립 계획까지 만들어 올리겠습니다.</div></div></div>' +
       '<div id="planApprove" style="margin-top:10px">' +
       '<div class="statusLine ' + (e.planApproved && e.planApproved.date === TVS.dstr(TVS.today()) ? 'appr' : 'pend') + '">' +
-      (e.planApproved && e.planApproved.date === TVS.dstr(TVS.today()) ? '✅ ' + e.planApproved.id + '안 승인 완료 · 분기 적립 계획 수립 중' : '⏳ 제안 ' + (e.plan || '—') + '안 결재 대기') + '</div>' +
+      (e.planApproved && e.planApproved.date === TVS.dstr(TVS.today()) ? '✅ ' + e.planApproved.id + '안 승인 완료 · 분기 적립 계획 수립 중'
+        : (e.plan ? '⏳ 제안 ' + e.plan + '안 결재 대기 — 아래 버튼으로 승인' : '👆 위 카드에서 A·B·C안 중 하나를 먼저 선택해 주세요')) + '</div>' +
       '<div class="apprBar">' +
-      '<button class="btn amber" style="flex:1" data-plan-approve="1"' + (e.plan ? '' : ' disabled') + '>💼 ' + (e.plan || '안') + '안 대표 승인</button>' +
+      '<button class="btn amber" style="flex:1" data-plan-approve="1"' + (e.plan ? '' : ' disabled') + '>' + (e.plan ? '💼 ' + e.plan + '안 대표 승인' : '제안 선택 후 승인') + '</button>' +
       '<button class="btn ghost" data-go2="stock">📈 주식 본부</button></div></div>' +
       '<div style="margin-top:12px">' + approvalBlockMemoOnly('etf', ap) + '</div>';
 
@@ -4674,9 +4676,22 @@ var TVE = window.TVE || {};
     TVE.boot();
     try {
       var qp = new URLSearchParams(location.search);
+      if (qp.get('still') === '1') {
+        var st = document.createElement('style');
+        st.textContent = '*{animation:none!important;transition:none!important}';
+        document.head.appendChild(st);
+      }
       var panel = qp.get('panel');
       if (panel && (panel === 'stock' || panel === 'etf' || panel === 're' || panel === 'ceo' || panel === 'atrium')) {
-        setTimeout(function () { openRoom(panel); }, 700);
+        setTimeout(function () {
+          openRoom(panel);
+          if (qp.get('sec') === 'report') {
+            setTimeout(function () {
+              var el = document.getElementById('reportBlock');
+              if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
+            }, 120);
+          }
+        }, 700);
       }
     } catch (e) { }
     /* 대표·직원을 화면에 알리기 위한 첫 안내 */
