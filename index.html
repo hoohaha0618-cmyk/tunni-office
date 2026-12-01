@@ -2284,6 +2284,60 @@ var TVE = window.TVE || {};
     });
   }
 
+  /* 벽면 대형 지수 보드 */
+  function wallBoardY(x0, x1, y, z0, z1, title, rows) {
+    screenFrameY(x0, x1, y, z0, z1, 'rgba(227,194,116,.75)');
+    planeY(x0 + 0.06, x1 - 0.06, y - 0.02, z0 + 0.06, z1 - 0.06, function (w, h) {
+      ledBack(w, h);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillStyle = 'rgba(242,200,119,.98)';
+      ctx.font = '900 ' + (h * 0.12).toFixed(3) + 'px ' + FONT;
+      ctx.fillText(title, w * 0.02, h * 0.03);
+      var n = rows.length, rh = (h * 0.72) / n;
+      for (var i = 0; i < n; i++) {
+        var r = rows[i], yy = h * 0.2 + i * rh;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(226,238,246,.82)';
+        ctx.font = '900 ' + (rh * 0.46).toFixed(3) + 'px ' + FONT;
+        ctx.fillText(r[0], w * 0.02, yy);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(244,240,228,.96)';
+        ctx.font = '900 ' + (rh * 0.56).toFixed(3) + 'px ' + FONT;
+        ctx.fillText(r[1], w * 0.7, yy);
+        ctx.fillStyle = r[3] ? '#2FCF8B' : '#FF5F5F';
+        ctx.shadowColor = r[3] ? 'rgba(47,207,139,.6)' : 'rgba(255,95,95,.6)';
+        ctx.shadowBlur = 4;
+        ctx.fillText(r[2], w * 0.985, yy);
+        ctx.shadowBlur = 0;
+      }
+    });
+  }
+  function wallBoardX(y0, y1, x, z0, z1, title, rows) {
+    var q = [P(x, y0, z0), P(x, y1, z0), P(x, y1, z1), P(x, y0, z1)];
+    poly(q, '#060B12'); poly(q, null, 'rgba(227,194,116,.7)', 1.4);
+    planeXx(x + 0.03, y0 + 0.05, y1 - 0.05, z0 + 0.05, z1 - 0.05, function (w, h) {
+      ledBack(w, h);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillStyle = 'rgba(242,200,119,.98)';
+      ctx.font = '900 ' + (h * 0.12).toFixed(3) + 'px ' + FONT;
+      ctx.fillText(title, w * 0.03, h * 0.03);
+      var n = rows.length, rh = (h * 0.72) / n;
+      for (var i = 0; i < n; i++) {
+        var r = rows[i], yy = h * 0.2 + i * rh;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(226,238,246,.82)';
+        ctx.font = '900 ' + (rh * 0.46).toFixed(3) + 'px ' + FONT;
+        ctx.fillText(r[0], w * 0.03, yy);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(244,240,228,.96)';
+        ctx.font = '900 ' + (rh * 0.54).toFixed(3) + 'px ' + FONT;
+        ctx.fillText(r[1], w * 0.72, yy);
+        ctx.fillStyle = r[3] ? '#2FCF8B' : '#FF5F5F';
+        ctx.fillText(r[2], w * 0.98, yy);
+      }
+    });
+  }
+
   /* ---------------- 디지털 보드 (시세·캘린더·지도) ---------------- */
   function boardY(x0, x1, y, z0, z1, title, sub, accent, bars) {
     prop((x0 + x1) / 2, y, function () {
@@ -2856,6 +2910,11 @@ var TVE = window.TVE || {};
     ctx.save(); ctx.globalAlpha = .55;
     poly([P(0, 0), P(0, FLOOR.d), P(0.85, FLOOR.d), P(0.85, 0)], '#05080C');
     ctx.restore();
+    /* 대형 지수 보드 — 북벽 (대표실 뒤 / ETF 뒤) */
+    wallBoardY(1.6, 8.2, 0.06, 3.5, 5.55, 'KOSPI · KOSDAQ LIVE',
+      [['KOSPI', '3,412.08', '+0.72%', true], ['KOSDAQ', '1,048.62', '+1.84%', true], ['KOSPI200', '452.31', '+0.91%', true]]);
+    wallBoardY(26.8, 32.6, 0.06, 3.5, 5.55, 'NASDAQ · S&P · VIX',
+      [['NASDAQ', '24,183.40', '+0.62%', true], ['S&P500', '6,921.75', '+0.31%', true], ['VIX', '14.20', '-3.10%', false]]);
     /* 공포·탐욕 게이지 (서쪽 벽) */
     planeXx(0.02, 9.6, 12.0, 3.3, 4.7, function (w, h) {
       ctx.fillStyle = 'rgba(8,12,18,.95)'; ctx.fillRect(0, 0, w, h);
@@ -2875,6 +2934,11 @@ var TVE = window.TVE || {};
       ctx.fillRect(w * 0.68, h * 0.72, w * 0.26, h * 0.1);
     });
 
+    /* 서측 지수 보드 — 자금 흐름 / 실물자산 */
+    wallBoardX(2.6, 7.2, 0.06, 3.5, 5.5, 'FUND FLOW · 3D',
+      [['AI 반도체', '+4,820억', '+92%', true], ['로봇·자동화', '+2,150억', '+68%', true], ['2차전지', '-1,240억', '-22%', false]]);
+    wallBoardX(21.2, 24.6, 0.06, 3.5, 5.5, 'REAL ASSETS',
+      [['문래자이', '19.5억', '+1.8%', true], ['금정 산본11', '6.3억', '+1.1%', true], ['여의도 시범', '24.8억', '+2.6%', true]]);
     /* right wall x = 34 : 낮은 글래스 파라펫만 */
     var rp0 = P(FLOOR.w, 0, 0), rp1 = P(FLOOR.w, FLOOR.d, 0), rp2 = P(FLOOR.w, FLOOR.d, 1.05), rp3 = P(FLOOR.w, 0, 1.05);
     poly([rp0, rp1, rp2, rp3], 'rgba(120,180,215,.08)');
