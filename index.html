@@ -1932,7 +1932,7 @@ var TVE = window.TVE || {};
       ];
       blobs.forEach(function (b2) {
         var c = P(x + b2[0] * 0.95, y + b2[1] * 0.36, 6.4 + (-b2[1]) * 0.62);
-        var r = b2[2] * TW * s * 0.58;
+        var r = b2[2] * TW * s * 0.51;
         var gg = ctx.createRadialGradient(c.x - r * .35, c.y - r * .45, r * .12, c.x, c.y, r);
         gg.addColorStop(0, shade(b2[3], 34)); gg.addColorStop(1, b2[3]);
         ctx.beginPath(); ctx.ellipse(c.x, c.y, r, r * 0.9, 0, 0, Math.PI * 2); ctx.fillStyle = gg; ctx.fill();
@@ -4145,6 +4145,7 @@ var TVE = window.TVE || {};
         var st = el.getAttribute('data-ap');
         var memo = ($('apMemo') && $('apMemo').value || '').trim();
         TVS.setApproval(id, st, memo);
+        renderSide();
         sfx(st === 'approved' ? 'ok' : 'no');
         toast(TVS.DESK_META[id].name + ' 보고를 <b>' + TVS.statusKo(st) + '</b> 처리했습니다', st === 'approved' ? '✅' : '🗂️');
         if (id === 'stock') openStock();
@@ -4320,6 +4321,7 @@ var TVE = window.TVE || {};
     if (ap) ap.onclick = function () {
       if (!TVS.S.etf.plan) return;
       TVS.approvePlan();
+      renderSide();
       sfx('ok');
       toast('제안 <b>' + TVS.S.etf.plan + '안</b>을 승인했습니다 · 분기 적립 계획을 준비합니다', '💼');
       openETF();
@@ -4530,6 +4532,7 @@ var TVE = window.TVE || {};
           el.onclick = function () {
             var parts = el.getAttribute('data-ceo-ap').split('|');
             TVS.setApproval(parts[0], parts[1], '');
+            renderSide();
             sfx(parts[1] === 'approved' ? 'ok' : 'no');
             toast(TVS.DESK_META[parts[0]].name + ' · <b>' + TVS.statusKo(parts[1]) + '</b>', parts[1] === 'approved' ? '✅' : '🗂️');
             openCEO();
@@ -4543,6 +4546,7 @@ var TVE = window.TVE || {};
           var v = ($('ceoMemo') && $('ceoMemo').value || '').trim();
           if (!v) { toast('전달할 지시를 적어 주세요', '✍️'); return; }
           TVS.ceoMemoAdd(v);
+          renderSide();
           sfx('ok');
           toast('지시를 세 본부에 전달했습니다', '📣');
           openCEO();
