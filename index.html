@@ -2271,7 +2271,7 @@ var TVE = window.TVE || {};
       rect3(cx - R - 0.12, cy - R - 0.12, (R + 0.12) * 2, (R + 0.12) * 2, 4.92, 0.2, '#D8B463', '#8A6A2A', '#6B5220', 'rgba(255,235,180,.5)');
       var c = P(cx, cy, 5.36);
       ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = 'rgba(242,200,119,.98)';
+      ctx.fillStyle = 'rgba(58,40,12,.95)';
       ctx.font = '900 ' + Math.max(6, 6.2 * s / .55).toFixed(1) + 'px ' + FONT;
       ctx.fillText('TUNNI MARKETS', c.x, c.y);
       ctx.restore();
@@ -2603,7 +2603,7 @@ var TVE = window.TVE || {};
       rect3(x + 0.15, y + 0.08, w * 0.5, 0.5, 1.02, 0.4, '#20262F', '#141920', '#0C1016');
       var p = P(x + w / 2, y + 0.3, 1.55);
       ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = 'rgba(242,200,119,.95)';
+      ctx.fillStyle = 'rgba(70,50,18,.9)';
       ctx.font = '900 ' + Math.max(5.6, 6 * s / .55).toFixed(1) + 'px ' + FONT;
       ctx.fillText('TUNNI CAPITAL', p.x, p.y);
       ctx.restore();
@@ -2615,7 +2615,7 @@ var TVE = window.TVE || {};
     PROPS = [];
 
     /* ===== 👑 투니 대표실 — CEO SUITE ===== */
-    rug(1.4, 1.3, 7.2, 6.1, 'rgba(18,28,44,.9)', 'rgba(200,162,74,.42)');
+    rug(1.4, 1.3, 7.2, 6.1, 'rgba(74,98,122,.32)', 'rgba(180,140,80,.45)');
     prop(5.0, 2.9, function () {
       var s = cam.s;
       shadowEllipse(5.0, 2.9, 2.0, 0.95, 0.42);
@@ -2675,11 +2675,11 @@ var TVE = window.TVE || {};
       var p = P(4.35, 7.45, 0.02);
       ctx.save(); ctx.textAlign = 'center';
       ctx.font = '900 ' + (6.2 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillStyle = 'rgba(242,200,119,.6)'; ctx.fillText('CEO · 이투니', p.x, p.y); ctx.restore();
+      ctx.fillStyle = 'rgba(120,96,52,.55)'; ctx.fillText('CEO · 이투니', p.x, p.y); ctx.restore();
     });
 
     /* ===== 📈 주식 본부 — TRADING DESK ===== */
-    rug(2.0, 19.9, 7.2, 2.9, 'rgba(20,30,46,.85)', 'rgba(200,162,74,.3)');
+    rug(2.0, 19.9, 7.2, 2.9, 'rgba(86,112,140,.26)', 'rgba(180,140,80,.35)');
     boardY(5.9, 9.95, 17.78, 2.35, 4.35, 'KOSDAQ · NASDAQ LIVE', 'AI 반도체 +4,820억 · 외인 3일 연속 순매수', '#8FE9C0', true);
     warTable(2.2, 20.4, 6.6, [3.4, 5.5, 7.6]);
     prop(2.0, 18.45, function () {
@@ -2717,7 +2717,7 @@ var TVE = window.TVE || {};
     });
 
     /* ===== 💰 고배당 ETF 본부 ===== */
-    rug(25.8, 2.7, 5.9, 2.4, 'rgba(20,32,44,.85)', 'rgba(200,162,74,.28)');
+    rug(25.8, 2.7, 5.9, 2.4, 'rgba(86,120,124,.24)', 'rgba(180,140,80,.32)');
     boardY(25.6, 31.4, 1.02, 2.4, 4.4, 'DIVIDEND LADDER 12M', '매달 빈 달이 없는 배당 사다리 · 세후 3.9%', '#F2C877', false);
     prop(28.5, 1.02, function () {
       var base = P(25.9, 1.02, 2.7), s = cam.s;
@@ -2751,7 +2751,7 @@ var TVE = window.TVE || {};
     plant(24.9, 7.2, 0.95); plant(32.6, 1.5, 0.85); plant(32.7, 6.9, 0.9);
 
     /* ===== 🏢 부동산 본부 ===== */
-    rug(25.0, 19.9, 6.8, 2.9, 'rgba(26,28,40,.85)', 'rgba(200,162,74,.3)');
+    rug(25.0, 19.9, 6.8, 2.9, 'rgba(104,104,124,.24)', 'rgba(180,140,80,.32)');
     boardY(24.2, 29.6, 17.78, 2.35, 4.35, 'SEOUL · GYEONGGI LIVE MAP', '문래자이 19.5억 · 금정 산본11 6.3억', '#9FD3F0', true);
     warTable(25.2, 20.4, 6.2, [26.2, 28.0, 29.8]);
     prop(23.9, 19.2, function () {
@@ -2767,7 +2767,7 @@ var TVE = window.TVE || {};
 
     /* ===== 🛰 트레이딩 플로어 (중앙) ===== */
     tickerTower(17.2, 12.4);
-    rug(12.4, 10.2, 9.6, 5.2, 'rgba(16,26,42,.5)', 'rgba(200,162,74,.22)');
+    rug(12.4, 10.2, 9.6, 5.2, 'rgba(120,146,172,.22)', 'rgba(180,140,80,.26)');
     coffeeBar(19.8, 8.9, 2.8);
     deskBank(11.9, 13.4, 2.6, 3.0);
     roundTable(15.8, 9.4, 0.6, MAT.deskTop);
@@ -2779,7 +2779,7 @@ var TVE = window.TVE || {};
       var p = P(17.0, 15.9, 0.02);
       ctx.save(); ctx.textAlign = 'center';
       ctx.font = '900 ' + Math.max(7, 8.6 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillStyle = 'rgba(242,200,119,.22)';
+      ctx.fillStyle = 'rgba(120,96,52,.20)';
       ctx.fillText('T U N N I   C A P I T A L', p.x, p.y); ctx.restore();
     });
     plant(11.9, 8.4, 0.75); plant(23.0, 5.0, 0.8);
@@ -2806,7 +2806,7 @@ var TVE = window.TVE || {};
       var p = P(17.0, 1.15, 0.02);
       ctx.save(); ctx.textAlign = 'center';
       ctx.font = '800 ' + (6.6 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillStyle = 'rgba(242,200,119,.5)'; ctx.fillText('WELCOME · TUNNI CAPITAL', p.x, p.y); ctx.restore();
+      ctx.fillStyle = 'rgba(110,90,55,.55)'; ctx.fillText('WELCOME · TUNNI CAPITAL', p.x, p.y); ctx.restore();
     });
   }
 
@@ -2900,10 +2900,10 @@ var TVE = window.TVE || {};
     var sg = P(10.4, 0, 5.3);
     ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '900 ' + Math.max(10, 10.4 * cam.s / .55).toFixed(1) + 'px ' + SERIF;
-    ctx.fillStyle = '#F5DFA6';
+    ctx.fillStyle = '#8A6420';
     ctx.fillText('TUNNI  CAPITAL', sg.x, sg.y);
     ctx.font = '700 ' + Math.max(6, 6.4 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-    ctx.fillStyle = 'rgba(226,238,246,.62)';
+    ctx.fillStyle = 'rgba(70,86,100,.72)';
     ctx.fillText('GLOBAL MARKETS · PRIVATE FAMILY OFFICE', sg.x, sg.y + 12 * cam.s / .55);
     ctx.restore();
     ctx.save(); ctx.globalAlpha = .55;
