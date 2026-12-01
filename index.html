@@ -554,7 +554,11 @@ input,textarea,select{font-family:inherit;color:inherit}
 @media (max-width:420px){
   .sh-title{font-size:16px}
   .quick{grid-template-columns:1fr 1fr}
-  .tierTabs{grid-template-columns:1fr}
+  .tierTabs{grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .tierTab{padding:8px 7px}
+  .tierTab .n{font-size:7.4px;letter-spacing:.04em}
+  .tierTab .t{font-size:10px;line-height:1.25}
+  .tierTab .y{font-size:8.6px;margin-top:2px}
 }
 
 </style>
@@ -4695,7 +4699,7 @@ var TVE = window.TVE || {};
           if (qp.get('sec') === 'report') {
             setTimeout(function () {
               var el = document.getElementById('reportBlock');
-              if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
+              if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' });
             }, 120);
           }
         }, 700);
