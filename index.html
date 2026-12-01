@@ -1998,6 +1998,7 @@ var TVV = (function () {
   }
   /* 듣기만 하고 아무 말도 없었으면 원래 글을 그대로 둡니다 */
   function settle(s) {
+    if (s.inter) { s.said = glue(s.said, s.inter); s.inter = ''; }
     if (!s.said) { if (s.ta.value !== s.orig) s.ta.value = s.orig; return; }
     s.ta.value = (s.base + s.said).replace(/\s+$/, '');
   }
@@ -2008,7 +2009,7 @@ var TVV = (function () {
     if (sess) stop(sess);
     var tail = ta.value || '';
     var s = {
-      btn: btn, ta: ta, want: true, tried: 0, said: '', rec: null, timer: null, orig: tail,
+      btn: btn, ta: ta, want: true, tried: 0, said: '', inter: '', rec: null, timer: null, orig: tail,
       base: tail && !/\s$/.test(tail) ? tail + ' ' : tail
     };
     sess = s;
@@ -2036,6 +2037,7 @@ var TVV = (function () {
         if (r.isFinal) s.said = glue(s.said, t);
         else inter += t;
       }
+      s.inter = inter;
       setOn(s, true);
       write(s, inter);
     };
