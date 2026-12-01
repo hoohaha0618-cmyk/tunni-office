@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F2F5F2">
+<meta name="theme-color" content="#121A24">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="TUNNI OFFICE — 이투니 대표를 위한 프라이빗 패밀리 오피스 (주식·고배당 ETF·부동산 3본부 가상 오피스)">
-<title>🏛️ TUNNI OFFICE · 이투니 대표 패밀리 오피스</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="TUNNI CAPITAL — 이투니 대표를 위한 월스트리트 트레이딩 플로어 (주식·고배당 ETF·부동산 3본부 가상 오피스)">
+<title>📈 TUNNI CAPITAL · 이투니 대표 트레이딩 플로어</title>
 <style>
 :root{
   --paper:#F2F5F2; --paper2:#FBFCFA; --card:#FFFFFF;
@@ -560,6 +560,68 @@ input,textarea,select{font-family:inherit;color:inherit}
   .tierTab .t{font-size:10px;line-height:1.25}
   .tierTab .y{font-size:8.6px;margin-top:2px}
 }
+
+/* ================= WALL STREET CHROME (trading floor theme) ================= */
+html,body{background:#121A24}
+#topbar{--ink:#E9F0F7;--ink2:#C3D1DF;--muted:#8698AA;--line:rgba(217,180,92,.18);
+  background:linear-gradient(180deg,#1A2433,#131B26);border-bottom:1px solid rgba(217,180,92,.22);
+  box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.logo{background:linear-gradient(150deg,#22303F,#101821 60%,#3A2C10);box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.10)}
+.logo:before{background:radial-gradient(circle at 74% 26%,rgba(240,200,119,.55),transparent 42%),radial-gradient(circle at 24% 78%,rgba(90,170,230,.35),transparent 46%)}
+.logo span{color:#F2D79B}
+.btxt .t1{color:#F1E8D6}
+.btxt .t1 em{color:#E8C56A}
+.btxt .t2{color:#8A9CAE}
+.chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#D7E2EE;box-shadow:none}
+.chip .dot{background:#2FCF8B;box-shadow:0 0 0 3px rgba(47,207,139,.16)}
+.chip.btn:hover{background:rgba(217,180,92,.16);border-color:rgba(217,180,92,.45);color:#F5E6C6}
+.chip .cnt{background:linear-gradient(150deg,#EFC46A,#B8862A);color:#1A1206}
+.iconbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#DCE6F0}
+.iconbtn:hover{background:rgba(217,180,92,.16)}
+#stage{background:radial-gradient(120% 90% at 18% -8%,#1B2635 0%,#141C27 40%,#0E141C 100%)}
+#stage:after{background:radial-gradient(120% 100% at 50% 48%,transparent 55%,rgba(0,0,0,.42) 100%)}
+.vbtn{background:rgba(22,31,42,.86);border:1px solid rgba(217,180,92,.24);color:#E3CD9A}
+.vbtn:hover{background:rgba(40,52,68,.95)}
+#hintBar{background:rgba(20,28,38,.86);border:1px solid rgba(217,180,92,.22);color:#C7D5E2}
+#hintBar b{color:#F2C877}
+#hintBar .k{background:rgba(217,180,92,.18);color:#EBD08A}
+#directorNote{background:linear-gradient(160deg,rgba(24,34,48,.97),rgba(14,20,29,.98));border-color:rgba(217,180,92,.3)}
+#talkFeed{background:rgba(20,28,38,.9);border:1px solid rgba(217,180,92,.2)}
+#talkFeed:hover{background:rgba(28,38,50,.96)}
+#talkFeed .tx b{color:#F2C877}
+#talkFeed .tx i{color:#C7D5E2}
+#talkFeed .ck{background:rgba(255,255,255,.07);color:#8FA0B2}
+#approveBadge{background:linear-gradient(120deg,#2A2214,#1B2330 55%,#2A2214);border-color:rgba(217,180,92,.5);color:#F2E2C4;
+  box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 4px rgba(217,180,92,.10)}
+#approveBadge .k{background:rgba(255,255,255,.08);color:#B9C6D4}
+#side{--card:#1B2431;--ink:#E6EEF7;--ink2:#BAC9D8;--muted:#8698AB;--line:rgba(255,255,255,.09);
+  background:linear-gradient(180deg,#151D28,#111822);border-left:1px solid rgba(217,180,92,.18)}
+.sec{background:var(--card);border:1px solid rgba(255,255,255,.07);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.sec-h{color:#DCE6F0}
+.sec-h .mini{color:#8194A6}
+.briefRow:hover{background:rgba(217,180,92,.08)}
+.briefRow .em{background:rgba(255,255,255,.05);border:1px solid rgba(217,180,92,.18)}
+.briefRow .tx .a{color:#E6EEF7}
+.briefRow .tx .b{color:#8FA1B3}
+.staffTile:hover{background:rgba(217,180,92,.08);border-color:rgba(217,180,92,.28)}
+.staffTile .n{color:#E6EEF7}
+.staffTile .r{color:#8FA1B3}
+.staffTile .dk{color:#7A8C9E}
+.qbtn{background:#222C3A;border:1px solid rgba(217,180,92,.16)}
+.qbtn:hover{background:#2A3646;border-color:rgba(217,180,92,.4)}
+.qbtn .a{color:#E6EEF7}
+.qbtn .b{color:#8FA1B3}
+.qbtn.amber{background:linear-gradient(150deg,#3A2C16,#2A2113);border-color:rgba(217,180,92,.42)}
+#side .note{color:#7E90A2}
+.vipcard{background:linear-gradient(145deg,#152232 0%,#0F1822 46%,#2A2210 100%)}
+#mobileTabs{background:rgba(18,26,36,.96);border-top:1px solid rgba(217,180,92,.2)}
+.mtab{color:#8194A6}
+.mtab.on{color:#F2C877;background:rgba(217,180,92,.14)}
+.mchip{background:rgba(217,180,92,.16);color:#F2C877;border-color:rgba(217,180,92,.35)}
+.mqCard{background:rgba(24,32,44,.96);border:1px solid rgba(217,180,92,.22);color:#E6EEF7}
+.mqCard .s{color:#8FA1B3}
+.mqCard.rec{background:linear-gradient(160deg,#2E2413,#182130);border-color:rgba(217,180,92,.45)}
+#side::-webkit-scrollbar-thumb{background:rgba(217,180,92,.24)}
 
 </style>
 </head>
@@ -1849,22 +1911,22 @@ var TVE = window.TVE || {};
 
   /* ---------- palette : Wall Street trading floor (navy · charcoal · walnut · brass) ---------- */
   var C = {
-    floor: '#232A34', floor2: '#1B212A', plank: 'rgba(255,255,255,.05)',
-    top: '#39404B', right: '#232A33', front: '#161B23',
-    wall: '#131A24', glass: 'rgba(146,196,230,.11)', glassEdge: 'rgba(206,170,92,.55)',
+    floor: '#333B47', floor2: '#2A313B', plank: 'rgba(255,255,255,.05)',
+    top: '#3E4652', right: '#262D37', front: '#181D25',
+    wall: '#1A2431', glass: 'rgba(146,196,230,.13)', glassEdge: 'rgba(206,170,92,.55)',
     steel: '#0D1117', steel2: '#1A2029',
     green: '#2FCF8B', green2: '#45DE9C', green3: '#8DF0C4', moss: '#1B7A55',
     amber: '#D9A441', amber2: '#F2C877', cream: '#F2EBDC',
-    oak: '#5A3B24', oak2: '#3E2717', stone: '#2A303A', ink: '#0B0E14',
-    up: '#2FCF8B', down: '#FF5F5F', brass: '#C8A24A', brass2: '#EDD49A', brassDk: '#8A6A2A',
-    walnut: '#5C3D26', walnut2: '#3E2818', walnutDk: '#26170D',
+    oak: '#5A3B24', oak2: '#3E2717', stone: '#2E3540', ink: '#0B0E14',
+    up: '#2FCF8B', down: '#FF5F5F', brass: '#D9B45C', brass2: '#F5DFA6', brassDk: '#8A6A2A',
+    walnut: '#6B4A2E', walnut2: '#4A3119', walnutDk: '#26170D',
     screen: '#070C13', red: '#FF6B6B'
   };
   var MAT = {
-    deskTop: '#4B3220', deskRight: '#33200F', deskFront: '#231508',
-    steelTop: '#39404B', steelRight: '#242A33', steelFront: '#151A21',
-    leather: '#3A2A20', leatherLit: '#5A4231', leatherDk: '#241811',
-    planter: '#2C2318', planter2: '#191309'
+    deskTop: '#6B4A2E', deskRight: '#452D18', deskFront: '#2B1C0E',
+    steelTop: '#3E4652', steelRight: '#262D37', steelFront: '#151A21',
+    leather: '#43312A', leatherLit: '#6A5040', leatherDk: '#2A1E17',
+    planter: '#31281C', planter2: '#1B150C'
   };
 
   /* ---------- projection ---------- */
@@ -1907,6 +1969,16 @@ var TVE = window.TVE || {};
     ctx.save(); ctx.globalAlpha = alpha == null ? 0.3 : alpha;
     ctx.beginPath(); ctx.ellipse(p.x, p.y, rx * TW * cam.s, ry * TW * cam.s * 0.5, 0, 0, Math.PI * 2);
     ctx.fillStyle = '#05080C'; ctx.filter = 'blur(3px)'; ctx.fill(); ctx.filter = 'none'; ctx.restore();
+  }
+  /* 바닥 위 조명 풀 — 데스크·스크린 주변을 밝혀 가독성을 살린다 */
+  function lightPool(x, y, r, col, alpha) {
+    var p = P(x, y, 0.02), s = cam.s;
+    var g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r * TW * s);
+    g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.save(); ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y, r * TW * s, r * TW * s * 0.52, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
   function rnd(seed) { var x = Math.sin(seed * 12.9898 + 4.1414) * 43758.5453; return x - Math.floor(x); }
 
@@ -2136,32 +2208,36 @@ var TVE = window.TVE || {};
   function drawScreen(cx, y, w, z, seed, kind) {
     var a = P(cx - w / 2, y, z), b = P(cx + w / 2, y, z);
     var s = cam.s;
-    var hpx = 0.56 * ZH * s;
-    if (b.x - a.x < 3) { hpx = Math.max(4, hpx); }
+    var hpx = 0.68 * ZH * s;
+    if (b.x - a.x < 4) { hpx = Math.max(5, hpx); }
     /* 스탠드 */
     ctx.fillStyle = '#0A0E14';
     ctx.fillRect((a.x + b.x) / 2 - Math.max(.8, 1.2 * s), a.y, Math.max(1.6, 2.4 * s), 3 * s);
     /* 베젤 */
-    ctx.fillStyle = '#0A0E14';
-    ctx.fillRect(a.x, a.y - hpx, b.x - a.x, hpx);
+    ctx.fillStyle = '#0B1017';
+    ctx.fillRect(a.x - .6, a.y - hpx - .6, (b.x - a.x) + 1.2, hpx + 1.2);
     var g = ctx.createLinearGradient(a.x, a.y - hpx, b.x, a.y);
-    g.addColorStop(0, '#0B1E2A'); g.addColorStop(1, '#050D16');
+    g.addColorStop(0, '#12455F'); g.addColorStop(.5, '#0C2C3E'); g.addColorStop(1, '#071924');
     ctx.fillStyle = g;
     ctx.fillRect(a.x + 1, a.y - hpx + 1, (b.x - a.x) - 2, hpx - 2);
     if (kind === 'book') {
-      /* 호가창 */
       for (var i = 0; i < 5; i++) {
-        var ww = (b.x - a.x) * (0.2 + rnd(seed + i * 2.3) * 0.55);
-        ctx.fillStyle = i % 2 ? 'rgba(47,207,139,.5)' : 'rgba(255,95,95,.45)';
-        ctx.fillRect(a.x + 1.5, a.y - hpx + 2 + i * (hpx - 4) / 5, ww, Math.max(1, (hpx - 6) / 5));
+        var ww = (b.x - a.x) * (0.18 + rnd(seed + i * 2.3) * 0.62);
+        ctx.fillStyle = i % 2 ? 'rgba(47,207,139,.75)' : 'rgba(255,95,95,.7)';
+        ctx.fillRect(a.x + 1.5, a.y - hpx + 2 + i * (hpx - 4) / 5, ww, Math.max(1, (hpx - 5) / 5));
       }
-    } else if (b.x - a.x > 7) {
-      candleChart(a.x + 2, a.y - hpx * 0.8, (b.x - a.x) - 4, hpx * 0.62, seed);
-      ctx.fillStyle = 'rgba(47,207,139,.22)';
-      ctx.fillRect(a.x + 1, a.y - 2.4, (b.x - a.x) - 2, 1.2);
+    } else if (b.x - a.x > 8) {
+      candleChart(a.x + 2, a.y - hpx * 0.82, (b.x - a.x) - 4, hpx * 0.66, seed);
     }
+    /* 화면 글로우 */
+    ctx.save(); ctx.globalAlpha = .5;
+    var gl = ctx.createRadialGradient((a.x + b.x) / 2, a.y - hpx * .5, 1, (a.x + b.x) / 2, a.y - hpx * .5, Math.max(14, (b.x - a.x) * 1.5));
+    gl.addColorStop(0, 'rgba(90,190,240,.5)'); gl.addColorStop(1, 'rgba(90,190,240,0)');
+    ctx.fillStyle = gl;
+    ctx.beginPath(); ctx.ellipse((a.x + b.x) / 2, a.y - hpx * .5, Math.max(14, (b.x - a.x) * 1.5), Math.max(10, hpx), 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
     /* 화면 반사광 */
-    ctx.fillStyle = 'rgba(150,210,240,.06)';
+    ctx.fillStyle = 'rgba(180,225,250,.10)';
     ctx.beginPath(); ctx.moveTo(a.x + 1, a.y - hpx + 1); ctx.lineTo(a.x + (b.x - a.x) * 0.35, a.y - hpx + 1);
     ctx.lineTo(a.x + (b.x - a.x) * 0.12, a.y - 1); ctx.lineTo(a.x + 1, a.y - 1); ctx.closePath(); ctx.fill();
   }
@@ -2386,7 +2462,7 @@ var TVE = window.TVE || {};
       var s = cam.s, H = 3.3;
       /* 바닥 카펫 */
       var q = [P(x0 + 0.06, y0 + 0.06), P(x1 - 0.06, y0 + 0.06), P(x1 - 0.06, y1 - 0.06), P(x0 + 0.06, y1 - 0.06)];
-      poly(q, 'rgba(26,40,62,.94)');
+      poly(q, 'rgba(38,58,86,.96)');
       poly(q, null, 'rgba(200,162,74,.28)', 1.2);
       var q2 = [P(x0 + 0.5, y0 + 0.4), P(x1 - 0.5, y0 + 0.4), P(x1 - 0.5, y1 - 0.4), P(x0 + 0.5, y1 - 0.4)];
       poly(q2, null, 'rgba(200,162,74,.16)', 1);
@@ -2396,7 +2472,7 @@ var TVE = window.TVE || {};
       /* 회의 테이블 */
       var tx = x0 + 1.5, tw = (x1 - x0) - 3.0, ty = (y0 + y1) / 2 - 0.65;
       shadowEllipse(tx + tw / 2, ty + 0.65, tw * 0.55, 0.9, 0.4);
-      rect3(tx, ty, tw, 1.3, 0, 0.76, '#3B2617', '#28180D', '#1B1008', 'rgba(200,162,74,.4)');
+      rect3(tx, ty, tw, 1.3, 0, 0.76, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(217,180,92,.5)');
       line(P(tx + 0.12, ty + 0.05, 0.77), P(tx + tw - 0.12, ty + 0.05, 0.77), 'rgba(235,208,138,.5)', 1.2);
       /* 테이블 위 서류 · 노트북 · 물병 */
       for (var i = 0; i < 5; i++) {
@@ -2753,13 +2829,13 @@ var TVE = window.TVE || {};
     poly([c0, c1, c2, c3], '#0A0F16'); poly([c0, c1, c2, c3], null, 'rgba(216,180,99,.5)', 1.2);
     line(P(14.6, 1.1, 0), P(14.6, 1.1, 4.6), 'rgba(216,180,99,.5)', 1.6);
     line(P(19.4, 1.1, 0), P(19.4, 1.1, 4.6), 'rgba(216,180,99,.5)', 1.6);
-    var sg = P(17, 0, 5.35);
+    var sg = P(12.4, 0, 5.3);
     ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '900 ' + Math.max(10, 10.4 * cam.s / .55).toFixed(1) + 'px ' + SERIF;
-    ctx.fillStyle = '#EDD49A';
+    ctx.fillStyle = '#F5DFA6';
     ctx.fillText('TUNNI  CAPITAL', sg.x, sg.y);
     ctx.font = '700 ' + Math.max(6, 6.4 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-    ctx.fillStyle = 'rgba(226,238,246,.55)';
+    ctx.fillStyle = 'rgba(226,238,246,.62)';
     ctx.fillText('GLOBAL MARKETS · PRIVATE FAMILY OFFICE', sg.x, sg.y + 12 * cam.s / .55);
     ctx.restore();
     ctx.save(); ctx.globalAlpha = .55;
@@ -2810,33 +2886,39 @@ var TVE = window.TVE || {};
   function drawFloor() {
     var pts = [P(0, 0), P(FLOOR.w, 0), P(FLOOR.w, FLOOR.d), P(0, FLOOR.d)];
     var g = ctx.createLinearGradient(P(0, 0).x, P(0, 0).y, P(FLOOR.w, FLOOR.d).x, P(FLOOR.w, FLOOR.d).y);
-    g.addColorStop(0, '#2A313C'); g.addColorStop(.5, '#232A34'); g.addColorStop(1, '#1A2029');
+    g.addColorStop(0, '#3B4451'); g.addColorStop(.5, '#323A46'); g.addColorStop(1, '#262D37');
     poly(pts, g);
     /* 대형 다크 플랭크 */
     for (var x = 0; x <= FLOOR.w; x += 1.2) {
-      line(P(x, 0), P(x, FLOOR.d), 'rgba(0,0,0,.16)', .8);
+      line(P(x, 0), P(x, FLOOR.d), 'rgba(0,0,0,.18)', .8);
     }
     for (var y = 0; y <= FLOOR.d; y += 4.2) {
-      line(P(0, y), P(FLOOR.w, y), 'rgba(255,255,255,.03)', .7);
+      line(P(0, y), P(FLOOR.w, y), 'rgba(255,255,255,.05)', .7);
     }
-    /* 중앙 폴리시드 스톤 + 황동 링 */
+    /* 중앙 폴리시드 스톤 */
     var ar = roomById('atrium');
     var q = [P(ar.x + .1, ar.y + .1), P(ar.x + ar.w - .1, ar.y + .1), P(ar.x + ar.w - .1, ar.y + ar.d - .1), P(ar.x + .1, ar.y + ar.d - .1)];
-    poly(q, 'rgba(30,38,50,.55)');
-    poly(q, null, 'rgba(200,162,74,.18)', 1);
+    poly(q, 'rgba(44,54,70,.75)');
+    poly(q, null, 'rgba(217,180,92,.28)', 1.2);
     /* 엔트런스홀 대리석 */
-    poly([P(11.2, 1.0), P(23.0, 1.0), P(23.0, 2.7), P(11.2, 2.7)], 'rgba(38,46,60,.6)');
-    poly([P(11.2, 1.0), P(23.0, 1.0), P(23.0, 2.7), P(11.2, 2.7)], null, 'rgba(200,162,74,.16)', 1);
+    poly([P(11.2, 1.0), P(23.0, 1.0), P(23.0, 2.7), P(11.2, 2.7)], 'rgba(52,62,78,.8)');
+    poly([P(11.2, 1.0), P(23.0, 1.0), P(23.0, 2.7), P(11.2, 2.7)], null, 'rgba(217,180,92,.22)', 1);
     /* 룸 존 */
     ROOMS.forEach(function (r) {
       if (r.id === 'atrium') return;
       var q2 = [P(r.x + .1, r.y + .1), P(r.x + r.w - .1, r.y + .1), P(r.x + r.w - .1, r.y + r.d - .1), P(r.x + .1, r.y + r.d - .1)];
-      poly(q2, r.id === 'ceo' ? 'rgba(54,38,24,.55)' : r.id === 'stock' ? 'rgba(26,36,54,.5)' : r.id === 'etf' ? 'rgba(28,36,44,.5)' : 'rgba(30,34,46,.5)');
-      poly(q2, null, 'rgba(200,162,74,.16)', 1);
-      /* 황동 모서리 마커 */
-      var cx2 = P(r.x + .1, r.y + .1, 0.01), cy2 = P(r.x + r.w - .1, r.y + .1, 0.01);
-      line(cx2, cy2, 'rgba(216,180,99,.2)', 1);
+      poly(q2, r.id === 'ceo' ? 'rgba(84,58,36,.62)' : r.id === 'stock' ? 'rgba(44,58,82,.6)' : r.id === 'etf' ? 'rgba(44,56,68,.6)' : 'rgba(52,54,74,.6)');
+      poly(q2, null, 'rgba(217,180,92,.3)', 1.2);
     });
+    /* 조명 풀 — 데스크·스크린 아래를 밝혀 가독성 확보 */
+    lightPool(5.0, 3.3, 3.4, 'rgba(255,196,120,.30)');
+    lightPool(5.5, 20.9, 3.6, 'rgba(120,200,255,.26)');
+    lightPool(28.6, 3.5, 3.2, 'rgba(255,206,130,.26)');
+    lightPool(28.2, 20.9, 3.4, 'rgba(140,190,255,.24)');
+    lightPool(17.3, 4.7, 4.2, 'rgba(150,200,255,.26)');
+    lightPool(17.2, 12.4, 4.6, 'rgba(110,190,240,.30)');
+    lightPool(13.2, 14.9, 2.2, 'rgba(120,195,245,.24)');
+    lightPool(21.3, 9.4, 2.0, 'rgba(255,200,130,.24)');
     polyslab();
   }
   function polyslab() {
@@ -2988,7 +3070,7 @@ var TVE = window.TVE || {};
       stock: [8.9, 17.95],
       etf: [25.2, 1.6],
       re: [32.6, 18.2],
-      atrium: [11.9, 8.75]
+      atrium: [18.8, 16.35]
     };
     ROOMS.forEach(function (r) {
       var lp = LPOS[r.id] || [r.x + r.w / 2, r.y + r.d / 2];
@@ -4442,7 +4524,7 @@ var TVE = window.TVE || {};
 
     var b = TVS.briefing();
     $('briefList').innerHTML = b.map(function (x) {
-      var chg = x.up == null ? '' : '<span class="chg" style="color:' + (x.up ? '#2C7A4F' : '#BF5340') + '">' + esc(x.note || '') + '</span>';
+      var chg = x.up == null ? '' : '<span class="chg" style="color:' + (x.up ? '#4BDCA0' : '#FF8A80') + '">' + esc(x.note || '') + '</span>';
       return '<div class="briefRow" data-desk="' + x.id + '"><div class="em">' + x.emoji + '</div>' +
         '<div class="tx"><div class="a">' + x.name + ' ' + chg + '</div><div class="b">' + esc(x.headline) + '</div></div>' +
         statusPill(x.approval.status) + '</div>';
