@@ -694,7 +694,7 @@ var BOSS = {
 var STAFF = [
   /* ---------------- 📈 주식 본부 ---------------- */
   {
-    id: 'buffett', name: '워렌 버핏', en: 'Warren Buffett', desk: 'stock',
+    id: 'buffett', name: '워렌 버핏', tagName: '버핏', en: 'Warren Buffett', desk: 'stock',
     role: '가치투자 · 경제적 해자', enRole: 'Value Investor',
     emoji: '🎩', photo: 's_buffett', room: 'stock', color: '#8A5A2B',
     short: '가치투자', tag: '코스닥·나스닥 기업가치 평가 · 경제적 해자 점검',
@@ -708,7 +708,7 @@ var STAFF = [
     ]
   },
   {
-    id: 'munger', name: '찰리 멍거', en: 'Charlie Munger', desk: 'stock',
+    id: 'munger', name: '찰리 멍거', tagName: '멍거', en: 'Charlie Munger', desk: 'stock',
     role: '역발상 · 리스크 검증', enRole: 'Contrarian & Risk',
     emoji: '🧐', photo: 's_munger', room: 'stock', color: '#4C6E8F',
     short: '역발상·리스크', tag: '실패 시나리오 선작성 · 포지션 규칙 검증',
@@ -722,7 +722,7 @@ var STAFF = [
     ]
   },
   {
-    id: 'wood', name: '캐시 우드', en: 'Cathie Wood', desk: 'stock',
+    id: 'wood', name: '캐시 우드', tagName: '우드', en: 'Cathie Wood', desk: 'stock',
     role: '성장 · 자금 유입 트렌드', enRole: 'Growth & Money Flow',
     emoji: '🚀', photo: 's_wood', room: 'stock', color: '#B4632F',
     short: '성장·수급', tag: '혁신 테마 · 섹터별 자금 유입 추적',
@@ -1327,9 +1327,9 @@ var RE_COMPLEXES = [
 
 /* ---------- 자율 이동 · 토의 (9인) ---------- */
 var STAFF_HOME = {
-  buffett: [3.0, 22.2], munger: [5.4, 22.9], wood: [7.8, 23.6],
-  efchair: [26.5, 5.0], eglobal: [28.8, 5.7], etax: [31.1, 6.4],
-  rchair: [25.3, 22.2], ranalyst: [27.8, 22.9], rtax: [30.3, 23.6]
+  buffett: [3.0, 22.4], munger: [5.4, 22.4], wood: [7.8, 22.4],
+  efchair: [26.6, 5.2], eglobal: [28.8, 5.2], etax: [31.0, 5.2],
+  rchair: [25.4, 22.4], ranalyst: [27.8, 22.4], rtax: [30.2, 22.4]
 };
 
 /* 2~3명이 모여 마주 보고 릴레이로 주고받는 토의 */
@@ -2237,12 +2237,6 @@ var TVE = window.TVE || {};
     prop(12.7, 9.45, function () { /* 사이드 테이블 */ });
     plant(22.4, 8.6, 0.95); plant(11.8, 12.2, 0.85); plant(22.6, 16.2, 0.95); plant(14.8, 16.6, 0.8);
     /* 플로어 로고 */
-    prop(17.0, 6.3, function () {
-      var p = P(17.0, 6.3, 0.01);
-      ctx.save(); ctx.globalAlpha = .22; ctx.textAlign = 'center';
-      ctx.font = '800 ' + (8.2 * cam.s / .55).toFixed(1) + 'px ' + SERIF;
-      ctx.fillStyle = '#5C6B54'; ctx.fillText('TUNNI FAMILY OFFICE · 1784', p.x, p.y); ctx.restore();
-    });
     /* 로비 안내 데스크 */
     prop(17.0, 2.9, function () {
       shadowEllipse(17.0, 2.9, 1.8, 0.7, 0.12);
@@ -3077,7 +3071,7 @@ var TVE = window.TVE || {};
     }
     var fs = Math.max(9, Math.min(12.5, 11 * s / .55));
     ctx.font = '900 ' + fs.toFixed(1) + 'px ' + FONT;
-    var txt = st.name;
+    var txt = st.tagName || st.name;
     var tw = ctx.measureText(txt).width;
     var padX = 7, th = fs + 8;
     var tagY = topY + baseR + 6;
