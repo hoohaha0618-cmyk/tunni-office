@@ -636,11 +636,6 @@ input,textarea,select{font-family:inherit;color:inherit}
     </div>
 
     <div class="sec">
-      <div class="sec-h"><span>🏛️ 전담 9인 · 3본부</span><span class="sp"></span><span class="mini">상시 토의 중</span></div>
-      <div class="roster" id="roster"></div>
-    </div>
-
-    <div class="sec">
       <div class="sec-h"><span>⚡ 바로가기</span><span class="sp"></span><span class="mini" id="quickHint">결재 3건 대기</span></div>
       <div class="quick">
         <button class="qbtn amber" data-act="approve"><span class="q">🗂️</span><span class="a">결재함</span><span class="b">3본부 보고 승인/보류</span></button>
@@ -649,6 +644,12 @@ input,textarea,select{font-family:inherit;color:inherit}
         <button class="qbtn" data-act="re"><span class="q">🏢</span><span class="a">부동산 대시보드</span><span class="b">6개 지역 4단계 평가</span></button>
       </div>
     </div>
+
+    <div class="sec">
+      <div class="sec-h"><span>🏛️ 전담 9인 · 3본부</span><span class="sp"></span><span class="mini">상시 토의 중</span></div>
+      <div class="roster" id="roster"></div>
+    </div>
+
     <div class="note" style="text-align:center;padding:0 6px">TUNNI OFFICE · 이투니 대표 전용 패밀리 오피스<br>모든 결재 기록은 이 기기에만 저장됩니다 (시연용 데이터)</div>
   </aside>
 
@@ -1326,9 +1327,9 @@ var RE_COMPLEXES = [
 
 /* ---------- 자율 이동 · 토의 (9인) ---------- */
 var STAFF_HOME = {
-  buffett: [3.2, 22.6], munger: [5.5, 22.6], wood: [7.8, 22.6],
-  efchair: [26.8, 5.4], eglobal: [28.8, 5.4], etax: [30.8, 5.4],
-  rchair: [25.6, 22.6], ranalyst: [28.0, 22.6], rtax: [30.4, 22.6]
+  buffett: [3.0, 22.2], munger: [5.4, 22.9], wood: [7.8, 23.6],
+  efchair: [26.5, 5.0], eglobal: [28.8, 5.7], etax: [31.1, 6.4],
+  rchair: [25.3, 22.2], ranalyst: [27.8, 22.9], rtax: [30.3, 23.6]
 };
 
 /* 2~3명이 모여 마주 보고 릴레이로 주고받는 토의 */
@@ -2246,10 +2247,14 @@ var TVE = window.TVE || {};
     prop(17.0, 2.9, function () {
       shadowEllipse(17.0, 2.9, 1.8, 0.7, 0.12);
       rect3(15.7, 2.5, 2.6, 0.85, 0, 1.0, '#EFE8DA', '#C9C2B4', '#B0A898');
-      var p = P(17.0, 2.55, 1.55);
-      ctx.save(); ctx.textAlign = 'center';
-      ctx.font = '900 ' + (6.6 * cam.s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillStyle = '#2C6047'; ctx.fillText('TUNNI OFFICE', p.x, p.y); ctx.restore();
+      var p = P(17.0, 2.55, 1.02);
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#22322A';
+      ctx.fillRect(p.x - 34 * cam.s / .55, p.y - 9 * cam.s / .55, 68 * cam.s / .55, 15 * cam.s / .55);
+      ctx.strokeStyle = 'rgba(240,180,92,.55)'; ctx.lineWidth = 1;
+      ctx.strokeRect(p.x - 34 * cam.s / .55, p.y - 9 * cam.s / .55, 68 * cam.s / .55, 15 * cam.s / .55);
+      ctx.font = '900 ' + (5.6 * cam.s / .55).toFixed(1) + 'px ' + FONT;
+      ctx.fillStyle = '#F4D9A4'; ctx.fillText('TUNNI OFFICE', p.x, p.y - 1.5 * cam.s / .55); ctx.restore();
     });
     plant(11.9, 2.2, 0.9); plant(22.9, 2.2, 0.9); plant(23.0, 5.0, 0.8); plant(11.6, 6.0, 0.85);
     /* 로비 커뮤니티 테이블 */
@@ -2447,12 +2452,12 @@ var TVE = window.TVE || {};
         if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.05) return;
         var q = [P(a[0], a[1], 0), P(b[0], b[1], 0), P(b[0], b[1], wl.h), P(a[0], a[1], wl.h)];
         poly(q, 'rgba(214,236,232,.13)');
-        poly(q, null, 'rgba(42,46,51,.26)', 1);
+        poly(q, null, 'rgba(42,46,51,.34)', 1);
         line(P(a[0], a[1], wl.h), P(b[0], b[1], wl.h), 'rgba(35,39,44,.85)', 1.8);
         var len = Math.hypot(b[0] - a[0], b[1] - a[1]), steps = Math.max(1, Math.round(len / 1.4));
         for (var i = 0; i <= steps; i++) {
           var t = i / steps, mx = a[0] + (b[0] - a[0]) * t, my = a[1] + (b[1] - a[1]) * t;
-          line(P(mx, my, 0), P(mx, my, wl.h), 'rgba(42,46,51,.13)', 1);
+          line(P(mx, my, 0), P(mx, my, wl.h), 'rgba(42,46,51,.18)', 1);
         }
       });
     });
