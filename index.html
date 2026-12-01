@@ -579,7 +579,7 @@ html,body{background:#121A24}
 .iconbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#DCE6F0}
 .iconbtn:hover{background:rgba(217,180,92,.16)}
 #stage{background:radial-gradient(120% 90% at 18% -8%,#1B2635 0%,#141C27 40%,#0E141C 100%)}
-#stage:after{background:radial-gradient(120% 100% at 50% 48%,transparent 55%,rgba(0,0,0,.42) 100%)}
+#stage:after{background:radial-gradient(120% 100% at 50% 48%,transparent 62%,rgba(0,0,0,.26) 100%)}
 .vbtn{background:rgba(22,31,42,.86);border:1px solid rgba(217,180,92,.24);color:#E3CD9A}
 .vbtn:hover{background:rgba(40,52,68,.95)}
 #hintBar{background:rgba(20,28,38,.86);border:1px solid rgba(217,180,92,.22);color:#C7D5E2}
@@ -2511,16 +2511,25 @@ var TVE = window.TVE || {};
       /* 문 프레임 */
       line(P(16.35, y1, 0), P(16.35, y1, H), 'rgba(216,180,99,.9)', 2.4);
       line(P(18.75, y1, 0), P(18.75, y1, H), 'rgba(216,180,99,.9)', 2.4);
-      /* 사인 */
-      var sg = P((x0 + x1) / 2, y1 + 0.02, H + 0.42);
-      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = 'rgba(242,200,119,.98)';
-      ctx.font = '900 ' + Math.max(7, 7.4 * s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillText('WAR ROOM · 자산배분 전략실', sg.x, sg.y);
-      ctx.fillStyle = 'rgba(220,232,240,.55)';
-      ctx.font = '700 ' + Math.max(5.4, 5.6 * s / .55).toFixed(1) + 'px ' + FONT;
-      ctx.fillText('ALLOCATION · RISK · EXECUTION', sg.x, sg.y + 10 * s / .55);
-      ctx.restore();
+      /* 워룸 사인 · 배분 보드 (유리벽 상단) */
+      var sxp0 = x0 + 0.35, sxp1 = x1 - 0.35, zy0 = H + 0.1, zy1 = H + 0.8;
+      var q3 = [P(sxp0, y1 + 0.05, zy0), P(sxp1, y1 + 0.05, zy0), P(sxp1, y1 + 0.05, zy1), P(sxp0, y1 + 0.05, zy1)];
+      poly(q3, '#0A121C');
+      poly(q3, null, 'rgba(227,194,116,.8)', 1.6);
+      planeY(sxp0, sxp1, y1 + 0.04, zy0, zy1, function (w, h) {
+        ctx.fillStyle = '#0A121C'; ctx.fillRect(0, 0, w, h);
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#F5DFA6';
+        ctx.font = '900 ' + (h * 0.46).toFixed(3) + 'px ' + FONT;
+        ctx.fillText('WAR ROOM', w * 0.025, h * 0.52);
+        ctx.fillStyle = 'rgba(226,238,246,.72)';
+        ctx.font = '800 ' + (h * 0.3).toFixed(3) + 'px ' + FONT;
+        ctx.fillText('자산배분 전략실 · ALLOCATION / RISK / EXECUTION', w * 0.25, h * 0.54);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#2FCF8B';
+        ctx.font = '900 ' + (h * 0.44).toFixed(3) + 'px ' + FONT;
+        ctx.fillText('40 / 30 / 30', w * 0.975, h * 0.52);
+      });
       /* 실링 LED 바 */
       line(P(x0 + 0.2, y0 + 0.05, H + 0.15), P(x1 - 0.2, y0 + 0.05, H + 0.15), 'rgba(90,190,240,.35)', 2);
     });
@@ -2773,9 +2782,9 @@ var TVE = window.TVE || {};
     var p0 = P(a[0], a[1], 0), p1 = P(b[0], b[1], 0);
     var p2 = P(b[0], b[1], wh), p3 = P(a[0], a[1], wh);
     var g = ctx.createLinearGradient(p0.x, p0.y, p2.x, p2.y);
-    g.addColorStop(0, '#131B26');
-    g.addColorStop(.55, '#111924');
-    g.addColorStop(1, '#0C131C');
+    g.addColorStop(0, '#202C3C');
+    g.addColorStop(.55, '#1B2534');
+    g.addColorStop(1, '#141C27');
     poly([p0, p1, p2, p3], g);
     /* 상단 유리 밴드 */
     var gb = [P(a[0], a[1], 3.2), P(b[0], b[1], 3.2), P(b[0], b[1], wh - 0.25), P(a[0], a[1], wh - 0.25)];
@@ -2886,7 +2895,7 @@ var TVE = window.TVE || {};
   function drawFloor() {
     var pts = [P(0, 0), P(FLOOR.w, 0), P(FLOOR.w, FLOOR.d), P(0, FLOOR.d)];
     var g = ctx.createLinearGradient(P(0, 0).x, P(0, 0).y, P(FLOOR.w, FLOOR.d).x, P(FLOOR.w, FLOOR.d).y);
-    g.addColorStop(0, '#3B4451'); g.addColorStop(.5, '#323A46'); g.addColorStop(1, '#262D37');
+    g.addColorStop(0, '#4C5768'); g.addColorStop(.5, '#3E4756'); g.addColorStop(1, '#2E3642');
     poly(pts, g);
     /* 대형 다크 플랭크 */
     for (var x = 0; x <= FLOOR.w; x += 1.2) {
@@ -2907,18 +2916,18 @@ var TVE = window.TVE || {};
     ROOMS.forEach(function (r) {
       if (r.id === 'atrium') return;
       var q2 = [P(r.x + .1, r.y + .1), P(r.x + r.w - .1, r.y + .1), P(r.x + r.w - .1, r.y + r.d - .1), P(r.x + .1, r.y + r.d - .1)];
-      poly(q2, r.id === 'ceo' ? 'rgba(84,58,36,.62)' : r.id === 'stock' ? 'rgba(44,58,82,.6)' : r.id === 'etf' ? 'rgba(44,56,68,.6)' : 'rgba(52,54,74,.6)');
-      poly(q2, null, 'rgba(217,180,92,.3)', 1.2);
+      poly(q2, r.id === 'ceo' ? 'rgba(108,74,44,.72)' : r.id === 'stock' ? 'rgba(54,72,100,.68)' : r.id === 'etf' ? 'rgba(52,68,84,.68)' : 'rgba(62,64,88,.68)');
+      poly(q2, null, 'rgba(227,194,116,.42)', 1.4);
     });
     /* 조명 풀 — 데스크·스크린 아래를 밝혀 가독성 확보 */
-    lightPool(5.0, 3.3, 3.4, 'rgba(255,196,120,.30)');
-    lightPool(5.5, 20.9, 3.6, 'rgba(120,200,255,.26)');
-    lightPool(28.6, 3.5, 3.2, 'rgba(255,206,130,.26)');
-    lightPool(28.2, 20.9, 3.4, 'rgba(140,190,255,.24)');
-    lightPool(17.3, 4.7, 4.2, 'rgba(150,200,255,.26)');
-    lightPool(17.2, 12.4, 4.6, 'rgba(110,190,240,.30)');
-    lightPool(13.2, 14.9, 2.2, 'rgba(120,195,245,.24)');
-    lightPool(21.3, 9.4, 2.0, 'rgba(255,200,130,.24)');
+    lightPool(5.0, 3.3, 3.6, 'rgba(255,196,120,.5)');
+    lightPool(5.5, 20.9, 3.8, 'rgba(120,200,255,.42)');
+    lightPool(28.6, 3.5, 3.4, 'rgba(255,206,130,.42)');
+    lightPool(28.2, 20.9, 3.6, 'rgba(140,190,255,.40)');
+    lightPool(17.3, 4.7, 4.4, 'rgba(150,200,255,.40)');
+    lightPool(17.2, 12.4, 4.8, 'rgba(110,190,240,.44)');
+    lightPool(13.2, 14.9, 2.4, 'rgba(120,195,245,.4)');
+    lightPool(21.3, 9.4, 2.2, 'rgba(255,200,130,.4)');
     polyslab();
   }
   function polyslab() {
@@ -2976,6 +2985,7 @@ var TVE = window.TVE || {};
     drawPartitions();
     var list = PROPS.slice().sort(function (a, b) { return (a.x + a.y) - (b.x + b.y); });
     list.forEach(function (p) { p.fn(); });
+    drawCeilingLights();
     drawLightShaft();
     ctx = real;
     SC_VIEW.panX = cam.panX; SC_VIEW.panY = cam.panY; SC_VIEW.zoom = cam.zoom;
@@ -2987,8 +2997,32 @@ var TVE = window.TVE || {};
       SC_VIEW.zoom !== cam.zoom || SC_VIEW.fx !== cam.fx || SC_VIEW.fy !== cam.fy || SC_VIEW.s !== cam.s;
   }
 
+  function drawCeilingLights() {
+    var panels = [
+      [4.2, 2.2, 2.6, 1.6, 'rgba(255,206,140,.20)'],
+      [2.8, 19.6, 3.0, 1.8, 'rgba(150,205,255,.18)'],
+      [26.8, 2.4, 2.6, 1.6, 'rgba(255,214,150,.18)'],
+      [26.4, 19.8, 2.8, 1.7, 'rgba(150,205,255,.17)'],
+      [13.6, 3.6, 2.4, 1.4, 'rgba(160,210,255,.18)'],
+      [16.0, 11.4, 2.2, 1.3, 'rgba(170,215,255,.16)'],
+      [13.0, 14.2, 1.6, 1.2, 'rgba(150,205,255,.14)']
+    ];
+    panels.forEach(function (p) {
+      var x = p[0], y = p[1], w = p[2], d = p[3], col = p[4];
+      var c = P(x + w / 2, y + d / 2, 6.0);
+      var r = Math.max(w, d) * TW * cam.s * 0.85;
+      var gl = ctx.createRadialGradient(c.x, c.y, 1, c.x, c.y, r);
+      gl.addColorStop(0, col); gl.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.save(); ctx.globalAlpha = .8;
+      ctx.fillStyle = gl;
+      ctx.beginPath(); ctx.ellipse(c.x, c.y, r, r * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      poly([P(x, y, 6.0), P(x + w, y, 6.0), P(x + w, y + d, 6.0), P(x, y + d, 6.0)],
+        'rgba(232,242,255,.22)', 'rgba(232,242,255,.55)', 1);
+    });
+  }
+
   function drawLightShaft() {
-    /* 시세 기둥 위 콜드 스포트라이트 */
     var lg = ctx.createLinearGradient(P(17.2, 12.4, 8.6).x, P(17.2, 12.4, 8.6).y, P(17.2, 12.4, 0).x, P(17.2, 12.4, 0).y);
     lg.addColorStop(0, 'rgba(130,200,245,.16)'); lg.addColorStop(1, 'rgba(130,200,245,0)');
     poly([P(14.2, 9.6, 8.6), P(20.2, 9.6, 8.6), P(21.4, 15.6, 0), P(13.0, 15.6, 0)], lg);
@@ -3012,8 +3046,7 @@ var TVE = window.TVE || {};
     /* 중앙 시세 기둥 */
     planeY(16.32, 18.08, 13.37, 1.06, 4.24, function (w, h) { paintTicker(w, h, tickOff, TICK_ROWS3, 0.7); });
     planeXx(18.09, 11.55, 13.25, 1.06, 4.24, function (w, h) { paintTicker(w, h, tickOff * 1.2, TICK_ROWS2, 0.72); });
-    /* 워룸 유리벽 상단 띠 */
-    planeY(12.1, 22.5, 6.67, 3.42, 4.02, function (w, h) { paintTicker(w, h, tickOff * 0.8, TICK_ROWS2, 0.78); });
+    /* 워룸은 사인 패널로 표시 (동적 티커는 기둥·입구만) */
     /* 입구 상단 */
     planeY(14.45, 19.55, 0.02, 4.62, 5.16, function (w, h) { paintTicker(w, h, tickOff * 1.1, TICK_ROWS2, 0.8); });
   }
