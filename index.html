@@ -3909,7 +3909,13 @@ var TVE = window.TVE || {};
     plant(11.9, 8.4, 0.75); plant(23.0, 5.0, 0.8);
 
     /* ===== ☕ 라운지 · 쉼터 — COFFEE LOUNGE (주식·부동산 본부 사이) ===== */
-    rug(12.4, 20.7, 8.8, 3.5, 'rgba(196,150,96,.22)', 'rgba(190,150,84,.42)');
+    rug(12.4, 20.7, 8.8, 3.5, 'rgba(206,158,100,.34)', 'rgba(170,116,62,.45)');
+    /* 카운터 앞 따뜻한 러그 */
+    prop(14.6, 21.9, function () {
+      var q = [P(12.7, 20.8), P(17.0, 20.8), P(17.0, 22.6), P(12.7, 22.6)];
+      poly(q, 'rgba(214,178,132,.28)');
+      poly(q, null, 'rgba(150,104,54,.22)', 1.1);
+    });
     /* 바 카운터 · 에스프레소 머신 · 메뉴 보드 */
     prop(14.8, 19.4, function () {
       var s = cam.s;
@@ -3933,23 +3939,20 @@ var TVE = window.TVE || {};
         ctx.strokeStyle = 'rgba(120,90,55,.35)'; ctx.lineWidth = 1; ctx.stroke();
       }
       /* 메뉴 보드 */
-      var q = [P(12.5, 19.32, 2.5), P(17.1, 19.32, 2.5), P(17.1, 19.32, 3.95), P(12.5, 19.32, 3.95)];
+      var q = [P(12.6, 19.29, 2.62), P(16.6, 19.29, 2.62), P(16.6, 19.29, 3.9), P(12.6, 19.29, 3.9)];
       poly(q, 'rgba(28,23,18,.95)'); poly(q, null, 'rgba(216,180,99,.78)', 1.4);
-      planeY(12.55, 17.05, 19.31, 2.55, 3.9, function (w, h) {
+      planeY(12.65, 16.55, 19.28, 2.66, 3.86, function (w, h) {
         ctx.fillStyle = '#14100C'; ctx.fillRect(0, 0, w, h);
         ctx.textAlign = 'left'; ctx.textBaseline = 'top';
         ctx.fillStyle = '#F2C877';
-        ctx.font = '900 ' + (h * 0.2).toFixed(3) + 'px ' + FONT;
-        ctx.fillText('TUNNI LOUNGE · COFFEE BAR', w * 0.04, h * 0.08);
-        ctx.fillStyle = 'rgba(246,236,214,.82)';
-        ctx.font = '800 ' + (h * 0.135).toFixed(3) + 'px ' + FONT;
-        ctx.fillText('아아 · 아메리카노 · 카페라떼 · 유자차', w * 0.04, h * 0.4);
+        ctx.font = '900 ' + (h * 0.21).toFixed(3) + 'px ' + FONT;
+        ctx.fillText('☕ TUNNI LOUNGE', w * 0.04, h * 0.07);
+        ctx.fillStyle = 'rgba(246,236,214,.85)';
+        ctx.font = '800 ' + (h * 0.15).toFixed(3) + 'px ' + FONT;
+        ctx.fillText('아아 · 카페라떼 · 유자차', w * 0.04, h * 0.4);
         ctx.fillStyle = 'rgba(47,207,139,.9)';
-        ctx.font = '900 ' + (h * 0.12).toFixed(3) + 'px ' + FONT;
-        ctx.fillText('5 MIN BREAK · SELF SERVICE', w * 0.04, h * 0.67);
-        ctx.textAlign = 'right';
-        ctx.fillStyle = 'rgba(242,200,119,.75)';
-        ctx.fillText('TUNNI 13', w * 0.96, h * 0.67);
+        ctx.font = '900 ' + (h * 0.125).toFixed(3) + 'px ' + FONT;
+        ctx.fillText('5 MIN BREAK · SELF SERVICE', w * 0.04, h * 0.68);
       });
     });
     /* 바 스툴 */
@@ -3967,6 +3970,15 @@ var TVE = window.TVE || {};
     });
     /* 동쪽 소파 · 티테이블 */
     sofa(18.7, 21.0, 2.9, 1.1, '#7E8A7A');
+    prop(20.15, 21.55, function () {
+      var s = cam.s;
+      [[18.95, '#C08A5A'], [20.3, '#A9784C'], [21.4, '#8E9A96']].forEach(function (c) {
+        var p = P(c[0], 21.5, 1.12);
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, Math.max(2, 0.26 * TW * s), Math.max(1.4, 0.17 * TW * s), -0.15, 0, Math.PI * 2);
+        ctx.fillStyle = c[1]; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1; ctx.stroke();
+      });
+    });
     roundTable(20.15, 22.55, 0.72, MAT.deskTop);
     prop(20.15, 22.45, function () {
       var s = cam.s;
@@ -3978,7 +3990,16 @@ var TVE = window.TVE || {};
       });
     });
     /* 서쪽 소파 · 사이드 테이블 */
-    sofa(12.05, 22.4, 2.4, 1.05, '#8E9A96');
+    sofa(12.05, 22.4, 2.4, 1.05, '#A8734F');
+    prop(13.25, 22.95, function () {
+      var s = cam.s;
+      [[12.5, '#D9C3A4'], [13.9, '#8E9A96']].forEach(function (c) {
+        var p = P(c[0], 22.9, 1.1);
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, Math.max(2, 0.24 * TW * s), Math.max(1.4, 0.16 * TW * s), -0.15, 0, Math.PI * 2);
+        ctx.fillStyle = c[1]; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1; ctx.stroke();
+      });
+    });
     prop(14.95, 23.85, function () {
       shadowEllipse(14.95, 23.85, 0.5, 0.4, 0.26);
       rect3(14.55, 23.55, 0.8, 0.6, 0, 0.44, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.3)');
@@ -4018,6 +4039,21 @@ var TVE = window.TVE || {};
       ctx.fillStyle = '#3F8F63'; ctx.fill();
     });
     plant(11.95, 19.55, 0.72); plant(21.9, 24.55, 0.78); plant(11.85, 24.1, 0.65);
+    /* 바 위 펜던트 조명 3개 */
+    [13.2, 14.8, 16.4].forEach(function (lx) {
+      prop(lx, 19.9, function () {
+        var s = cam.s, a = P(lx, 19.9, 5.5), b = P(lx, 19.9, 4.2);
+        line(a, b, 'rgba(60,48,30,.5)', 1.1);
+        var gl = ctx.createRadialGradient(b.x, b.y, 1, b.x, b.y, Math.max(12, 28 * s));
+        gl.addColorStop(0, 'rgba(255,208,136,.5)'); gl.addColorStop(1, 'rgba(255,208,136,0)');
+        ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(b.x, b.y, Math.max(12, 28 * s), 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(b.x - Math.max(4, 8 * s), b.y); ctx.lineTo(b.x + Math.max(4, 8 * s), b.y);
+        ctx.lineTo(b.x + Math.max(2, 4 * s), b.y + Math.max(3, 5 * s)); ctx.lineTo(b.x - Math.max(2, 4 * s), b.y + Math.max(3, 5 * s));
+        ctx.closePath(); ctx.fillStyle = '#2E3238'; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(b.x, b.y + Math.max(3, 5 * s), Math.max(2, 4 * s), Math.max(1, 2 * s), 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFD79B'; ctx.fill();
+      });
+    });
     /* 라운지 바닥 로고 */
     prop(16.9, 22.2, function () {
       var p = P(16.9, 22.2, 0.02);
