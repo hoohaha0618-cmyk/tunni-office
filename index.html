@@ -6949,7 +6949,7 @@ var TVE = window.TVE || {};
       foot: '<button class="btn amber" style="flex:1" data-lng-go>☕ 대표님도 라운지로</button>' +
         '<button class="btn ghost" data-go="approve">🗂️ 결재함</button>',
       after: function () {
-        var go = shBody.querySelector('[data-lng-go]');
+        var go = document.querySelector('[data-lng-go]');
         if (go) go.onclick = function () {
           var ok = (window.TVE && TVE.sendVipToLounge) ? TVE.sendVipToLounge(0) : false;
           close();
