@@ -6696,6 +6696,7 @@ var TVE = window.TVE || {};
         document.head.appendChild(st);
       }
       var panel = qp.get('panel');
+      if (panel === 'commodity' || panel === 'raw') panel = 'cmdty';
       if (panel && (panel === 'stock' || panel === 'etf' || panel === 're' || panel === 'bond' || panel === 'cmdty' || panel === 'ceo' || panel === 'atrium')) {
         setTimeout(function () {
           openRoom(panel);
