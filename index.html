@@ -1745,7 +1745,7 @@ var TVS = (function () {
   function planList(desk) {
     if (desk === 'etf') {
       return ETF_PROPOSALS.map(function (p) {
-        return { id: p.id, name: p.short, who: '한도윤 의장', emoji: p.emoji, net: p.net, rec: p.id === 'C' };
+        return { id: p.id, name: p.short, who: '한도윤 의장', emoji: p.emoji, net: p.net, rec: p.id === 'C', line: p.desc, caution: p.caution };
       });
     }
     return (typeof DESK_PLANS !== 'undefined' ? DESK_PLANS[desk] : null) || [];
