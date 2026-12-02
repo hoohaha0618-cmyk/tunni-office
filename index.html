@@ -1281,7 +1281,7 @@ var RE_COMPLEXES = [
     chair: '나쁘지 않지만 84㎡ 거래 5건으로는 10년 계획에 넣기 어렵습니다.'
   },
   {
-    id: 'mokryun', region: 'anyang', name: '평촌 목련우성5', dong: '안양시 동안구 호계동',
+    id: 'mokryun', rg: '동안구', region: 'anyang', name: '평촌 목련우성5', dong: '안양시 동안구 호계동',
     area: '전용 41.85㎡', price: 5.9, chg: '-11.8%', high: '-18.6%', vol: '1년 57건',
     lastTrade: '2026.11.11 · 5층 · 4억 9,000만 원 (11월 중위 6억)',
     tax: {
@@ -1297,7 +1297,7 @@ var RE_COMPLEXES = [
     chair: '6억 미만으로 평촌 학군을 가져가려면 여기가 사실상 유일한 문입니다. 다만 같은 평형이 4억 9,000만에서 7억 2,500만까지 갔으니 층과 실거래를 직접 확인하십시오.'
   },
   {
-    id: 'saetbyeol', region: 'anyang', name: '범계 샛별한양4-3', dong: '안양시 동안구 비산동',
+    id: 'saetbyeol', rg: '동안구', region: 'anyang', name: '범계 샛별한양4-3', dong: '안양시 동안구 비산동',
     area: '전용 41.27㎡', price: 6.3, chg: '+8.6%', high: '신고가', vol: '1년 37건',
     lastTrade: '2026.11.09 · 23층 · 6억 3,000만 원',
     tax: {
@@ -1313,7 +1313,7 @@ var RE_COMPLEXES = [
     chair: '동안구 6억대에서 역세권과 거래량을 같이 보면 여기가 먼저입니다. 다만 수리비 2,000만을 넣고 다시 계산해야 진짜 순위가 나옵니다.'
   },
   {
-    id: 'gwanggyo', region: 'suwon', name: '광교 자연앤힐스테이트', dong: '수원시 영통구 이의동',
+    id: 'gwanggyo', rg: '광교', region: 'suwon', name: '광교 자연앤힐스테이트', dong: '수원시 영통구 이의동',
     area: '전용 84.5㎡', price: 21.4, chg: '+0.5%', high: '신고가', vol: '1년 47건',
     lastTrade: '2026.11.07 · 20층 · 21억 4,000만 원',
     tax: {
@@ -1329,7 +1329,7 @@ var RE_COMPLEXES = [
     chair: '대표님 동선을 생각하면 광교는 멉니다. 좋은 집이지 좋은 선택은 아닙니다.'
   },
   {
-    id: 'hwaseo', region: 'suwon', name: '화서역파크푸르지오', dong: '수원시 장안구 정자동',
+    id: 'hwaseo', rg: '화서', region: 'suwon', name: '화서역파크푸르지오', dong: '수원시 장안구 정자동',
     area: '전용 84.76㎡', price: 14.95, chg: '+12.7%', high: '-5.1%', vol: '1년 81건',
     lastTrade: '2026.11.07 · 31층 · 14억 9,500만 원 (1년 중위 13억 3,000만)',
     tax: {
@@ -5429,7 +5429,7 @@ var TVE = window.TVE || {};
     return list.map(function (c) {
       var on = pick && pick.id === c.id;
       return '<button class="cxRow' + (on ? ' on' : '') + '" data-cx="' + c.id + '">' +
-        '<div class="rg">' + (c.region === 'seoul' ? '서울' : c.region === 'gwangmyeong' ? '광명' : c.region === 'gwacheon' ? '과천' : c.region === 'bundang' ? '분당' : c.region === 'anyang' ? '동안구' : '광교·화서') + '</div>' +
+        '<div class="rg">' + (c.rg || (c.region === 'seoul' ? '서울' : c.region === 'gwangmyeong' ? '광명' : c.region === 'gwacheon' ? '과천' : c.region === 'bundang' ? '분당' : c.region === 'anyang' ? '동안구' : '수원')) + '</div>' +
         '<div class="tx"><div class="n">' + c.name + ' <span class="grade ' + (c.timing.grade[0] === 'A' ? 'gA' : c.timing.grade[0] === 'B' ? 'gB' : 'gC') + '">' + c.timing.grade + '</span></div>' +
         '<div class="s">' + c.dong + ' · ' + c.area + ' · ' + c.vol + '</div></div>' +
         '<div class="p"><div class="v">' + c.price + '억</div><div class="c ' + (c.chg[0] === '-' ? 'down' : 'up') + '">' + c.chg + '</div></div></button>';
