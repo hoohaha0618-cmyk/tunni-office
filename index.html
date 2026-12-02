@@ -902,7 +902,7 @@ var STAFF = [
     stats: [['경력', '20년'], ['검토 단지', '310곳']],
     todo: [
       ['문래자이·광명 실질손익 비교', '완료 · 09:50'],
-      ['6억대 평촌·금정 재평가', '오늘 14:20'],
+      ['6억대 동안구 재평가', '오늘 14:20'],
       ['대표 보고서 정리', '16:10']
     ]
   },
@@ -910,7 +910,7 @@ var STAFF = [
     id: 'ranalyst', name: '윤하늘', en: 'Yoon Haneul', desk: 're',
     role: '수도권 시세 · 입지 애널리스트', enRole: 'Metro Price Analyst',
     emoji: '📊', photo: 'r_analyst', room: 're', color: '#4C6E8F',
-    short: '시세·입지', tag: '서울·광명·과천·분당·안양·수원 실거래 추적',
+    short: '시세·입지', tag: '서울·광명·과천·분당·안양 동안구·수원 광교·화서 실거래 추적',
     bio: '국토부 실거래와 호가, 거래량을 함께 봅니다. 호재가 이미 가격에 들어 있는지 확인하려고 늘 거래 건수부터 셉니다.',
     quote: '“호재는 이미 가격에 들어 있을 때가 많습니다. 그래서 거래량을 봅니다.”',
     stats: [['추적 단지', '84곳'], ['실거래 DB', '12년']],
@@ -1142,13 +1142,13 @@ var ETF_PROPOSALS = [
    실제 국토교통부 실거래가 기준 (2026-12-02 조회 · 계약일 2026.09~11)
    ============================================================ */
 var RE_REGIONS = [
-  { id: 'all', name: '전체', note: '서울·경기 13개 단지 · 국토부 실거래' },
+  { id: 'all', name: '전체', note: '서울·경기 12개 단지 · 국토부 실거래' },
   { id: 'seoul', name: '서울', note: '문래 19.5억 · 여의도 30.2억 신고가' },
   { id: 'gwangmyeong', name: '광명 · 일직동', note: '광명 첫 국평 20억 · 강세' },
   { id: 'gwacheon', name: '과천', note: '위버필드 25.2억 · 신고가 행렬' },
   { id: 'bundang', name: '분당', note: '1기 신도시 정비 기대 · 신고가' },
-  { id: 'anyang', name: '안양 · 금정', note: '6억대 실수요 · 거래 활발' },
-  { id: 'suwon', name: '수원 영통', note: '광교 21.4억 · 망포 8.5억' }
+  { id: 'anyang', name: '안양 동안구', note: '평촌·범계 6억대 실수요 · 거래 활발' },
+  { id: 'suwon', name: '수원 광교·화서', note: '광교 21.4억 · 화서역 15억' }
 ];
 
 var RE_COMPLEXES = [
@@ -1294,7 +1294,7 @@ var RE_COMPLEXES = [
     caution: ['41㎡ 소형 · 1~2인 적합', '11/11 4억 9,000만(5층)부터 10/29 7억 2,500만(12층)까지 편차 큼', '평촌 1기 신도시 정비 변수'],
     timing: { grade: 'B', note: '41㎡ 11/11 4억 9,000만(5층) ~ 10/29 7억 2,500만(12층). 같은 평형에서 2억 3,600만 차이가 납니다.' },
     view: { sell: '매수 검토 가능', why: '6억 미만으로 학군과 역세권을 함께 가져갈 수 있는 몇 안 되는 자리입니다. 다만 호가 편차가 커서 실거래와 층을 직접 확인해야 합니다.', action: '현장 임장 1회 · 관리비·주차 확인' },
-    chair: '6억대로 평촌을 들어가려면 여기가 현실적입니다. 같은 평형이 4억 9,000만에서 7억 2,500만까지 갔으니 급하지 않게 고르십시오.'
+    chair: '6억 미만으로 평촌 학군을 가져가려면 여기가 사실상 유일한 문입니다. 다만 같은 평형이 4억 9,000만에서 7억 2,500만까지 갔으니 층과 실거래를 직접 확인하십시오.'
   },
   {
     id: 'saetbyeol', region: 'anyang', name: '범계 샛별한양4-3', dong: '안양시 동안구 비산동',
@@ -1310,23 +1310,7 @@ var RE_COMPLEXES = [
     caution: ['1993년 준공 · 리모델링 비용', '같은 날 3층 5억 8,000만 / 23층 6억 3,000만', '84㎡는 11억 5,000만(9/29)'],
     timing: { grade: 'B+', note: '11/9 23층 6억 3,000만 신고가, 같은 날 3층 5억 8,000만. 10월은 6억 1,000만~6억 2,500만이었습니다.' },
     view: { sell: '매수 검토 (조건부)', why: '역세권 6억대는 매력적입니다. 다만 수리 비용 2,000만 이상을 예상해야 실질손익이 맞습니다.', action: '수리 견적 후 재계산' },
-    chair: '싸게 보이는 이유가 있습니다. 수리비를 넣으면 목련우성과 비슷해집니다.'
-  },
-  {
-    id: 'sanbon', region: 'anyang', name: '금정 산본주공11', dong: '군포시 산본동',
-    area: '전용 58.01㎡', price: 6.57, chg: '+1.6%', high: '신고가', vol: '1년 31건',
-    lastTrade: '2026.11.07 · 7층 · 6억 5,700만 원',
-    tax: {
-      acq: '취득세 723만 (1.1%)',
-      loan: 'LTV 40% · 2.63억 · 4.2% → 연 1,104만',
-      cost: '2년 보유 비용 2,930만 (이자 2,208만 + 보유세 723만)',
-      net: '2년 후 6.9억 매도 시 양도차익 0.33억 − 비용 2,930만 = +355만 (1주택 비과세 충족 시 양도세 0)'
-    },
-    good: ['금정역 1·4호선 + GTX-C 2028', '58㎡ · 21평대 확보', '1년 31건 · 거래 꾸준'],
-    caution: ['1991년 준공 · 주차 부족', 'GTX-C 기대가 선반영', '6억 5,700만은 6억대 상단'],
-    timing: { grade: 'A-', note: '58㎡ 11/7 6억 5,700만(7층) 신고가, 11/16 6억 5,500만(10층). 1년 새 16.8% 올랐습니다.' },
-    view: { sell: '매수 검토 1순위', why: '6억대에서 GTX-C와 21평을 동시에 가져가는 조합입니다. 다만 6억 5,700만이라 예산 상단입니다.', action: '금정역 도보 동선 · 주차 확인 임장' },
-    chair: '6억대라면 금정을 1순위로 올립니다. 다만 6억 5,700만은 예산을 꽉 채우니 대출 한도를 먼저 확인하십시오.'
+    chair: '동안구 6억대에서 역세권과 거래량을 같이 보면 여기가 먼저입니다. 다만 수리비 2,000만을 넣고 다시 계산해야 진짜 순위가 나옵니다.'
   },
   {
     id: 'gwanggyo', region: 'suwon', name: '광교 자연앤힐스테이트', dong: '수원시 영통구 이의동',
@@ -1345,20 +1329,20 @@ var RE_COMPLEXES = [
     chair: '대표님 동선을 생각하면 광교는 멉니다. 좋은 집이지 좋은 선택은 아닙니다.'
   },
   {
-    id: 'ssangyong', region: 'suwon', name: '망포마을쌍용1차', dong: '수원시 영통구 망포동',
-    area: '전용 84.87㎡', price: 8.525, chg: '+7.9%', high: '-0.9%', vol: '1년 20건',
-    lastTrade: '2026.11.17 · 6층 · 8억 5,250만 원',
+    id: 'hwaseo', region: 'suwon', name: '화서역파크푸르지오', dong: '수원시 장안구 정자동',
+    area: '전용 84.76㎡', price: 14.95, chg: '+12.7%', high: '-5.1%', vol: '1년 81건',
+    lastTrade: '2026.11.07 · 31층 · 14억 9,500만 원 (1년 중위 13억 3,000만)',
     tax: {
-      acq: '취득세 938만 (1.1%)',
-      loan: 'LTV 40% · 3.41억 · 4.2% → 연 1,432만',
-      cost: '2년 보유 비용 3,802만 (이자 2,864만 + 보유세 938만)',
-      net: '2년 후 9.04억 매도 시 양도차익 0.51억 − 비용 3,802만 = +1,313만 (1주택 비과세 충족 시 양도세 0)'
+      acq: '취득세 1,645만 (1.1%)',
+      loan: 'LTV 40% · 5.98억 · 4.2% → 연 2,512만',
+      cost: '2년 보유 비용 6,668만 (이자 5,023만 + 보유세 1,645만)',
+      net: '2년 후 15.70억 매도 시 양도차익 7,475만 − 비용 6,668만 = +807만 (1주택 비과세 충족 시 양도세 0)'
     },
-    good: ['영통 학군 · 삼성전자 배후', '2002년 준공 · 531세대', '10월 7억 9,000만 → 11월 8억 5,000만'],
-    caution: ['토지거래허가구역(2026.12.31까지) · 2년 실거주', '8/11 8억 6,000만 신고가 후 횡보', '노후 24년차'],
-    timing: { grade: 'B-', note: '84㎡ 11/17 8억 5,250만(6층), 11/3 8억 5,000만(18층), 최고 8억 6,000만(8/11). 1년 새 21.5% 올랐습니다.' },
-    view: { sell: '관망', why: '영통 대표 단지로 회복 중이지만 8억대는 대표님 예산 밖입니다.', action: '3개월 추이 관찰' },
-    chair: '가격은 회복 중입니다. 다만 8억대에 토지거래허가구역이라 지금 살 자리는 아닙니다.'
+    good: ['화서역 1호선 도보권 · 2021년 준공 신축', '2,355세대 · 46층 · 지역난방', '1년 81건 · 전세 7억 7,000만(전세가율 48%)'],
+    caution: ['10/23 15억 7,500만 신고가 뒤 11/7 14억 9,500만(−5.1%)', '같은 달 11/03 12억 5,000만 · 11/04 15억으로 층별 편차 큼', '수원 장안구 — 대표님 동선(광명·용산)과 거리'],
+    timing: { grade: 'B+', note: '84㎡ 1년 81건으로 두껍습니다. 10/23 15억 7,500만(24층) 신고가 → 11/4 15억(18층) → 11/7 14억 9,500만(31층). 1년 중위 13억 3,000만, 1년 새 12.7% 올랐습니다.' },
+    view: { sell: '관심 · 비교 기준', why: '화서역 신축 가운데 거래가 가장 두꺼운 단지입니다. 다만 15억대는 6억대 예산의 두 배 반이라 지금 사는 자리는 아닙니다.', action: '광교와 실질손익 비교 · 예산 조정 시에만 임장' },
+    chair: '화서역 신축 중에선 거래가 제일 두껍습니다. 그래서 살 후보가 아니라 “비교 기준”입니다. 15억은 대표님 6억대 예산 밖입니다.'
   }
 ];
 
@@ -1421,10 +1405,10 @@ var TALK_GROUPS = [
     lines: [
       ['ranalyst', '문래자이 10월 19억 5,000만, 1년 18건. 전고점과 같은 가격입니다.'],
       ['rtax', '이자 6,550만 빼면 2년에 4,950만. 나쁘지 않지만 최선은 아닙니다.'],
-      ['rchair', '6억대 예산이면 금정 산본주공11이 실질손익으로 더 낫지 않나.'],
-      ['rtax', '58㎡·GTX-C·6억 5,700만이면 2년 뒤 355만 남고 실거주도 됩니다.'],
-      ['ranalyst', 'GTX-C가 이미 가격에 들어갔는지 거래량부터 확인해야 합니다.'],
-      ['rchair', '문래자이=보유, 금정=1순위. 대표님 보고서는 이 두 줄로 갑시다.']
+      ['rchair', '6억대 예산이면 안양 동안구로 가야지. 평촌 목련우성과 범계 샛별한양 둘입니다.'],
+      ['rtax', '목련우성 5.9억, 샛별한양 6.3억. 2년 실질손익은 둘 다 300만 안팫입니다.'],
+      ['ranalyst', '거래는 목련우성 57건, 샛별한양 37건. 샛별한양이 11/9에 신고가를 새로 썼습니다.'],
+      ['rchair', '그럼 범계 샛별한양을 1순위로. 수리비 2,000만 넣은 숫자로 대표님께 올립시다.']
     ]
   },
   {
@@ -1473,7 +1457,7 @@ var TALK_GROUPS = [
     id: 'ticker-cross', place: '📊 트레이딩 플로어 · 동측', ids: ['ranalyst', 'rtax'],
     spots: [[22.2, 12.7], [22.3, 14.0]],
     lines: [
-      ['ranalyst', '전광판에 산본주공11 +1.6% 떴습니다. 문래자이는 보합이고요.'],
+      ['ranalyst', '전광판에 샛별한양4-3 +8.6% 떴습니다. 문래자이는 보합이고요.'],
       ['rtax', '보합이면 기다릴 이유가 됩니다. 지금 사면 취득세만 먼저 냅니다.'],
       ['ranalyst', 'GTX-C 공정률 나오면 다시 볼게요. 그때가 진짜 신호입니다.'],
       ['rtax', '좋습니다. 대표님께는 “알림 유지”로 보고하죠.']
@@ -1536,7 +1520,7 @@ var TALK_GROUPS = [
     lines: [
       ['rchair', '리밸런싱 창 3분 남았습니다. 인컴 비중 40%로 올릴까요?'],
       ['efchair', '올립시다. 대신 성장 25%는 손절선 -8% 걸고 들어갑니다.'],
-      ['rchair', '좋아요. 실물은 30% 동결, 금정 알림은 유지하고요.'],
+      ['rchair', '좋아요. 실물은 30% 동결, 문래자이 알림만 유지하고요.'],
       ['efchair', '그 조합이면 고객 인출에도 안 흔들립니다. 집행하죠.']
     ]
   }
@@ -1550,7 +1534,7 @@ var SOLO_TRIPS = [
   { id: 'efchair', spot: [17.4, 10.2], place: '📊 시세 기둥 앞', dur: 10, say: '이번 달 분배금 캘린더부터 다시 맞추자.' },
   { id: 'eglobal', spot: [21.0, 11.4], place: '☕ 더 플로어 바 앞', dur: 9, say: 'JEPI 비중은 조금 줄이는 게 낫겠어.' },
   { id: 'etax', spot: [18.6, 8.9], place: '📊 트레이딩 플로어 북측', dur: 10, say: '연금저축 600만, 아직 안 채웠네. 먼저 채우자.' },
-  { id: 'rchair', spot: [25.0, 18.6], place: '🏢 부동산 본부 입구', dur: 10, say: '문래자이랑 금정, 실질손익으로 다시 놓고 보자.' },
+  { id: 'rchair', spot: [25.0, 18.6], place: '🏢 부동산 본부 입구', dur: 10, say: '문래자이랑 범계 샛별한양, 실질손익으로 다시 놓고 보자.' },
   { id: 'ranalyst', spot: [28.8, 18.4], place: '🏢 부동산 본부 · 지도', dur: 11, say: 'GTX-C 호재가 이미 가격에 들어갔나? 거래량부터 보자.' },
   { id: 'rtax', spot: [30.2, 18.6], place: '🏢 부동산 · 세무', dur: 9, say: '2년 보유 조건과 이자 4.2%, 둘 다 다시 계산해야 해.' }
 ];
@@ -1599,12 +1583,12 @@ var VIP_SOCIAL = [
     id: 'rchair-door', place: '🏢 실물자산 데스크', coffee: false, partner: 'rchair',
     vipSpot: [26.6, 19.4], staffSpot: [27.6, 19.6],
     lines: [
-      ['vip', '강 의장님, 6억대면 금정이 낫다고요?'],
-      ['rchair', '네. 평촌 소형보다 59㎡에 GTX-C가 붙은 금정이 실질손익으로 낫습니다.'],
-      ['vip', '문래자이 알림은 계속 걸어 두죠?'],
-      ['rchair', '그럼요. 19억 이하 거래가 나오면 그때 다시 계산하겠습니다.'],
-      ['vip', '좋아요. 이번 주말에 금정 한 번 가 볼게요.'],
-      ['rchair', '제가 동선과 주차 확인 포인트 정리해 두겠습니다.']
+      ['vip', '강 의장님, 6억대면 동안구에서 어디부터 보면 되나요?'],
+      ['rchair', '범계 샛별한양4-3을 1순위로 올렸습니다. 6억 3,000만에 역세권이고 1년 37건입니다.'],
+      ['vip', '평촌 목련우성은요?'],
+      ['rchair', '5억 9,000만으로 더 싸지만 층별 편차가 2억 넘습니다. 실거래부터 확인해야 합니다.'],
+      ['vip', '좋아요. 이번 주말에 범계 한 번 가 볼게요.'],
+      ['rchair', '동선과 주차, 수리비 체크리스트 정리해 두겠습니다.']
     ]
   },
   {
@@ -1638,7 +1622,7 @@ var GUIDE_NUDGES = [
   '대표님, 리밸런싱 창 3분 남았습니다. 결재 세 건 먼저 봐 주세요.',
   '주식 데스크에 손절선 -8% 규칙 한 줄만 확인해 주시면 됩니다.',
   'ETF 세 안 세후 비교표, 결재함에 올려 두었습니다. C안이 제일 빠릅니다.',
-  '부동산은 금정을 1순위로 올렸습니다. 주말 임장 일정만 정해 주세요.',
+  '부동산은 안양 동안구 범계 샛별한양을 1순위로 올렸습니다. 주말 임장 일정만 정해 주세요.',
   'WAR ROOM에서 배분안 40/30/30 나왔습니다. 대표님 사인만 남았습니다.',
   '세 데스크 숫자가 서로 맞는지 제가 마지막으로 확인했습니다.'
 ];
@@ -1657,8 +1641,8 @@ var DESK_PLANS = {
       line: '현금 20% 확보 · 손절선 -8% 준수, 장중 고점 추격 금지' }
   ],
   re: [
-    { id: 'A', name: '금정 1순위', who: '강민석 의장', emoji: '🏙️', rec: true,
-      line: '금정 산본주공11 6.57억 — 6억대에서 GTX-C·21평을 함께 갖는 1순위' },
+    { id: 'A', name: '범계 1순위', who: '강민석 의장', emoji: '🏙️', rec: true,
+      line: '범계 샛별한양4-3 6.3억 — 동안구 6억대에서 역세권·환금성 1순위, 수리비 2,000만 포함 재계산' },
     { id: 'B', name: '문래자이 알림', who: '윤하늘', emoji: '📊', rec: false,
       line: '문래자이 19.5억 — 19억 이하 실거래 시 재검토, 지금은 알림만' },
     { id: 'C', name: '전 단지 관망', who: '오세라', emoji: '🧮', rec: false,
@@ -1666,12 +1650,13 @@ var DESK_PLANS = {
   ]
 };
 
-/* ---------- 실시간 시세 티커 (전광판) · 2026-12-02 12:14 기준 ---------- */
+/* ---------- 실시간 시세 티커 (전광판) · 2026-12-02 12:14 기준 · DOW는 벽면 보드용 ---------- */
 var TICKER = [
   { sym: 'KOSPI', last: '5,307.91', chg: '+0.44%', up: true },
   { sym: 'KOSDAQ', last: '730.76', chg: '-0.13%', up: false },
   { sym: 'NASDAQ', last: '24,800.05', chg: '+1.31%', up: true },
   { sym: 'S&P500', last: '7,404.20', chg: '+0.81%', up: true },
+  { sym: 'DOW', last: '50,935.33', chg: '+0.22%', up: true },
   { sym: 'USD/KRW', last: '1,327.2', chg: '+0.08%', up: true },
   { sym: '삼성전자', last: '199,200', chg: '+3.11%', up: true },
   { sym: 'SK하이닉스', last: '1,316,000', chg: '+4.44%', up: true },
@@ -1682,7 +1667,7 @@ var TICKER = [
   { sym: 'KODEX 고배당', last: '15,650', chg: '-0.22%', up: false },
   { sym: '맥쿼리인프라', last: '9,680', chg: '-0.41%', up: false },
   { sym: '문래자이', last: '19.5억', chg: '0.0%', up: true },
-  { sym: '산본주공11', last: '6.57억', chg: '+1.6%', up: true }
+  { sym: '샛별한양4-3', last: '6.3억', chg: '+8.6%', up: true }
 ];
 
 /* ============================================================
@@ -1938,8 +1923,8 @@ var TVS = (function () {
         sub: '투자금 ' + money(S.etf.principal) + '만 · 목표 월 ' + S.etf.target + '만' + (planOf('etf') ? ' · 선택 ' + planOf('etf') + '안' : ''),
         approval: ep },
       { id: 're', emoji: '🏢', name: '부동산 본부',
-        headline: '금정 산본주공11 6.57억 1순위 · 문래자이 19.5억 알림 유지',
-        sub: '서울·경기 13개 단지 국토부 실거래 4단계 평가 완료',
+        headline: '범계 샛별한양4-3 6.3억 1순위 · 문래자이 19.5억 알림 유지',
+        sub: '서울·경기 12개 단지 국토부 실거래 4단계 평가 완료',
         approval: rp }
     ];
   }
@@ -2607,6 +2592,18 @@ var TVE = window.TVE || {};
   }
 
   /* 벽면 대형 지수 보드 */
+  /* data.js 의 TICKER를 그대로 읽어 벽면 지수 보드 행을 만든다. 없으면 fallback 사용. */
+  function tickerRows(syms, fallback) {
+    var src = (typeof TICKER !== 'undefined' && TICKER) ? TICKER : null;
+    if (!src) return fallback;
+    var out = [];
+    for (var i = 0; i < syms.length; i++) {
+      for (var j = 0; j < src.length; j++) {
+        if (src[j].sym === syms[i]) { out.push([src[j].sym, src[j].last, src[j].chg, !!src[j].up]); break; }
+      }
+    }
+    return out.length === syms.length ? out : fallback;
+  }
   function wallBoardY(x0, x1, y, z0, z1, title, rows) {
     screenFrameY(x0, x1, y, z0, z1, 'rgba(227,194,116,.75)');
     planeY(x0 + 0.06, x1 - 0.06, y - 0.02, z0 + 0.06, z1 - 0.06, function (w, h) {
@@ -3076,7 +3073,7 @@ var TVE = window.TVE || {};
 
     /* ===== 🏢 부동산 본부 ===== */
     rug(25.0, 19.9, 6.8, 2.9, 'rgba(104,104,124,.24)', 'rgba(180,140,80,.32)');
-    boardY(24.2, 29.6, 17.78, 2.35, 4.35, 'SEOUL · GYEONGGI LIVE MAP', '문래자이 19.5억 · 금정 산본11 6.57억', '#9FD3F0', true);
+    boardY(24.2, 29.6, 17.78, 2.35, 4.35, 'SEOUL · GYEONGGI LIVE MAP', '문래자이 19.5억 · 범계 6.3억 · 화서 15억', '#9FD3F0', true);
     warTable(25.2, 20.4, 6.2, [26.2, 28.0, 29.8]);
     prop(23.9, 19.2, function () {
       rect3(23.9, 19.2, 0.7, 2.0, 0, 2.3, '#C9A472', '#A9825A', '#8A6844', 'rgba(200,162,74,.3)');
@@ -3241,9 +3238,11 @@ var TVE = window.TVE || {};
     ctx.restore();
     /* 대형 지수 보드 — 북벽 (대표실 뒤 / ETF 뒤) */
     wallBoardY(1.6, 8.2, 0.06, 3.5, 5.55, 'KOSPI · KOSDAQ LIVE',
-      [['KOSPI', '5,307.91', '+0.44%', true], ['KOSDAQ', '730.76', '-0.13%', false], ['USD/KRW', '1,327.2', '+0.08%', true]]);
+      tickerRows(['KOSPI', 'KOSDAQ', 'USD/KRW'],
+        [['KOSPI', '5,307.91', '+0.44%', true], ['KOSDAQ', '730.76', '-0.13%', false], ['USD/KRW', '1,327.2', '+0.08%', true]]));
     wallBoardY(26.8, 32.6, 0.06, 3.5, 5.55, 'NASDAQ · S&P · DOW',
-      [['NASDAQ', '24,800.05', '+1.31%', true], ['S&P500', '7,404.20', '+0.81%', true], ['DOW', '50,935.33', '+0.22%', true]]);
+      tickerRows(['NASDAQ', 'S&P500', 'DOW'],
+        [['NASDAQ', '24,800.05', '+1.31%', true], ['S&P500', '7,404.20', '+0.81%', true], ['DOW', '50,935.33', '+0.22%', true]]));
     /* CNN 공포·탐욕 게이지 (서쪽 벽) — data.js 의 fearGreed 값을 그대로 읽는다 */
     var fg = (typeof TVS !== 'undefined' && TVS.fearGreed) ? TVS.fearGreed() : {
       score: 50, shown: 50, label: 'Neutral', ratingKo: '중립', previousClose: null,
@@ -3315,7 +3314,7 @@ var TVE = window.TVE || {};
     wallBoardX(2.6, 7.2, 0.06, 3.5, 5.5, 'SECTOR · 3D',
       [['의료·정밀', '+5.81%', '+92%', true], ['전기·전자', '+4.22%', '+68%', true], ['음식료', '-1.72%', '-28%', false]]);
     wallBoardX(21.2, 24.6, 0.06, 3.5, 5.5, 'REAL ASSETS',
-      [['문래자이', '19.5억', '0.0%', true], ['산본주공11', '6.57억', '+1.6%', true], ['여의도 시범', '30.2억', '+0.3%', true]]);
+      [['문래자이', '19.5억', '0.0%', true], ['샛별한양4-3', '6.3억', '+8.6%', true], ['여의도 시범', '30.2억', '+0.3%', true]]);
     /* right wall x = 34 : 낮은 글래스 파라펫만 */
     var rp0 = P(FLOOR.w, 0, 0), rp1 = P(FLOOR.w, FLOOR.d, 0), rp2 = P(FLOOR.w, FLOOR.d, 1.05), rp3 = P(FLOOR.w, 0, 1.05);
     poly([rp0, rp1, rp2, rp3], 'rgba(120,180,215,.08)');
@@ -5205,7 +5204,7 @@ var TVE = window.TVE || {};
     h += planChips(id, plan);
     h += '<div class="statusLine ' + cls + '" data-plan-status>' + txt +
       (ap.memo ? ' <span class="m">· “' + esc(ap.memo) + '”</span>' : '') + '</div>';
-    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 금정 1순위 유지, 주말 임장' }[id] || '대표 지시·메모 (선택)';
+    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 범계 1순위 유지, 주말 임장' }[id] || '대표 지시·메모 (선택)';
     h += '<textarea class="memoIn" id="apMemo" placeholder="' + ph + '"></textarea>';
     h += '<div class="apprBar">' +
       '<button class="btn green" style="flex:1" data-ap="approved" data-approve-main' + (plan ? '' : ' disabled') + '>' +
@@ -5402,7 +5401,7 @@ var TVE = window.TVE || {};
       '<div class="placeHero"><div class="em">🏢</div><div class="tx">' +
       '<div class="k">REAL ESTATE DESK · CHAIR + 2 SPECIALISTS</div>' +
       '<div class="a">부동산 본부 <em>시세 → 실질손익 → 타이밍 → 매도/보유</em></div>' +
-      '<div class="b">강민석 의장 · 윤하늘 · 오세라 — 서울·경기 6개 지역 13개 단지를 4단계로 평가해 의장이 대표님께 보고합니다.</div>' +
+      '<div class="b">강민석 의장 · 윤하늘 · 오세라 — 서울·경기 6개 지역 12개 단지를 4단계로 평가해 의장이 대표님께 보고합니다.</div>' +
       '</div></div>' +
       '<div class="miniH">🗺️ 지역 선택<span class="sp"></span><span class="x">' + esc((RE_REGIONS.filter(function (r) { return r.id === re.region; })[0] || RE_REGIONS[0]).note) + '</span></div>' +
       '<div class="regionChips">' + RE_REGIONS.map(function (r) {
@@ -5430,7 +5429,7 @@ var TVE = window.TVE || {};
     return list.map(function (c) {
       var on = pick && pick.id === c.id;
       return '<button class="cxRow' + (on ? ' on' : '') + '" data-cx="' + c.id + '">' +
-        '<div class="rg">' + (c.region === 'seoul' ? '서울' : c.region === 'gwangmyeong' ? '광명' : c.region === 'gwacheon' ? '과천' : c.region === 'bundang' ? '분당' : c.region === 'anyang' ? '안양' : '수원') + '</div>' +
+        '<div class="rg">' + (c.region === 'seoul' ? '서울' : c.region === 'gwangmyeong' ? '광명' : c.region === 'gwacheon' ? '과천' : c.region === 'bundang' ? '분당' : c.region === 'anyang' ? '동안구' : '광교·화서') + '</div>' +
         '<div class="tx"><div class="n">' + c.name + ' <span class="grade ' + (c.timing.grade[0] === 'A' ? 'gA' : c.timing.grade[0] === 'B' ? 'gB' : 'gC') + '">' + c.timing.grade + '</span></div>' +
         '<div class="s">' + c.dong + ' · ' + c.area + ' · ' + c.vol + '</div></div>' +
         '<div class="p"><div class="v">' + c.price + '억</div><div class="c ' + (c.chg[0] === '-' ? 'down' : 'up') + '">' + c.chg + '</div></div></button>';
@@ -5568,7 +5567,7 @@ var TVE = window.TVE || {};
           pickHtml + memoHtml + acts + '</div>';
       }).join('') +
       '<div class="miniH">✍️ 오늘의 지시<span class="sp"></span><span class="x">세 본부에 전달</span></div>' +
-      '<textarea class="memoIn" id="ceoMemo" style="height:70px" placeholder="예: 이번 주는 배당 C안 중심으로, 부동산은 금정만 보자."></textarea>' +
+      '<textarea class="memoIn" id="ceoMemo" style="height:70px" placeholder="예: 이번 주는 배당 C안 중심으로, 부동산은 안양 동안구만 보자."></textarea>' +
       '<div class="apprBar"><button class="btn amber" id="ceoMemoSend" style="flex:1">📣 지시 전달</button></div>' +
       (S.ceoMemo && S.ceoMemo.length ? '<div style="margin-top:10px">' + S.ceoMemo.slice(-3).reverse().map(function (m) {
         return '<div class="histRow"><span class="d">' + m.date.slice(5) + '</span><span class="t">' + esc(m.text) + '</span></div>';
