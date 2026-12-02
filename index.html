@@ -524,6 +524,7 @@ input,textarea,select{font-family:inherit;color:inherit}
 .tvCard .sc{display:flex;align-items:baseline;gap:5px;margin-top:2px}
 .tvCard .sc b{font-size:20px;font-weight:900;color:var(--green);line-height:1}
 .tvCard .sc span{font-size:9px;font-weight:900;color:#4E6B54}
+.tvCard.v3 .sc b{color:#5A6B62}.tvCard.v4 .sc b{color:#A06A22}.tvCard.v5 .sc b{color:var(--cherry)}
 .tvCard .gp{font-size:9.2px;color:var(--ink2);line-height:1.35;margin-top:2px}
 .tvCard .by{font-size:9px;color:var(--muted);line-height:1.35}
 .valCard{background:linear-gradient(140deg,#F3F8F3,#FFFFFF);border:1px solid rgba(47,107,74,.20);border-radius:16px;padding:12px;margin-top:8px}
@@ -5312,6 +5313,7 @@ var TVE = window.TVE || {};
     shSub.style.display = o.sub ? 'block' : 'none';
     shBody.className = 'sh-body' + (o.bodyClass ? ' ' + o.bodyClass : '');
     shBody.innerHTML = o.body || '';
+    shBody.scrollTop = 0;
     if (window.TVV) TVV.attach(shBody);   /* 모든 지시·메모 입력창에 🎤 부착 */
     if (o.foot) { shFoot.style.display = 'flex'; shFoot.innerHTML = o.foot; }
     else { shFoot.style.display = 'none'; shFoot.innerHTML = ''; }
@@ -5769,8 +5771,8 @@ var TVE = window.TVE || {};
       approvalBlock('re', ap);
 
     show({
-      view: 're', cls: 'wide', kicker: 'REAL ESTATE DESK · 4-STEP EVALUATION',
-      title: '🏢 부동산 본부 · 시세·손익 대시보드',
+      view: 're', cls: 'wide', kicker: 'REAL ESTATE DESK · VALUATION + 4-STEP',
+      title: '🏢 부동산 본부 · 저평가·시세·손익 대시보드',
       sub: TVS.dateLabel() + ' · 국토부 실거래(계약 2026.09~11) 기준 · 의장 보고 → 대표 결재',
       body: body,
       foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함</button>' +
@@ -5894,7 +5896,8 @@ var TVE = window.TVE || {};
      ============================================================ */
   function fxNum(v) { return money(Math.round(v * 10) / 10) + '원'; }
   function fxCardHtml(f) {
-    var lo = Math.min(f.avg10, f.avg5) * 0.99, hi = f.high52 * 1.01;
+    var lo = Math.min(f.value, f.avg10, f.avg5, f.low52) * 0.995;
+    var hi = Math.max(f.value, f.avg10, f.avg5, f.high52) * 1.005;
     var pNow = pctIn(f.value, lo, hi), pA10 = pctIn(f.avg10, lo, hi), pA5 = pctIn(f.avg5, lo, hi);
     var tone = f.tone === 'good' ? 'v2' : 'v4';
     return '<div class="fxCard ' + tone + '">' +
@@ -6239,7 +6242,7 @@ var TVE = window.TVE || {};
         document.head.appendChild(st);
       }
       var panel = qp.get('panel');
-      if (panel && (panel === 'stock' || panel === 'etf' || panel === 're' || panel === 'ceo' || panel === 'atrium')) {
+      if (panel && (panel === 'stock' || panel === 'etf' || panel === 're' || panel === 'bond' || panel === 'ceo' || panel === 'atrium')) {
         setTimeout(function () {
           openRoom(panel);
           if (qp.get('sec') === 'report') {
