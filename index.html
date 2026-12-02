@@ -311,6 +311,17 @@ input,textarea,select{font-family:inherit;color:inherit}
 .idx .c{font-size:10.5px;font-weight:900;margin-top:2px}
 .idx .c.up{color:#2C7A4F}.idx .c.down{color:var(--cherry)}
 .idx .n{font-size:8.8px;color:var(--muted);margin-top:3px;line-height:1.3}
+.fgCard{display:flex;gap:14px;align-items:center;margin-top:10px;background:#0B1118;border:1px solid #1E2A33;border-radius:14px;padding:12px 14px;color:#E6EEF5}
+.fgCard .s{font-family:var(--serif);font-size:34px;font-weight:900;line-height:1;letter-spacing:-.02em;flex:0 0 auto}
+.fgCard .m{flex:1;min-width:0}
+.fgCard .lb{font-size:12px;font-weight:900}
+.fgCard .lb span{font-size:8.6px;letter-spacing:.09em;opacity:.62;font-weight:800;margin-left:6px}
+.fgCard .sub{font-size:9.2px;color:#93A6B4;margin-top:4px;line-height:1.5}
+.fgGauge{position:relative;display:flex;height:9px;border-radius:99px;overflow:visible;margin-top:9px}
+.fgGauge i{display:block;height:100%}
+.fgGauge i:first-child{border-radius:99px 0 0 99px}
+.fgGauge i:last-of-type{border-radius:0 99px 99px 0}
+.fgGauge .pin{position:absolute;top:-3px;width:2px;height:15px;background:#FFFDF8;box-shadow:0 0 6px rgba(255,255,255,.75);transform:translateX(-1px)}
 .flowRow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
 .flowRow .nm{width:96px;flex:0 0 auto;font-size:10.5px;font-weight:900;color:var(--ink2)}
 .flowRow .tr{flex:1;height:9px;border-radius:99px;background:#EFF3EF;overflow:hidden}
@@ -944,6 +955,24 @@ var DESKS = [
   { id: 'etf', emoji: '💰', name: '고배당 ETF 본부', ids: ['efchair', 'eglobal', 'etax'] },
   { id: 're', emoji: '🏢', name: '부동산 본부', ids: ['rchair', 'ranalyst', 'rtax'] }
 ];
+
+/* ============================================================
+   😱 CNN 공포·탐욕 지수 (Fear & Greed Index) — 3D 벽면 전광판 · 주식 본부
+   매일 시세 업데이트 때 score·label·ratingKo·updatedAt·previousClose만
+   실제 CNN 값으로 갈아 끼우면 벽면과 화면에 그대로 반영됩니다.
+   ============================================================ */
+var fearGreed = {
+  score: 34.97,              /* 0~100 실수 그대로 저장 · 화면에는 반올림(35) */
+  label: 'Fear',             /* CNN 등급: Extreme Fear / Fear / Neutral / Greed / Extreme Greed */
+  ratingKo: '공포',           /* 한글 등급 */
+  previousClose: 29.09,
+  weekAgo: 10.96,
+  monthAgo: 26.32,
+  yearAgo: 22.09,
+  updatedAt: '2026-12-02 08:59 KST',   /* CNN 집계 시각 2026-12-01T23:59:49Z */
+  asOf: '2026-12-01 미국장 마감',
+  source: 'CNN Business Fear & Greed Index'
+};
 
 /* ============================================================
    📈 주식 본부 — 일별 시장 스냅샷 · 3인 토론 · 보고서
@@ -1855,6 +1884,45 @@ var TVS = (function () {
     return S.re;
   }
 
+  /* ---------------- CNN 공포·탐욕 지수 5단계 색·라벨 ---------------- */
+  var FG_BANDS = [
+    { max: 25, ko: '극단적 공포', en: 'Extreme Fear', color: '#FF5F5F', glow: 'rgba(255,95,95,.55)' },
+    { max: 45, ko: '공포', en: 'Fear', color: '#FFA33C', glow: 'rgba(255,163,60,.55)' },
+    { max: 55, ko: '중립', en: 'Neutral', color: '#F2C877', glow: 'rgba(242,200,119,.5)' },
+    { max: 75, ko: '탐욕', en: 'Greed', color: '#5BD98C', glow: 'rgba(91,217,140,.5)' },
+    { max: 101, ko: '극단적 탐욕', en: 'Extreme Greed', color: '#2FCF8B', glow: 'rgba(47,207,139,.6)' }
+  ];
+  function fgTone(score, fg) {
+    var s = Number(score); if (!isFinite(s)) s = 50;
+    s = Math.max(0, Math.min(100, s));
+    var b = FG_BANDS[FG_BANDS.length - 1];
+    for (var i = 0; i < FG_BANDS.length; i++) if (s < FG_BANDS[i].max) { b = FG_BANDS[i]; break; }
+    var same = fg && fg.score != null && Math.abs(Math.round(Number(fg.score)) - Math.round(s)) < 0.5;
+    return {
+      ko: same && fg.ratingKo ? fg.ratingKo : b.ko,
+      en: same && fg.label ? fg.label : b.en,
+      color: b.color, glow: b.glow
+    };
+  }
+  function fgData() {
+    var fg = (typeof fearGreed !== 'undefined' && fearGreed && typeof fearGreed === 'object') ? fearGreed : null;
+    var score = fg && fg.score != null ? Number(fg.score) : 50;
+    if (!isFinite(score)) score = 50;
+    score = Math.max(0, Math.min(100, score));
+    return {
+      score: score, shown: Math.round(score), tone: fgTone(score, fg),
+      label: fg && fg.label ? fg.label : 'Neutral',
+      ratingKo: fg && fg.ratingKo ? fg.ratingKo : '중립',
+      previousClose: fg && fg.previousClose != null ? Number(fg.previousClose) : null,
+      weekAgo: fg && fg.weekAgo != null ? Number(fg.weekAgo) : null,
+      monthAgo: fg && fg.monthAgo != null ? Number(fg.monthAgo) : null,
+      yearAgo: fg && fg.yearAgo != null ? Number(fg.yearAgo) : null,
+      updatedAt: fg && fg.updatedAt ? fg.updatedAt : '',
+      asOf: fg && fg.asOf ? fg.asOf : '',
+      source: fg && fg.source ? fg.source : 'CNN Business Fear & Greed Index'
+    };
+  }
+
   /* ---------------- briefing rows ---------------- */
   function briefing() {
     var m = marketDay();
@@ -1896,7 +1964,8 @@ var TVS = (function () {
     planList: planList, planOf: planOf, planInfo: planInfo, setDeskPlan: setDeskPlan,
     setPlan: setPlan, approvePlan: approvePlan, planById: planById,
     complexById: complexById, reList: reList, setRe: setRe,
-    briefing: briefing, money: money, ceoMemoAdd: ceoMemoAdd
+    briefing: briefing, money: money, ceoMemoAdd: ceoMemoAdd,
+    fgTone: fgTone, fearGreed: fgData
   };
 })();
 
@@ -3175,23 +3244,71 @@ var TVE = window.TVE || {};
       [['KOSPI', '5,307.91', '+0.44%', true], ['KOSDAQ', '730.76', '-0.13%', false], ['USD/KRW', '1,327.2', '+0.08%', true]]);
     wallBoardY(26.8, 32.6, 0.06, 3.5, 5.55, 'NASDAQ · S&P · DOW',
       [['NASDAQ', '24,800.05', '+1.31%', true], ['S&P500', '7,404.20', '+0.81%', true], ['DOW', '50,935.33', '+0.22%', true]]);
-    /* 공포·탐욕 게이지 (서쪽 벽) */
+    /* CNN 공포·탐욕 게이지 (서쪽 벽) — data.js 의 fearGreed 값을 그대로 읽는다 */
+    var fg = (typeof TVS !== 'undefined' && TVS.fearGreed) ? TVS.fearGreed() : {
+      score: 50, shown: 50, label: 'Neutral', ratingKo: '중립', previousClose: null,
+      updatedAt: '', tone: { color: '#F2C877', glow: 'rgba(242,200,119,.5)', ko: '중립', en: 'Neutral' }
+    };
+    var fgTone = fg.tone || { color: '#F2C877', glow: 'rgba(242,200,119,.5)', ko: '중립', en: 'Neutral' };
     planeXx(0.02, 9.6, 12.0, 3.3, 4.7, function (w, h) {
       ctx.fillStyle = 'rgba(8,12,18,.95)'; ctx.fillRect(0, 0, w, h);
       ctx.strokeStyle = 'rgba(200,162,74,.5)'; ctx.lineWidth = 0.02; ctx.strokeRect(0, 0, w, h);
-      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-      ctx.fillStyle = 'rgba(242,200,119,.9)';
-      ctx.font = '900 ' + (h * 0.24).toFixed(3) + 'px ' + FONT;
-      ctx.fillText('FEAR & GREED', w * 0.06, h * 0.14);
-      ctx.fillStyle = 'rgba(47,207,139,.8)';
-      ctx.font = '900 ' + (h * 0.4).toFixed(3) + 'px ' + FONT;
-      ctx.fillText('72', w * 0.78, h * 0.24);
-      ctx.fillStyle = 'rgba(255,95,95,.7)';
-      ctx.fillRect(w * 0.06, h * 0.72, w * 0.28, h * 0.1);
-      ctx.fillStyle = 'rgba(242,200,119,.9)';
-      ctx.fillRect(w * 0.34, h * 0.72, w * 0.34, h * 0.1);
-      ctx.fillStyle = 'rgba(47,207,139,.85)';
-      ctx.fillRect(w * 0.68, h * 0.72, w * 0.26, h * 0.1);
+
+      /* 제목 */
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(242,200,119,.92)';
+      ctx.font = '900 ' + (h * 0.115).toFixed(3) + 'px ' + FONT;
+      ctx.fillText('CNN  FEAR & GREED', w * 0.05, h * 0.87);
+
+      /* 점수 (0~100) */
+      ctx.fillStyle = fgTone.color;
+      ctx.font = '900 ' + (h * 0.34).toFixed(3) + 'px ' + FONT;
+      ctx.fillText(String(fg.shown), w * 0.05, h * 0.60);
+      var numW = ctx.measureText(String(fg.shown)).width;
+
+      /* 등급 — 한글 + CNN 원문 */
+      var lx = w * 0.05 + numW + w * 0.035;
+      ctx.fillStyle = fgTone.color;
+      ctx.font = '900 ' + (h * 0.145).toFixed(3) + 'px ' + FONT;
+      ctx.fillText(fg.ratingKo || fgTone.ko, lx, h * 0.645);
+      ctx.fillStyle = 'rgba(226,238,246,.72)';
+      ctx.font = '800 ' + (h * 0.088).toFixed(3) + 'px ' + FONT;
+      ctx.fillText(String(fg.label || fgTone.en).toUpperCase(), lx, h * 0.455);
+
+      /* 전일 대비 */
+      if (fg.previousClose != null && isFinite(fg.previousClose)) {
+        var dl = fg.score - fg.previousClose;
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(226,238,246,.62)';
+        ctx.font = '800 ' + (h * 0.085).toFixed(3) + 'px ' + FONT;
+        ctx.fillText('전일 ' + Math.round(fg.previousClose) + ' · ' + (dl >= 0 ? '+' : '−') + Math.abs(dl).toFixed(1), w * 0.95, h * 0.30);
+        ctx.textAlign = 'left';
+      }
+
+      /* 5단계 게이지 바 + 현재 위치 마커 */
+      var bx = w * 0.05, bw = w * 0.9, by = h * 0.155, th = h * 0.075;
+      var segs = [
+        [25, 'rgba(255,95,95,.85)'], [20, 'rgba(255,163,60,.85)'], [10, 'rgba(242,200,119,.85)'],
+        [20, 'rgba(91,217,140,.8)'], [25, 'rgba(47,207,139,.9)']
+      ];
+      var sx = bx;
+      for (var si = 0; si < segs.length; si++) {
+        var sw = bw * segs[si][0] / 100;
+        ctx.fillStyle = segs[si][1];
+        ctx.fillRect(sx, by - th / 2, sw - 0.008, th);
+        sx += sw;
+      }
+      var mx = bx + bw * fg.score / 100;
+      ctx.fillStyle = '#FFFDF8';
+      ctx.fillRect(mx - 0.012, by - th * 0.85, 0.024, th * 1.7);
+      ctx.beginPath();
+      ctx.moveTo(mx - 0.05, by + th * 0.95); ctx.lineTo(mx + 0.05, by + th * 0.95); ctx.lineTo(mx, by + th * 0.5);
+      ctx.closePath(); ctx.fill();
+
+      /* 기준 시각 */
+      ctx.fillStyle = 'rgba(226,238,246,.45)';
+      ctx.font = '700 ' + (h * 0.058).toFixed(3) + 'px ' + FONT;
+      ctx.fillText((fg.updatedAt || '') + ' · CNN BUSINESS', w * 0.05, h * 0.055);
     });
 
     /* 서측 지수 보드 — 자금 흐름 / 실물자산 */
@@ -4975,6 +5092,24 @@ var TVE = window.TVE || {};
         return '<div class="idx"><div class="k">' + x.k + '</div><div class="v">' + x.v + '</div>' +
           '<div class="c ' + (x.up ? 'up' : 'down') + '">' + x.chg + '</div><div class="n">' + esc(x.note) + '</div></div>';
       }).join('') + '</div>' +
+      (function () {
+        var fg = TVS.fearGreed();
+        var segs = [[25, '#FF5F5F'], [20, '#FFA33C'], [10, '#F2C877'], [20, '#5BD98C'], [25, '#2FCF8B']];
+        return '<div class="miniH">😱 CNN 공포·탐욕 지수<span class="sp"></span><span class="x">' + esc(fg.updatedAt || fg.source) + '</span></div>' +
+          '<div class="fgCard">' +
+          '<div class="s" style="color:' + fg.tone.color + '">' + fg.shown + '</div>' +
+          '<div class="m">' +
+          '<div class="lb" style="color:' + fg.tone.color + '">' + esc(fg.ratingKo) +
+          '<span>' + esc(String(fg.label).toUpperCase()) + '</span></div>' +
+          '<div class="sub">전일 ' + (fg.previousClose == null ? '—' : Math.round(fg.previousClose)) +
+          ' · 1주 전 ' + (fg.weekAgo == null ? '—' : Math.round(fg.weekAgo)) +
+          ' · 1개월 전 ' + (fg.monthAgo == null ? '—' : Math.round(fg.monthAgo)) +
+          ' · ' + esc(fg.asOf || '') + '</div>' +
+          '<div class="fgGauge">' + segs.map(function (s) {
+            return '<i style="flex:0 0 ' + s[0] + '%;background:' + s[1] + '"></i>';
+          }).join('') + '<span class="pin" style="left:' + fg.score + '%"></span></div>' +
+          '</div></div>';
+      })() +
       '<div class="miniH">📐 업종별 등락<span class="sp"></span><span class="x">12/2 11:03 업종 지수</span></div>' +
       md.flows.map(function (f) {
         return '<div class="flowRow"><div class="nm">' + f.s + '</div><div class="tr"><div class="fl' + (f.up ? '' : ' down') + '" style="width:' + f.pct + '%"></div></div>' +
