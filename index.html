@@ -3257,23 +3257,23 @@ var TVE = window.TVE || {};
       /* 제목 */
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillStyle = 'rgba(242,200,119,.92)';
-      ctx.font = '900 ' + (h * 0.115).toFixed(3) + 'px ' + FONT;
-      ctx.fillText('CNN  FEAR & GREED', w * 0.05, h * 0.87);
+      ctx.font = '900 ' + (h * 0.105).toFixed(3) + 'px ' + FONT;
+      ctx.fillText('CNN  FEAR & GREED', w * 0.05, h * 0.13);
 
       /* 점수 (0~100) */
       ctx.fillStyle = fgTone.color;
       ctx.font = '900 ' + (h * 0.34).toFixed(3) + 'px ' + FONT;
-      ctx.fillText(String(fg.shown), w * 0.05, h * 0.60);
+      ctx.fillText(String(fg.shown), w * 0.05, h * 0.44);
       var numW = ctx.measureText(String(fg.shown)).width;
 
       /* 등급 — 한글 + CNN 원문 */
       var lx = w * 0.05 + numW + w * 0.035;
       ctx.fillStyle = fgTone.color;
       ctx.font = '900 ' + (h * 0.145).toFixed(3) + 'px ' + FONT;
-      ctx.fillText(fg.ratingKo || fgTone.ko, lx, h * 0.645);
+      ctx.fillText(fg.ratingKo || fgTone.ko, lx, h * 0.375);
       ctx.fillStyle = 'rgba(226,238,246,.72)';
       ctx.font = '800 ' + (h * 0.088).toFixed(3) + 'px ' + FONT;
-      ctx.fillText(String(fg.label || fgTone.en).toUpperCase(), lx, h * 0.455);
+      ctx.fillText(String(fg.label || fgTone.en).toUpperCase(), lx, h * 0.545);
 
       /* 전일 대비 */
       if (fg.previousClose != null && isFinite(fg.previousClose)) {
@@ -3281,12 +3281,12 @@ var TVE = window.TVE || {};
         ctx.textAlign = 'right';
         ctx.fillStyle = 'rgba(226,238,246,.62)';
         ctx.font = '800 ' + (h * 0.085).toFixed(3) + 'px ' + FONT;
-        ctx.fillText('전일 ' + Math.round(fg.previousClose) + ' · ' + (dl >= 0 ? '+' : '−') + Math.abs(dl).toFixed(1), w * 0.95, h * 0.30);
+        ctx.fillText('전일 ' + Math.round(fg.previousClose) + ' · ' + (dl >= 0 ? '+' : '−') + Math.abs(dl).toFixed(1), w * 0.95, h * 0.70);
         ctx.textAlign = 'left';
       }
 
       /* 5단계 게이지 바 + 현재 위치 마커 */
-      var bx = w * 0.05, bw = w * 0.9, by = h * 0.155, th = h * 0.075;
+      var bx = w * 0.05, bw = w * 0.9, by = h * 0.845, th = h * 0.075;
       var segs = [
         [25, 'rgba(255,95,95,.85)'], [20, 'rgba(255,163,60,.85)'], [10, 'rgba(242,200,119,.85)'],
         [20, 'rgba(91,217,140,.8)'], [25, 'rgba(47,207,139,.9)']
@@ -3302,13 +3302,13 @@ var TVE = window.TVE || {};
       ctx.fillStyle = '#FFFDF8';
       ctx.fillRect(mx - 0.012, by - th * 0.85, 0.024, th * 1.7);
       ctx.beginPath();
-      ctx.moveTo(mx - 0.05, by + th * 0.95); ctx.lineTo(mx + 0.05, by + th * 0.95); ctx.lineTo(mx, by + th * 0.5);
+      ctx.moveTo(mx - 0.05, by - th * 1.2); ctx.lineTo(mx + 0.05, by - th * 1.2); ctx.lineTo(mx, by - th * 0.6);
       ctx.closePath(); ctx.fill();
 
       /* 기준 시각 */
       ctx.fillStyle = 'rgba(226,238,246,.45)';
       ctx.font = '700 ' + (h * 0.058).toFixed(3) + 'px ' + FONT;
-      ctx.fillText((fg.updatedAt || '') + ' · CNN BUSINESS', w * 0.05, h * 0.055);
+      ctx.fillText((fg.updatedAt || '') + ' · CNN BUSINESS', w * 0.05, h * 0.945);
     });
 
     /* 서측 지수 보드 — 자금 흐름 / 실물자산 */
