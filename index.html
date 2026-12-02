@@ -444,6 +444,20 @@ input,textarea,select{font-family:inherit;color:inherit}
 .rchip{font-size:10.6px;font-weight:800;padding:7px 11px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
 .rchip.on{background:linear-gradient(180deg,#326F4E,#2A5C41);border-color:#2A5C41;color:#F2FFF7;box-shadow:0 4px 12px rgba(42,92,65,.22)}
 .rchip:hover{border-color:rgba(47,107,74,.45)}
+/* A·B·C안 선택 */
+.planChips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+@media (max-width:520px){.planChips{grid-template-columns:1fr}}
+.pchip{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px;border-radius:12px;
+  border:1.5px solid var(--line);background:#fff;text-align:left;transition:border-color .15s,background .15s}
+.pchip:hover{border-color:rgba(47,107,74,.45)}
+.pchip .id{font-size:9.6px;font-weight:900;color:#7C8B85;letter-spacing:.04em}
+.pchip .nm{font-size:11.4px;font-weight:900;color:var(--ink)}
+.pchip .rec{position:absolute;top:6px;right:7px;font-size:8.6px;font-weight:900;color:#8A5A1C;background:#FCEBD2;border-radius:99px;padding:2px 6px}
+.pchip.on{border-color:#2A5C41;background:linear-gradient(160deg,#F0F9F2,#FDFEFA);box-shadow:0 4px 12px rgba(42,92,65,.16)}
+.pchip.on .id{color:#2C6A47}
+.planWho{margin-top:7px;font-size:10.4px;line-height:1.5;color:#5B6B63}
+.planMini .planChips{margin-top:8px}
+.planMini .planWho{display:none}
 .cxList{display:flex;flex-direction:column;gap:7px;margin-top:10px}
 .cxRow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 11px;text-align:left}
 .cxRow:hover{border-color:rgba(47,107,74,.35)}
@@ -1598,6 +1612,29 @@ var GUIDE_NUDGES = [
   '세 데스크 숫자가 서로 맞는지 제가 마지막으로 확인했습니다.'
 ];
 
+/* ============================================================
+   🗂️ 본부별 A·B·C안 (대표가 직접 선택해 결재)
+   주식 = 3인 의견 / ETF = 3개 포트폴리오 / 부동산 = 3개 행동안
+   ============================================================ */
+var DESK_PLANS = {
+  stock: [
+    { id: 'A', name: '비중 유지', who: '캐시 우드', emoji: '🚀', rec: false,
+      line: 'AI 반도체·기판 비중 유지 · 외국인 수급 추종, 신규는 3거래일 분할' },
+    { id: 'B', name: '중립 · 관망', who: '워렌 버핏', emoji: '🎩', rec: false,
+      line: '신규 매수 없음 · 보유분만 유지, 가격이 아니라 사업가치로 판단' },
+    { id: 'C', name: '추격 금지 · 방어', who: '찰리 멍거', emoji: '🧐', rec: false,
+      line: '현금 20% 확보 · 손절선 -8% 준수, 장중 고점 추격 금지' }
+  ],
+  re: [
+    { id: 'A', name: '금정 1순위', who: '강민석 의장', emoji: '🏙️', rec: true,
+      line: '금정 산본주공11 6.57억 — 6억대에서 GTX-C·21평을 함께 갖는 1순위' },
+    { id: 'B', name: '문래자이 알림', who: '윤하늘', emoji: '📊', rec: false,
+      line: '문래자이 19.5억 — 19억 이하 실거래 시 재검토, 지금은 알림만' },
+    { id: 'C', name: '전 단지 관망', who: '오세라', emoji: '🧮', rec: false,
+      line: '이자·세금 빼면 남는 게 적음 — 현금 보유하고 3개월 뒤 재평가' }
+  ]
+};
+
 /* ---------- 실시간 시세 티커 (전광판) · 2026-12-02 12:14 기준 ---------- */
 var TICKER = [
   { sym: 'KOSPI', last: '5,307.91', chg: '+0.44%', up: true },
@@ -1634,12 +1671,13 @@ var TVS = (function () {
     return {
       v: 1,
       approvals: {
-        stock: { date: null, status: 'pending', memo: '' },
-        etf: { date: null, status: 'pending', memo: '' },
-        re: { date: null, status: 'pending', memo: '' }
+        stock: { date: null, status: 'pending', memo: '', plan: null },
+        etf: { date: null, status: 'pending', memo: '', plan: null },
+        re: { date: null, status: 'pending', memo: '', plan: null }
       },
       history: [],
       etf: { tier: 'mid', principal: 30000, target: 150, plan: null, planApproved: null },
+      plans: { stock: null, etf: null, re: null },
       re: { region: 'all', pick: null },
       stock: { memo: '' },
       ceoMemo: [],
@@ -1656,6 +1694,7 @@ var TVS = (function () {
   } catch (e) { S = seed(); }
   if (!S || !S.approvals) S = seed();
   if (!S.etf) S.etf = seed().etf;
+  if (!S.plans) S.plans = { stock: null, etf: (S.etf && S.etf.plan) || null, re: null };
   if (!S.re) S.re = seed().re;
   if (!S.history) S.history = [];
 
@@ -1687,15 +1726,53 @@ var TVS = (function () {
   function approvalOf(id) {
     var a = S.approvals[id];
     var t = dstr(today());
-    if (!a || a.date !== t) return { id: id, status: 'pending', memo: '', date: t, meta: DESK_META[id] };
-    return { id: id, status: a.status, memo: a.memo || '', date: a.date, meta: DESK_META[id] };
+    if (!a || a.date !== t) return { id: id, status: 'pending', memo: '', plan: planOf(id), date: t, meta: DESK_META[id] };
+    return { id: id, status: a.status, memo: a.memo || '', plan: a.plan || planOf(id), date: a.date, meta: DESK_META[id] };
   }
-  function setApproval(id, status, memo) {
-    S.approvals[id] = { date: dstr(today()), status: status, memo: memo || '' };
-    S.history.push({ date: dstr(today()), desk: id, status: status, memo: memo || '' });
+  function setApproval(id, status, memo, plan) {
+    var keep = S.approvals[id] && S.approvals[id].date === dstr(today());
+    var usePlan = (plan !== undefined && plan !== null) ? plan : (keep ? S.approvals[id].plan : null);
+    if (!usePlan) usePlan = planOf(id);
+    S.approvals[id] = { date: dstr(today()), status: status, memo: memo || '', plan: usePlan || null };
+    S.history.push({ date: dstr(today()), desk: id, status: status, memo: memo || '', plan: usePlan || null });
     S.history = S.history.slice(-60);
+    if (id === 'etf' && status === 'approved' && usePlan) S.etf.planApproved = { id: usePlan, date: dstr(today()) };
     save();
     return approvalOf(id);
+  }
+
+  /* ---------------- A/B/C안 선택 (본부별) ---------------- */
+  function planList(desk) {
+    if (desk === 'etf') {
+      return ETF_PROPOSALS.map(function (p) {
+        return { id: p.id, name: p.short, who: '한도윤 의장', emoji: p.emoji, net: p.net, rec: p.id === 'C' };
+      });
+    }
+    return (typeof DESK_PLANS !== 'undefined' ? DESK_PLANS[desk] : null) || [];
+  }
+  function planOf(desk) {
+    if (S.plans && S.plans[desk]) return S.plans[desk];
+    if (desk === 'etf' && S.etf && S.etf.plan) return S.etf.plan;
+    var a = S.approvals && S.approvals[desk];
+    if (a && a.date === dstr(today()) && a.plan) return a.plan;
+    return null;
+  }
+  function planInfo(desk, id) {
+    var l = planList(desk);
+    for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
+    return null;
+  }
+  function setDeskPlan(desk, id) {
+    if (!S.plans) S.plans = { stock: null, etf: null, re: null };
+    S.plans[desk] = id;
+    if (desk === 'etf') { S.etf.plan = id; }
+    if (!S.approvals[desk] || S.approvals[desk].date !== dstr(today())) {
+      S.approvals[desk] = { date: dstr(today()), status: 'pending', memo: '', plan: id };
+    } else {
+      S.approvals[desk].plan = id;
+    }
+    save();
+    return id;
   }
   function pendingCount() {
     var n = 0;
@@ -1748,13 +1825,11 @@ var TVS = (function () {
     etfState(); save();
     return S.etf;
   }
-  function setPlan(id) { S.etf.plan = id; save(); }
+  function setPlan(id) { setDeskPlan('etf', id); }
   function approvePlan() {
-    if (!S.etf.plan) return null;
-    S.etf.planApproved = { id: S.etf.plan, date: dstr(today()) };
-    S.approvals.etf = { date: dstr(today()), status: 'approved', memo: '제안 ' + S.etf.plan + '안 승인' };
-    S.history.push({ date: dstr(today()), desk: 'etf', status: 'approved', memo: '제안 ' + S.etf.plan + '안 승인' });
-    save();
+    var id = planOf('etf');
+    if (!id) return null;
+    setApproval('etf', 'approved', '제안 ' + id + '안 승인', id);
     return S.etf.planApproved;
   }
   function planById(id) {
@@ -1789,8 +1864,8 @@ var TVS = (function () {
         sub: m.indices[0].k + ' ' + m.indices[0].chg + ' · ' + m.tag,
         note: m.indices[0].chg, up: m.indices[0].up, approval: ap },
       { id: 'etf', emoji: '💰', name: '고배당 ETF 본부',
-        headline: '의장 제안 ' + (S.etf.plan ? S.etf.plan + '안 검토 중' : 'A·B·C안 도착') + ' · 세후 월 ' + etfSim().netMonthly + '만 원',
-        sub: '투자금 ' + money(S.etf.principal) + '만 · 목표 월 ' + S.etf.target + '만',
+        headline: '의장 제안 ' + (planOf('etf') ? planOf('etf') + '안 검토 중' : 'A·B·C안 도착') + ' · 세후 월 ' + etfSim().netMonthly + '만 원',
+        sub: '투자금 ' + money(S.etf.principal) + '만 · 목표 월 ' + S.etf.target + '만' + (planOf('etf') ? ' · 선택 ' + planOf('etf') + '안' : ''),
         approval: ep },
       { id: 're', emoji: '🏢', name: '부동산 본부',
         headline: '금정 산본주공11 6.57억 1순위 · 문래자이 19.5억 알림 유지',
@@ -1816,6 +1891,7 @@ var TVS = (function () {
     approvalOf: approvalOf, setApproval: setApproval, pendingCount: pendingCount, approvedCount: approvedCount,
     statusKo: statusKo, DESK_META: DESK_META,
     etfState: etfState, etfSim: etfSim, setETF: setETF, tierById: tierById,
+    planList: planList, planOf: planOf, planInfo: planInfo, setDeskPlan: setDeskPlan,
     setPlan: setPlan, approvePlan: approvePlan, planById: planById,
     complexById: complexById, reList: reList, setRe: setRe,
     briefing: briefing, money: money, ceoMemoAdd: ceoMemoAdd
@@ -4942,29 +5018,77 @@ var TVE = window.TVE || {};
     });
   }
 
+  function planChips(desk, cur) {
+    var l = TVS.planList(desk);
+    var info = cur ? TVS.planInfo(desk, cur) : null;
+    return '<div class="planChips">' + l.map(function (p) {
+      return '<button class="pchip' + (cur === p.id ? ' on' : '') + '" data-pick="' + p.id + '">' +
+        (p.rec ? '<span class="rec">의장 추천</span>' : '') +
+        '<span class="id">' + p.id + '안</span><span class="nm">' + esc(p.name) + '</span></button>';
+    }).join('') + '</div>' +
+      '<div class="planWho" data-plan-who>' + esc(info ? (info.who + ' · ' + info.line) : '아래 A·B·C안 중 하나를 선택해 주세요') + '</div>';
+  }
+  function bindPlanChips(desk, afterPick, root) {
+    var box = root || shBody;
+    box.querySelectorAll('[data-pick]').forEach(function (el) {
+      el.onclick = function () {
+        TVS.setDeskPlan(desk, el.getAttribute('data-pick'));
+        if (afterPick) afterPick(); else refreshPlanUI(desk);
+      };
+    });
+  }
+  function refreshPlanUI(desk) {
+    var plan = TVS.planOf(desk);
+    var info = plan ? TVS.planInfo(desk, plan) : null;
+    shBody.querySelectorAll('[data-pick]').forEach(function (x) {
+      x.classList.toggle('on', x.getAttribute('data-pick') === plan);
+    });
+    shBody.querySelectorAll('[data-plan-who]').forEach(function (w) {
+      w.textContent = info ? (info.who + ' · ' + info.line) : '아래 A·B·C안 중 하나를 선택해 주세요';
+    });
+    shBody.querySelectorAll('[data-plan-status]').forEach(function (st) {
+      if (plan) { st.className = 'statusLine pend'; st.innerHTML = '⏳ 제안 ' + plan + '안 결재 대기 — 아래 버튼으로 승인'; }
+    });
+    shBody.querySelectorAll('[data-approve-main]').forEach(function (b) {
+      b.disabled = !plan; b.innerHTML = plan ? '💼 ' + plan + '안 대표 승인' : '안을 먼저 선택해 주세요';
+    });
+    renderSide();
+  }
   function approvalBlock(id, ap) {
     var label = TVS.DESK_META[id].short;
+    var plan = ap.plan || TVS.planOf(id);
+    var info = plan ? TVS.planInfo(id, plan) : null;
+    var cls = ap.status === 'approved' ? 'appr' : ap.status === 'hold' ? 'hold' : ap.status === 'revise' ? 'rev' : 'pend';
+    var txt;
+    if (ap.status === 'approved') txt = '✅ 승인 완료' + (info ? ' · ' + plan + '안 · ' + info.name : '');
+    else if (ap.status === 'hold') txt = '⏸ 보류' + (info ? ' · ' + plan + '안' : '');
+    else if (ap.status === 'revise') txt = '✏️ 수정 요청' + (info ? ' · ' + plan + '안' : '');
+    else txt = plan ? '⏳ 제안 ' + plan + '안 결재 대기 — 아래 버튼으로 승인' : '👆 A·B·C안 중 하나를 선택해 주세요';
     var h = '<div class="miniH">🗂️ 대표 결재<span class="sp"></span><span class="x">' + esc(label) + '</span></div>';
-    h += '<div class="statusLine ' + (ap.status === 'approved' ? 'appr' : ap.status === 'hold' ? 'hold' : ap.status === 'revise' ? 'rev' : 'pend') + '">' +
-      (ap.status === 'approved' ? '✅ 승인 완료' : ap.status === 'hold' ? '⏸ 보류' : ap.status === 'revise' ? '✏️ 수정 요청' : '⏳ 결재 대기') +
+    h += planChips(id, plan);
+    h += '<div class="statusLine ' + cls + '" data-plan-status>' + txt +
       (ap.memo ? ' <span class="m">· “' + esc(ap.memo) + '”</span>' : '') + '</div>';
     var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 금정 1순위 유지, 주말 임장' }[id] || '대표 지시·메모 (선택)';
     h += '<textarea class="memoIn" id="apMemo" placeholder="' + ph + '"></textarea>';
     h += '<div class="apprBar">' +
-      '<button class="btn green" style="flex:1" data-ap="approved">✅ 승인</button>' +
+      '<button class="btn green" style="flex:1" data-ap="approved" data-approve-main' + (plan ? '' : ' disabled') + '>' +
+      (plan ? '💼 ' + plan + '안 대표 승인' : '안을 먼저 선택해 주세요') + '</button>' +
       '<button class="btn ghost" data-ap="hold">⏸ 보류</button>' +
       '<button class="btn ghost" data-ap="revise">✏️ 수정 요청</button></div>';
     return h;
   }
   function bindApproval(id) {
+    bindPlanChips(id);
     shBody.querySelectorAll('[data-ap]').forEach(function (el) {
       el.onclick = function () {
         var st = el.getAttribute('data-ap');
         var memo = ($('apMemo') && $('apMemo').value || '').trim();
-        TVS.setApproval(id, st, memo);
+        var plan = TVS.planOf(id);
+        if (st === 'approved' && !plan) { toast('A·B·C안 중 하나를 먼저 선택해 주세요', '🗂️'); return; }
+        TVS.setApproval(id, st, memo, plan);
         renderSide();
         sfx(st === 'approved' ? 'ok' : 'no');
-        toast(TVS.DESK_META[id].name + ' 보고를 <b>' + TVS.statusKo(st) + '</b> 처리했습니다', st === 'approved' ? '✅' : '🗂️');
+        toast(TVS.DESK_META[id].name + ' 보고' + (plan ? ' <b>' + plan + '안</b>' : '') + '을 <b>' + TVS.statusKo(st) + '</b> 처리했습니다', st === 'approved' ? '✅' : '🗂️');
         if (id === 'stock') openStock();
         else if (id === 'etf') openETF();
         else openRE();
@@ -5015,7 +5139,7 @@ var TVE = window.TVE || {};
       '<div class="miniH">📑 의장 제안 포트폴리오<span class="sp"></span><span class="x">3안 중 1안 · 대표 결재</span></div>' +
       '<div class="planGrid">' + ETF_PROPOSALS.map(function (p) {
         var m = Math.round(e.principal * p.net / 100 / 12);
-        return '<button class="planCard' + (e.plan === p.id ? ' on' : '') + '" data-plan="' + p.id + '">' +
+        return '<button class="planCard' + (TVS.planOf('etf') === p.id ? ' on' : '') + '" data-plan="' + p.id + '">' +
           '<div class="hd"><span class="e">' + p.emoji + '</span><span class="id">' + p.id + '안</span>' + (p.id === 'C' ? '<span class="recTag">의장 추천</span>' : '') + '</div>' +
           '<div class="nm">' + esc(p.name) + '</div><div class="d">' + esc(p.desc) + '</div>' +
           '<div class="w">' + p.weights.map(function (w) { return '<span>' + w[0] + ' ' + w[1] + '</span>'; }).join('') + '</div>' +
@@ -5023,14 +5147,8 @@ var TVE = window.TVE || {};
       }).join('') + '</div>' +
       '<div class="chairSay"><img src="' + PORTRAITS['e_chair'] + '" alt="">' +
       '<div><div class="a">한도윤 의장 · 제안 요지</div><div class="b">10년 뒤 월 150만 원이 목표라면 <b>C안</b>이 세후 기준 가장 빠릅니다. 다만 55세 전 인출 제약이 있어, 여유 자금의 30%는 A안으로 병행하는 것을 권합니다. 결재해 주시면 다음 분기 적립 계획까지 만들어 올리겠습니다.</div></div></div>' +
-      '<div id="planApprove" style="margin-top:10px">' +
-      '<div class="statusLine ' + (e.planApproved && e.planApproved.date === TVS.dstr(TVS.today()) ? 'appr' : 'pend') + '">' +
-      (e.planApproved && e.planApproved.date === TVS.dstr(TVS.today()) ? '✅ ' + e.planApproved.id + '안 승인 완료 · 분기 적립 계획 수립 중'
-        : (e.plan ? '⏳ 제안 ' + e.plan + '안 결재 대기 — 아래 버튼으로 승인' : '👆 위 카드에서 A·B·C안 중 하나를 먼저 선택해 주세요')) + '</div>' +
-      '<div class="apprBar">' +
-      '<button class="btn amber" style="flex:1" data-plan-approve="1"' + (e.plan ? '' : ' disabled') + '>' + (e.plan ? '💼 ' + e.plan + '안 대표 승인' : '제안 선택 후 승인') + '</button>' +
-      '<button class="btn ghost" data-go2="stock">📈 주식 본부</button></div></div>' +
-      '<div style="margin-top:12px">' + approvalBlockMemoOnly('etf', ap) + '</div>';
+      '<div id="planApprove" style="margin-top:10px">' + approvalBlock('etf', ap) + '</div>' +
+      '<div class="apprBar" style="margin-top:8px"><button class="btn ghost" style="flex:1" data-go2="stock">📈 주식 본부</button></div>';
 
     show({
       view: 'etf', cls: 'wide', kicker: 'DIVIDEND ETF DESK · 3-STEP CONSULTING',
@@ -5121,28 +5239,13 @@ var TVE = window.TVE || {};
   function bindPlan() {
     shBody.querySelectorAll('[data-plan]').forEach(function (el) {
       el.onclick = function () {
-        TVS.setPlan(el.getAttribute('data-plan'));
-        shBody.querySelectorAll('[data-plan]').forEach(function (x) { x.classList.remove('on'); });
-        el.classList.add('on');
-        var s = $('planApprove');
-        if (s) {
-          s.querySelector('.statusLine').className = 'statusLine pend';
-          s.querySelector('.statusLine').innerHTML = '⏳ 제안 ' + TVS.S.etf.plan + '안 결재 대기';
-          var b = s.querySelector('[data-plan-approve]');
-          b.disabled = false; b.innerHTML = '💼 ' + TVS.S.etf.plan + '안 대표 승인';
-        }
-        renderSide();
+        TVS.setDeskPlan('etf', el.getAttribute('data-plan'));
+        shBody.querySelectorAll('[data-plan]').forEach(function (x) {
+          x.classList.toggle('on', x.getAttribute('data-plan') === TVS.planOf('etf'));
+        });
+        refreshPlanUI('etf');
       };
     });
-    var ap = shBody.querySelector('[data-plan-approve]');
-    if (ap) ap.onclick = function () {
-      if (!TVS.S.etf.plan) return;
-      TVS.approvePlan();
-      renderSide();
-      sfx('ok');
-      toast('제안 <b>' + TVS.S.etf.plan + '안</b>을 승인했습니다 · 분기 적립 계획을 준비합니다', '💼');
-      openETF();
-    };
     shBody.querySelectorAll('[data-go2]').forEach(function (el) {
       el.onclick = function () { openRoom(el.getAttribute('data-go2')); };
     });
@@ -5310,18 +5413,22 @@ var TVE = window.TVE || {};
       '<div class="miniH">🗂️ 오늘의 결재<span class="sp"></span><span class="x">' + TVS.dateLabel() + '</span></div>' +
       b.map(function (x) {
         var ap = x.approval;
+        var plan = ap.plan || TVS.planOf(x.id);
         var memoHtml = ap.memo ? '<div class="memo"><b>대표 지시</b> · ' + esc(ap.memo) + '</div>' : '';
+        var pickHtml = '<div class="planMini">' + planChips(x.id, plan) + '</div>';
         var acts = ap.status === 'pending'
-          ? '<div class="acts"><button class="btn green" data-ceo-ap="' + x.id + '|approved">✅ 승인</button>' +
+          ? '<div class="acts"><button class="btn green"' + (plan ? '' : ' disabled') + ' data-ceo-ap="' + x.id + '|approved" data-plan-btn="' + x.id + '">' +
+            (plan ? '✅ ' + plan + '안 승인' : '안 선택 후 승인') + '</button>' +
             '<button class="btn ghost" data-ceo-ap="' + x.id + '|hold">⏸ 보류</button>' +
             '<button class="btn ghost" data-ceo-ap="' + x.id + '|revise">✏️ 수정</button>' +
             '<button class="btn ghost" data-open="' + x.id + '" style="margin-left:auto">보고서 ›</button></div>'
           : '<div class="acts"><button class="btn ghost" data-ceo-ap="' + x.id + '|pending">↩ 결재 취소</button>' +
             '<button class="btn ghost" data-open="' + x.id + '" style="margin-left:auto">보고서 ›</button></div>';
-        return '<div class="approveItem"><div class="hd"><span class="em">' + x.emoji + '</span><span class="nm">' + x.name + '</span>' +
+        return '<div class="approveItem" data-desk="' + x.id + '"><div class="hd"><span class="em">' + x.emoji + '</span><span class="nm">' + x.name + '</span>' +
           '<span class="sp"></span>' + statusPill(ap.status) + '</div>' +
           '<div class="hl">' + esc(x.headline) + '</div><div class="sub">' + esc(x.sub) + '</div>' +
-          memoHtml + acts + '</div>';
+          (ap.status === 'approved' && plan ? '<div class="sub"><b>승인 ' + plan + '안</b> · ' + esc((TVS.planInfo(x.id, plan) || {}).name || '') + '</div>' : '') +
+          pickHtml + memoHtml + acts + '</div>';
       }).join('') +
       '<div class="miniH">✍️ 오늘의 지시<span class="sp"></span><span class="x">세 본부에 전달</span></div>' +
       '<textarea class="memoIn" id="ceoMemo" style="height:70px" placeholder="예: 이번 주는 배당 C안 중심으로, 부동산은 금정만 보자."></textarea>' +
@@ -5331,7 +5438,7 @@ var TVE = window.TVE || {};
       }).join('') + '</div>' : '') +
       '<div class="miniH">📜 최근 결재 이력</div>' +
       (S.history && S.history.length ? S.history.slice(-5).reverse().map(function (h) {
-        return '<div class="histRow"><span class="d">' + h.date.slice(5) + '</span><span class="t">' + TVS.DESK_META[h.desk].name + ' · ' + TVS.statusKo(h.status) + '</span>' +
+        return '<div class="histRow"><span class="d">' + h.date.slice(5) + '</span><span class="t">' + TVS.DESK_META[h.desk].name + ' · ' + TVS.statusKo(h.status) + (h.plan ? ' · ' + h.plan + '안' : '') + '</span>' +
           '<span style="color:#7C8B85">' + (h.memo ? esc(h.memo) : '') + '</span></div>';
       }).join('') : '<div class="empty">아직 결재 이력이 없습니다</div>');
 
@@ -5345,13 +5452,18 @@ var TVE = window.TVE || {};
         '<button class="btn ghost" data-go="re">🏢 부동산</button>',
       after: function () {
         bindFoot();
+        shBody.querySelectorAll('.approveItem').forEach(function (item) {
+          bindPlanChips(item.getAttribute('data-desk'), function () { openCEO(); }, item);
+        });
         shBody.querySelectorAll('[data-ceo-ap]').forEach(function (el) {
           el.onclick = function () {
             var parts = el.getAttribute('data-ceo-ap').split('|');
-            TVS.setApproval(parts[0], parts[1], '');
+            var plan = TVS.planOf(parts[0]);
+            if (parts[1] === 'approved' && !plan) { toast('A·B·C안 중 하나를 먼저 선택해 주세요', '🗂️'); return; }
+            TVS.setApproval(parts[0], parts[1], '', plan);
             renderSide();
             sfx(parts[1] === 'approved' ? 'ok' : 'no');
-            toast(TVS.DESK_META[parts[0]].name + ' · <b>' + TVS.statusKo(parts[1]) + '</b>', parts[1] === 'approved' ? '✅' : '🗂️');
+            toast(TVS.DESK_META[parts[0]].name + (parts[1] === 'approved' && plan ? ' · <b>' + plan + '안</b>' : '') + ' · <b>' + TVS.statusKo(parts[1]) + '</b>', parts[1] === 'approved' ? '✅' : '🗂️');
             openCEO();
           };
         });
