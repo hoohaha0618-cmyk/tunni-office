@@ -6340,7 +6340,7 @@ var TVE = window.TVE || {};
     h += planChips(id, plan);
     h += '<div class="statusLine ' + cls + '" data-plan-status>' + txt +
       (ap.memo ? ' <span class="m">· “' + esc(ap.memo) + '”</span>' : '') + '</div>';
-    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 범계 1순위 유지, 주말 임장', bond: '대표 지시·메모 (선택) — 예: 달러 단기채 40% 유지, 엔은 3분할', cmdty: '대표 지시·메모 (선택) — 예: 금 3분할 1차만, 은은 43달러 이하' }[id] || '대표 지시·메모 (선택)';
+    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 범계 1순위 유지, 주말 임장', bond: '대표 지시·메모 (선택) — 예: 달러 단기채 40% 유지, 엔은 3분할', cmdty: '대표 지시·메모 (선택) — 예: 금 2차 20%만, 은은 44달러 이하' }[id] || '대표 지시·메모 (선택)';
     h += '<textarea class="memoIn" id="apMemo" placeholder="' + ph + '"></textarea>';
     h += '<div class="apprBar">' +
       '<button class="btn green" style="flex:1" data-ap="approved" data-approve-main' + (plan ? '' : ' disabled') + '>' +
@@ -6836,7 +6836,7 @@ var TVE = window.TVE || {};
       '<ul>' + c.report.insights.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<div class="actionBox">🎯 <b>오늘의 액션</b> · ' + esc(c.report.action) + '</div>' +
       '<div class="riskBox"><b>⚠️ 리스크</b><br>' + c.report.risks.map(esc).join('<br>') + '</div></div>' +
-      '<div class="miniH">🧷 원자재 상품 — 국내 상장<span class="sp"></span><span class="x">11/30 종가 · 코스콤</span></div>' +
+      '<div class="miniH">🧷 원자재 상품 — 국내 상장<span class="sp"></span><span class="x">12/2 종가 · 코스콤</span></div>' +
       '<table class="stkTable"><tr><th>상품</th><th>시장</th><th>가격</th><th>비고</th></tr>' +
       c.products.map(function (p) {
         return '<tr><td><b>' + esc(p.name) + '</b></td><td><span class="tag">' + esc(p.mkt) + '</span></td>' +
