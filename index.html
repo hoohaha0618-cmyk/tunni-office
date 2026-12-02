@@ -786,6 +786,43 @@ html,body{background:#EDF1F5}
 .mqCard.rec{background:linear-gradient(160deg,#FFF6E6,#FFFFFF);border-color:rgba(192,138,46,.4)}
 #side::-webkit-scrollbar-thumb{background:rgba(70,95,80,.2)}
 
+/* ================= ☕ 라운지 · 쉼터 ================= */
+.lngNow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.lngNow .c{background:linear-gradient(150deg,#FFF6E8,#FFFDF8);border:1px solid rgba(169,102,47,.22);border-radius:14px;padding:11px 12px}
+.lngNow .c .v{font-size:20px;font-weight:900;letter-spacing:-.02em;color:#8A5220;line-height:1.1}
+.lngNow .c .v small{font-size:10px;font-weight:800;color:#B08A5E;margin-left:1px}
+.lngNow .c .l{font-size:9.2px;font-weight:800;letter-spacing:.05em;color:#9A7E63;margin-top:5px}
+.lngMenu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lngMenu .mi{background:#fff;border:1px solid var(--line);border-left:3px solid #C08A2E;border-radius:12px;padding:10px 12px}
+.lngMenu .mi .nm{font-size:11.8px;font-weight:900;color:#2A2118}
+.lngMenu .mi .nm span{font-size:8.8px;font-weight:800;letter-spacing:.05em;color:#A8917A;margin-left:6px}
+.lngMenu .mi .nt{font-size:9.6px;color:var(--muted);margin-top:3px;line-height:1.45}
+.lngSeats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.lngSeats .seat{background:#FAF7F2;border:1px dashed rgba(169,102,47,.3);border-radius:12px;padding:9px 10px}
+.lngSeats .seat.on{background:linear-gradient(150deg,#FBEEDB,#FFF9EF);border-style:solid;border-color:rgba(169,102,47,.45)}
+.lngSeats .seat .k{font-size:8.8px;font-weight:900;letter-spacing:.04em;color:#9A7E63}
+.lngSeats .seat .w{font-size:11.2px;font-weight:900;color:#2A2118;margin-top:3px}
+.lngSeats .seat .w .free{color:#B6AC9E;font-weight:800}
+.lngLive .row,.lngAll .row{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:11px;background:#fff;border:1px solid var(--line);margin-bottom:6px}
+.lngLive .row img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:0 0 auto;border:1.5px solid #fff;box-shadow:0 2px 6px rgba(40,60,48,.14)}
+.lngLive .row .tx{min-width:0}
+.lngLive .row .hd{display:flex;align-items:center;gap:6px}
+.lngLive .row .nm{font-size:11.4px;font-weight:900;color:#1C2420}
+.lngLive .row .st{font-size:8.6px;font-weight:900;padding:2px 6px;border-radius:99px;background:#FBF2E0;color:#8A6420}
+.lngLive .row .e{font-size:10.2px;color:#41504A;margin-top:2px;line-height:1.4}
+.lngAll{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
+.lngAll .row{margin-bottom:0;padding:6px 9px;gap:7px;background:#FBFAF7}
+.lngAll .row.on{background:linear-gradient(150deg,#FBEEDB,#FFF9EF);border-color:rgba(169,102,47,.35)}
+.lngAll .row .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.lngAll .row .nm{font-size:10.6px;font-weight:900;color:#1C2420;flex:0 0 auto}
+.lngAll .row .t{font-size:9.2px;color:#7C8B85;margin-left:auto;text-align:right;line-height:1.3}
+@media (max-width:760px){
+  .lngNow{grid-template-columns:1fr 1fr}
+  .lngMenu{grid-template-columns:1fr}
+  .lngSeats{grid-template-columns:1fr 1fr}
+  .lngAll{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -869,6 +906,7 @@ html,body{background:#EDF1F5}
         <button class="qbtn" data-act="re"><span class="q">🏢</span><span class="a">부동산 대시보드</span><span class="b">6개 지역 저평가·4단계</span></button>
         <button class="qbtn" data-act="bond"><span class="q">🏦</span><span class="a">채권·외환 데스크</span><span class="b">금리 커브 · 원·달러·원·엔</span></button>
         <button class="qbtn" data-act="cmdty"><span class="q">🪙</span><span class="a">원자재 본부</span><span class="b">금·은·구리·WTI · 고점 대비</span></button>
+        <button class="qbtn" data-act="lounge"><span class="q">☕</span><span class="a">라운지 · 쉼터</span><span class="b">13인 휴식 현황</span></button>
       </div>
     </div>
 
@@ -1130,7 +1168,10 @@ var ROOMS = [
   { id: 'cmdty', emoji: '🪙', name: '원자재 본부', en: 'Commodity Desk', x: 1, y: 9, w: 9.4, d: 8.6,
     sub: '금·은·구리·WTI · 인플레 헤지', staff: 'cmdchair', color: '#A9782B' },
   { id: 'atrium', emoji: '📊', name: '트레이딩 플로어', en: 'Trading Floor', x: 11.2, y: 8.2, w: 11.8, d: 8.6,
-    sub: '시세 기둥 · 크로스 토의', staff: null, color: '#3E7A52' }
+    sub: '시세 기둥 · 크로스 토의', staff: null, color: '#3E7A52' },
+  /* ☕ 라운지 : 주식 본부와 부동산 본부 사이 · 트레이딩 플로어 아래쪽 */
+  { id: 'lounge', emoji: '☕', name: '라운지 · 쉼터', en: 'Coffee Lounge', x: 11.6, y: 19.2, w: 10.6, d: 5.6,
+    sub: '커피 · 소파 · 5분 휴식', staff: null, color: '#A9662F' }
 ];
 var DESKS = [
   { id: 'stock', emoji: '📈', name: '주식 본부', ids: ['buffett', 'munger', 'wood'] },
@@ -2031,6 +2072,66 @@ var SOLO_TRIPS = [
   { id: 'cmdmetal', spot: [20.4, 11.6], place: '📊 시세 기둥 앞', dur: 9, say: 'LME 재고 33.8만 t. 이게 줄어야 구리를 산다.' }
 ];
 
+/* ============================================================
+   ☕ 라운지 · 쉼터 — 아래쪽(주식 본부 · 부동산 본부 사이) 커피 라운지
+   13인 직원이 자율 이동 중 한 번씩 들러 커피를 들고 쉬는 자리.
+   spots: 좌표는 A* 그리드에서 걸어갈 수 있는 바닥이어야 합니다.
+   ============================================================ */
+var LOUNGE = {
+  id: 'lounge',
+  name: '☕ 라운지 · 쉼터',
+  en: 'COFFEE LOUNGE',
+  seats: 6,            /* 동시에 앉을 수 있는 자리 */
+  maxRest: 3,          /* 한 번에 쉬는 인원 */
+  hours: '상시 개방 · 자율 이용',
+  rule: '5분만. 노트북은 금지, 커피는 천천히.',
+  menu: [
+    { k: '아이스 아메리카노', en: 'Iced Americano', note: '에티오피아 싱글 오리진 · 가장 많이 나갑니다' },
+    { k: '따뜻한 아메리카노', en: 'Hot Americano', note: '오전 회의 전 기본값' },
+    { k: '카페라떼', en: 'Cafe Latte', note: '우유 거품 두 배 · 오후 3시 이후 인기' },
+    { k: '유자차 · 캐모마일', en: 'Citron / Chamomile', note: '잠깐 숨 돌릴 때' }
+  ],
+  /* 바 카운터 앞 3자리 · 소파 테이블 2자리 · 서쪽 소파 1자리 */
+  spots: [
+    { id: 'bar1', x: 13.0, y: 21.35, kind: 'bar' },
+    { id: 'bar2', x: 14.6, y: 21.35, kind: 'bar' },
+    { id: 'bar3', x: 16.2, y: 21.35, kind: 'bar' },
+    { id: 'table1', x: 19.2, y: 23.0, kind: 'table' },
+    { id: 'table2', x: 21.2, y: 23.0, kind: 'table' },
+    { id: 'sofa1', x: 13.2, y: 23.65, kind: 'sofa' }
+  ],
+  generic: [
+    '아아 한 잔 마시고 들어가자.',
+    '잠깐 숨 좀 돌리자. 5분만.',
+    '여기 앉으니까 숫자가 덜 무서워지네.',
+    '커피 식기 전에 한 가지만 정리하고 올라가자.',
+    '오늘은 여기까지 해도 잘한 거야. 한 잔 하자.',
+    '아이스로 하나. 다음 회의 전까지 쉬는 거야.'
+  ],
+  /* 직원별 한 마디 — 라운지에서 커피를 들고 */
+  byStaff: {
+    buffett: ['커피는 블랙으로. 오늘은 사는 날이 아니야.', '여기 앉아서 10년을 다시 생각해 보는 거야.'],
+    munger: ['잠깐 숨 좀 돌리자. 다들 흥분할 때가 제일 위험해.', '커피 한 잔에 반대 시나리오 하나. 그거면 충분해.'],
+    wood: ['아아 한 잔 마시고 들어가자. 수급은 기다려 줍니다.', '5분만 쉬고 다시 호가창 볼게요.'],
+    efchair: ['여기서 5분 쉬면 오후 결재가 잘 됩니다.', '배당은 달력이라 했는데, 커피는 시계네요.'],
+    eglobal: ['매달 들어오는 배당처럼, 커피도 끊기지 않게.', '12월 분배금 확인하고 한 잔 할게요.'],
+    etax: ['세금 계산하다 머리 식히러 왔습니다.', '5분 쉬고 ISA 만기 계산 마저 할게요.'],
+    rchair: ['시세는 내일도 있으니, 커피부터.', '층별 편차 보다가 눈 아파서 잠깐 나왔습니다.'],
+    ranalyst: ['실거래 표보다 이 커피가 더 정확하네요.', '거래량 세다가 잠깐 숨 돌립니다.'],
+    rtax: ['이자·세금 빼고 나면 남는 건 이 커피 한 잔이죠.', '5분만 쉬고 취득세 다시 계산할게요.'],
+    bondchair: ['금리는 기다리는 사람이 이깁니다. 커피도 마찬가지.', '10년물 보다가 목이 말라서요.'],
+    fxdesk: ['환율은 평균으로 돌아옵니다. 커피는 식어 가고요.', '엔 829원, 한 잔 마시면서 다시 보죠.'],
+    cmdchair: ['금은 이자를 안 주니, 커피라도 챙겨야죠.', '금 3분할 1차만. 나머지는 커피 마시고 생각합시다.'],
+    cmdmetal: ['구리 재고 보다가 잠깐 쉬러 왔어요.', '은은 43달러 이하. 커피는 지금이 딱이네요.']
+  },
+  /* 이투니 대표가 라운지에 들렀을 때 */
+  vip: [
+    '여기 앉으니까 진짜 사무실 같네. 5분만 쉬자.',
+    '커피 한 잔 하고 결재함 볼까.',
+    '다들 여기서 숨 돌리는구나. 나도 한 잔.'
+  ]
+};
+
 /* ---------- 이투니 대표(CEO 아바타) 자율 산책 ---------- */
 var VIP_STROLL = [
   { place: '📊 트레이딩 플로어', spot: [15.4, 12.0], say: '시세 기둥부터 보자. 오늘 어디로 돈이 들어왔나.' },
@@ -2044,7 +2145,9 @@ var VIP_STROLL = [
   { place: '📊 트레이딩 플로어 북측', spot: [17.4, 9.4], say: '네 데스크가 같은 숫자를 보고 있는지 확인해야지.' },
   { place: '🏢 부동산 · 세무 데스크', spot: [30.6, 19.0], say: '취득세까지 넣으면 남는 게 얼마지?' },
   { place: '🏦 채권·외환 데스크 앞', spot: [24.9, 12.8], say: '달러를 사는 게 유리한지, 엔이 더 싼지 물어봐야겠네.' },
-  { place: '🪙 원자재 본부', spot: [5.4, 15.9], say: '금이 35% 빠졌다는데, 지금이 담을 자리인가.' }
+  { place: '🪙 원자재 본부', spot: [5.4, 15.9], say: '금이 35% 빠졌다는데, 지금이 담을 자리인가.' },
+  { place: '☕ 라운지 · 쉼터', spot: [15.4, 21.9], say: '여기서 5분만 쉬자. 커피 한 잔 하고 다시 볼까.' },
+  { place: '☕ 라운지 · 소파', spot: [18.9, 23.6], say: '소파가 이렇게 편한데 왜 회의실에서 서서 이야기하지.' }
 ];
 
 /* ---------- 이투니 대표 자율 합류 대화 (바 · 스몰토크) ---------- */
@@ -2107,6 +2210,18 @@ var VIP_SOCIAL = [
       ['eglobal', '그래서 KODEX 고배당 5%p 늘렸습니다. 12월에 최소 40만 원은 들어옵니다.'],
       ['vip', '좋아요. 커피값은 그 배당으로 내죠.'],
       ['eglobal', '10년 뒤엔 커피값 정도가 아니라 여행값이 됩니다.']
+    ]
+  },
+  {
+    id: 'fx-lounge', place: '☕ 라운지 · 쉼터', coffee: true, partner: 'fxdesk',
+    vipSpot: [17.9, 23.4], staffSpot: [19.0, 23.3],
+    lines: [
+      ['vip', '한지우 님, 여기 앉으니까 오피스가 아니라 카페 같네요.'],
+      ['fxdesk', '맞습니다. 저는 환율도 여기 앉아서 봅니다. 숫자가 덜 무서워져요.'],
+      ['vip', '원·엔 829원, 아직 담을 만한가요?'],
+      ['fxdesk', '829·810·790원 3분할입니다. 오늘은 1차만, 나머지는 엔/달러 160엔대를 보면서요.'],
+      ['vip', '커피 식기 전에 결론만 듣죠. 달러는요?'],
+      ['fxdesk', '달러는 단기채로 이자 3.9%만 받습니다. 환차익은 엔에서 보는 겁니다.']
     ]
   },
   {
@@ -3793,6 +3908,125 @@ var TVE = window.TVE || {};
     });
     plant(11.9, 8.4, 0.75); plant(23.0, 5.0, 0.8);
 
+    /* ===== ☕ 라운지 · 쉼터 — COFFEE LOUNGE (주식·부동산 본부 사이) ===== */
+    rug(12.4, 20.7, 8.8, 3.5, 'rgba(196,150,96,.22)', 'rgba(190,150,84,.42)');
+    /* 바 카운터 · 에스프레소 머신 · 메뉴 보드 */
+    prop(14.8, 19.4, function () {
+      var s = cam.s;
+      shadowEllipse(14.8, 19.85, 2.6, 0.7, 0.32);
+      rect3(12.4, 19.35, 4.8, 0.9, 0, 1.04, '#D3AE7C', '#A9825A', '#8A6844', 'rgba(200,162,74,.45)');
+      line(P(12.5, 19.37, 1.05), P(17.1, 19.37, 1.05), 'rgba(235,208,138,.6)', 1.6);
+      for (var i = 0; i < 5; i++) line(P(12.5 + i * 0.88, 19.35, 0.99), P(12.5 + i * 0.88, 19.35, 0.06), 'rgba(90,60,30,.22)', 1);
+      /* 에스프레소 머신 */
+      rect3(12.7, 19.42, 1.05, 0.62, 1.04, 0.62, '#B9C0C6', '#7E878F', '#697178', 'rgba(0,0,0,.35)');
+      var gp = P(12.92, 19.4, 1.42);
+      ctx.beginPath(); ctx.arc(gp.x, gp.y, Math.max(1.4, 2.4 * s), 0, Math.PI * 2); ctx.fillStyle = '#F2C877'; ctx.fill();
+      var gp2 = P(13.5, 19.4, 1.5);
+      ctx.beginPath(); ctx.arc(gp2.x, gp2.y, Math.max(1, 1.5 * s), 0, Math.PI * 2); ctx.fillStyle = '#2FCF8B'; ctx.fill();
+      /* 그라인더 */
+      rect3(14.0, 19.45, 0.46, 0.46, 1.04, 0.52, '#3A3F45', '#24282D', '#16191D', 'rgba(0,0,0,.4)');
+      /* 컵 트레이 */
+      for (var c = 0; c < 4; c++) {
+        var cp = P(15.0 + (c % 2) * 0.34, 19.6 + Math.floor(c / 2) * 0.26, 1.1);
+        ctx.beginPath(); ctx.ellipse(cp.x, cp.y, Math.max(2, 3.2 * s), Math.max(1.4, 2.2 * s), 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFDF8'; ctx.fill();
+        ctx.strokeStyle = 'rgba(120,90,55,.35)'; ctx.lineWidth = 1; ctx.stroke();
+      }
+      /* 메뉴 보드 */
+      var q = [P(12.5, 19.32, 2.5), P(17.1, 19.32, 2.5), P(17.1, 19.32, 3.95), P(12.5, 19.32, 3.95)];
+      poly(q, 'rgba(28,23,18,.95)'); poly(q, null, 'rgba(216,180,99,.78)', 1.4);
+      planeY(12.55, 17.05, 19.31, 2.55, 3.9, function (w, h) {
+        ctx.fillStyle = '#14100C'; ctx.fillRect(0, 0, w, h);
+        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        ctx.fillStyle = '#F2C877';
+        ctx.font = '900 ' + (h * 0.2).toFixed(3) + 'px ' + FONT;
+        ctx.fillText('TUNNI LOUNGE · COFFEE BAR', w * 0.04, h * 0.08);
+        ctx.fillStyle = 'rgba(246,236,214,.82)';
+        ctx.font = '800 ' + (h * 0.135).toFixed(3) + 'px ' + FONT;
+        ctx.fillText('아아 · 아메리카노 · 카페라떼 · 유자차', w * 0.04, h * 0.4);
+        ctx.fillStyle = 'rgba(47,207,139,.9)';
+        ctx.font = '900 ' + (h * 0.12).toFixed(3) + 'px ' + FONT;
+        ctx.fillText('5 MIN BREAK · SELF SERVICE', w * 0.04, h * 0.67);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(242,200,119,.75)';
+        ctx.fillText('TUNNI 13', w * 0.96, h * 0.67);
+      });
+    });
+    /* 바 스툴 */
+    [13.0, 14.6, 16.2].forEach(function (sx) {
+      prop(sx, 20.72, function () {
+        var s = cam.s, p0 = P(sx, 20.72, 0), t0 = P(sx, 20.72, 0.66);
+        shadowEllipse(sx, 20.72, 0.3, 0.22, 0.24);
+        line(p0, t0, '#2E3238', Math.max(1.2, 2 * s));
+        ctx.beginPath(); ctx.ellipse(p0.x, p0.y, 0.22 * TW * s, 0.11 * TW * s, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#22262B'; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(t0.x, t0.y, 0.31 * TW * s, 0.17 * TW * s, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#A9784C'; ctx.fill();
+        ctx.strokeStyle = 'rgba(235,208,138,.45)'; ctx.lineWidth = 1; ctx.stroke();
+      });
+    });
+    /* 동쪽 소파 · 티테이블 */
+    sofa(18.7, 21.0, 2.9, 1.1, '#7E8A7A');
+    roundTable(20.15, 22.55, 0.72, MAT.deskTop);
+    prop(20.15, 22.45, function () {
+      var s = cam.s;
+      [[-0.22, 0.16], [0.24, 0.02]].forEach(function (o) {
+        var p = P(20.15 + o[0], 22.55 + o[1], 0.76);
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, Math.max(2, 3.4 * s), Math.max(1.4, 2.4 * s), 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFDF8'; ctx.fill();
+        ctx.strokeStyle = 'rgba(120,90,55,.35)'; ctx.lineWidth = 1; ctx.stroke();
+      });
+    });
+    /* 서쪽 소파 · 사이드 테이블 */
+    sofa(12.05, 22.4, 2.4, 1.05, '#8E9A96');
+    prop(14.95, 23.85, function () {
+      shadowEllipse(14.95, 23.85, 0.5, 0.4, 0.26);
+      rect3(14.55, 23.55, 0.8, 0.6, 0, 0.44, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.3)');
+      var p = P(14.95, 23.72, 0.55);
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, 0.13 * TW * cam.s, 0.08 * TW * cam.s, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFDF8'; ctx.fill();
+    });
+    /* 스탠드 조명 — 따뜻한 빛 */
+    prop(17.9, 24.35, function () {
+      var s = cam.s, b = P(17.9, 24.35, 0), t = P(17.9, 24.35, 2.55);
+      shadowEllipse(17.9, 24.35, 0.34, 0.3, 0.3);
+      ctx.beginPath(); ctx.ellipse(b.x, b.y, Math.max(3, 6 * s), Math.max(2, 3 * s), 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#2A2E33'; ctx.fill();
+      line(b, t, '#3A4048', Math.max(1.2, 1.8 * s));
+      var gl = ctx.createRadialGradient(t.x, t.y, 1, t.x, t.y, Math.max(16, 40 * s));
+      gl.addColorStop(0, 'rgba(255,206,130,.5)'); gl.addColorStop(1, 'rgba(255,206,130,0)');
+      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(t.x, t.y, Math.max(16, 40 * s), 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(t.x - Math.max(5, 9 * s), t.y); ctx.lineTo(t.x + Math.max(5, 9 * s), t.y);
+      ctx.lineTo(t.x + Math.max(3, 6 * s), t.y + Math.max(4, 7 * s)); ctx.lineTo(t.x - Math.max(3, 6 * s), t.y + Math.max(4, 7 * s));
+      ctx.closePath(); ctx.fillStyle = '#E8C489'; ctx.fill();
+      ctx.strokeStyle = 'rgba(120,90,50,.5)'; ctx.lineWidth = 1; ctx.stroke();
+    });
+    /* 책장 */
+    prop(21.4, 20.0, function () {
+      var s = cam.s;
+      rect3(21.3, 19.4, 0.62, 2.0, 0, 2.3, '#5C4632', '#3E2F22', '#2C2117', 'rgba(200,162,74,.3)');
+      for (var r2 = 0; r2 < 3; r2++) {
+        for (var bi = 0; bi < 8; bi++) {
+          var p2 = P(21.62, 19.55 + bi * 0.22, 0.55 + r2 * 0.72);
+          ctx.fillStyle = ['#E6D6BC', '#B5642A', '#3E7A52', '#4C6E8F'][bi % 4];
+          ctx.fillRect(p2.x - 1.5 * s / .55, p2.y - 4 * s, 3 * s / .55, 4 * s);
+        }
+      }
+      var pp = P(21.6, 21.15, 2.4);
+      ctx.beginPath(); ctx.ellipse(pp.x, pp.y, Math.max(2, 3 * s), Math.max(1.4, 2 * s), 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#3F8F63'; ctx.fill();
+    });
+    plant(11.95, 19.55, 0.72); plant(21.9, 24.55, 0.78); plant(11.85, 24.1, 0.65);
+    /* 라운지 바닥 로고 */
+    prop(16.9, 22.2, function () {
+      var p = P(16.9, 22.2, 0.02);
+      ctx.save(); ctx.textAlign = 'center';
+      ctx.font = '900 ' + Math.max(6, 7.4 * cam.s / .55).toFixed(1) + 'px ' + SERIF;
+      ctx.fillStyle = 'rgba(140,100,56,.18)';
+      ctx.fillText('TUNNI  LOUNGE', p.x, p.y); ctx.restore();
+    });
+
     /* ===== 🏛 엔트런스 · WAR ROOM ===== */
     warRoom(13.4, 2.55, 20.6, 6.85);
     receptionDesk(19.4, 1.5, 2.5);
@@ -4044,7 +4278,7 @@ var TVE = window.TVE || {};
     ROOMS.forEach(function (r) {
       if (r.id === 'atrium') return;
       var q2 = [P(r.x + .1, r.y + .1), P(r.x + r.w - .1, r.y + .1), P(r.x + r.w - .1, r.y + r.d - .1), P(r.x + .1, r.y + r.d - .1)];
-      poly(q2, r.id === 'ceo' ? 'rgba(224,199,164,.62)' : r.id === 'stock' ? 'rgba(198,215,234,.62)' : r.id === 'etf' ? 'rgba(198,222,210,.62)' : r.id === 'bond' ? 'rgba(206,211,236,.62)' : 'rgba(220,210,190,.62)');
+      poly(q2, r.id === 'ceo' ? 'rgba(224,199,164,.62)' : r.id === 'stock' ? 'rgba(198,215,234,.62)' : r.id === 'etf' ? 'rgba(198,222,210,.62)' : r.id === 'bond' ? 'rgba(206,211,236,.62)' : r.id === 'lounge' ? 'rgba(232,210,180,.62)' : 'rgba(220,210,190,.62)');
       poly(q2, null, 'rgba(140,120,90,.22)', 1.2);
     });
     /* 조명 풀 — 데스크·스크린 아래를 밝혀 가독성 확보 */
@@ -4057,6 +4291,8 @@ var TVE = window.TVE || {};
     lightPool(17.2, 12.4, 4.8, 'rgba(250,252,255,.6)');
     lightPool(13.2, 14.9, 2.4, 'rgba(248,251,255,.5)');
     lightPool(21.3, 9.4, 2.2, 'rgba(255,248,232,.5)');
+    lightPool(17.3, 22.3, 3.4, 'rgba(255,240,214,.5)');
+    lightPool(14.2, 20.6, 2.0, 'rgba(255,244,222,.45)');
     polyslab();
   }
   function polyslab() {
@@ -4135,7 +4371,8 @@ var TVE = window.TVE || {};
       [13.6, 3.6, 2.4, 1.4, 'rgba(160,210,255,.18)'],
       [16.0, 11.4, 2.2, 1.3, 'rgba(170,215,255,.16)'],
       [13.0, 14.2, 1.6, 1.2, 'rgba(150,205,255,.14)'],
-      [4.0, 16.3, 2.4, 1.2, 'rgba(255,206,140,.20)']
+      [4.0, 16.3, 2.4, 1.2, 'rgba(255,206,140,.20)'],
+      [13.6, 21.4, 3.4, 2.0, 'rgba(255,198,126,.22)']
     ];
     panels.forEach(function (p) {
       var x = p[0], y = p[1], w = p[2], d = p[3], col = p[4];
@@ -4235,7 +4472,8 @@ var TVE = window.TVE || {};
       re: [32.6, 18.2],
       bond: [32.3, 9.0],
       cmdty: [9.5, 9.6],
-      atrium: [18.8, 16.35]
+      atrium: [18.8, 16.35],
+      lounge: [20.6, 19.35]
     };
     ROOMS.forEach(function (r) {
       var lp = LPOS[r.id] || [r.x + r.w / 2, r.y + r.d / 2];
@@ -4340,7 +4578,7 @@ var TVE = window.TVE || {};
     for (var tries = 0; tries < order.length; tries++) {
       var m = order[tries].m;
       var a = AGENT[m.partner];
-      if (!a || a.group || a.guide || a.solo || a.social) continue;
+      if (!a || a.group || a.guide || a.solo || a.social || a.rest || a.path.length) continue;
       if (!vipAtSpot(m.vipSpot) && !walkTo(m.vipSpot[0], m.vipSpot[1])) continue;
       if (Math.hypot(a.x - m.staffSpot[0], a.y - m.staffSpot[1]) > 0.5 &&
           !staffWalk(a, m.staffSpot[0], m.staffSpot[1])) {
@@ -4431,7 +4669,9 @@ var TVE = window.TVE || {};
         id: st.id, x: h[0], y: h[1], home: [h[0], h[1]], path: [], walking: false,
         speed: 2.85 + Math.random() * 0.65, bob: Math.random() * 6.283, face: 1,
         group: null, solo: false, soloT: 0, soloCool: 5 + Math.random() * 14,
-        place: null, say: null, sayT: 0, sayDur: 3, onArrive: null, guide: false, social: false
+        place: null, say: null, sayT: 0, sayDur: 3, onArrive: null, guide: false, social: false,
+        cup: 0, sip: 0, sipT: 0, rest: false, restSpot: null, restT: 0,
+        restCool: 6 + Math.random() * 34, loungeLine: -1
       };
     });
   }
@@ -4493,7 +4733,7 @@ var TVE = window.TVE || {};
     var t = { g: g, phase: 'walk', t: 0, dur: Math.max(8, g.lines.length * 2.9 + 1.6), line: -1, speaker: null, text: '' };
     g.ids.forEach(function (id, i) {
       var a = AGENT[id]; if (!a) return;
-      releaseSolo(a); releaseGuide(a);
+      releaseSolo(a); releaseGuide(a); releaseRest(a);
       a.group = g.id; a.say = null; a.sayT = 0; a.place = g.place;
       var sp = talkSpot(g, i);
       staffWalk(a, sp[0], sp[1]);
@@ -4557,7 +4797,7 @@ var TVE = window.TVE || {};
   }
   function updateSolo(dt) {
     SOLO_TRIPS.forEach(function (s) {
-      var a = AGENT[s.id]; if (!a || a.group || a.guide || a.social || vipReserving(s.id)) return;
+      var a = AGENT[s.id]; if (!a || a.group || a.guide || a.social || a.rest || vipReserving(s.id)) return;
       if (a.solo) {
         if (!a.path.length) {
           a.soloT += dt;
@@ -4574,6 +4814,86 @@ var TVE = window.TVE || {};
   function releaseSolo(a) {
     if (!a) return;
     if (a.solo) { a.solo = false; a.place = null; a.path = []; a.walking = false; a.onArrive = null; }
+  }
+
+  /* ============================================================
+     ☕ 라운지 · 쉼터 — 13인이 번갈아 들러 커피 한 잔 하고 돌아간다
+     ============================================================ */
+  var loungeRest = { taken: {} };
+  function loungeTaken() {
+    var t = {};
+    Object.keys(AGENT).forEach(function (id) {
+      var a = AGENT[id];
+      if (a && a.restSpot) t[a.restSpot.id] = id;
+    });
+    return t;
+  }
+  function releaseRest(a) {
+    if (!a) return;
+    if (a.restSpot) delete loungeRest.taken[a.restSpot.id];
+    a.rest = false; a.restSpot = null; a.restT = 0; a.cup = 0; a.sip = 0;
+    if (a.place && typeof LOUNGE !== 'undefined' && a.place === LOUNGE.name) a.place = null;
+  }
+  function loungeLine(id) {
+    var own = (typeof LOUNGE !== 'undefined' && LOUNGE.byStaff && LOUNGE.byStaff[id]) || null;
+    var pool = own && own.length ? own : LOUNGE.generic;
+    var a = AGENT[id];
+    if (!a) return pool[0];
+    a.loungeLine = ((a.loungeLine || 0) + 1) % pool.length;
+    return pool[a.loungeLine];
+  }
+  function loungeFace(a, sp) {
+    var t = sp.kind === 'bar' ? [sp.x, 19.9] : sp.kind === 'table' ? [20.15, 22.55] : [sp.x, 22.95];
+    a.face = (((t[0] - a.x) - (t[1] - a.y)) >= 0) ? 1 : -1;
+  }
+  function updateLoungeRest(dt) {
+    if (typeof LOUNGE === 'undefined' || !LOUNGE || !LOUNGE.spots) return;
+    var taken = loungeTaken(), resting = 0;
+    Object.keys(taken).forEach(function (k) { if (taken[k]) resting++; });
+    STAFF.forEach(function (st) {
+      var a = AGENT[st.id]; if (!a) return;
+      if (a.rest) {
+        if (a.rest === 'rest') {
+          a.restT -= dt;
+          a.sipT = (a.sipT || 0) - dt;
+          if (a.sipT <= 0) { a.sipT = 4.2 + Math.random() * 3.4; a.sip = 1.15; }
+          if (a.sip > 0) a.sip = Math.max(0, a.sip - dt);
+          if (a.restT <= 0) {
+            var sp = a.restSpot;
+            releaseRest(a);
+            if (sp) delete taken[sp.id];
+            staffWalk(a, a.home[0], a.home[1], function (ag) { ag.place = null; });
+          }
+        }
+        return;
+      }
+      a.restCool = (a.restCool == null ? 8 + Math.random() * 30 : a.restCool) - dt;
+      if (a.restCool > 0) return;
+      a.restCool = 24 + Math.random() * 36;
+      if (resting >= (LOUNGE.maxRest || 3)) return;
+      if (a.group || a.guide || a.social || a.solo || a.path.length || a.sayT > 0.6) return;
+      if (vipSocial.phase || vipReserving(st.id)) return;
+      var spot = null;
+      for (var i = 0; i < LOUNGE.spots.length; i++) {
+        var cand = LOUNGE.spots[i];
+        if (taken[cand.id]) continue;
+        if (Math.hypot(userPos.x - cand.x, userPos.y - cand.y) < 0.9) continue;
+        spot = cand; break;
+      }
+      if (!spot) return;
+      taken[spot.id] = st.id; resting++;
+      a.rest = 'go'; a.restSpot = spot; a.restT = 0; a.place = LOUNGE.name; a.cup = 0;
+      var ok = staffWalk(a, spot.x, spot.y, function (ag) {
+        if (Math.hypot(ag.x - spot.x, ag.y - spot.y) > 1.1) { releaseRest(ag); return; }
+        ag.rest = 'rest'; ag.restT = 9 + Math.random() * 7;
+        ag.cup = 1; ag.sipT = 1.3; ag.sip = 1.1;
+        loungeFace(ag, spot);
+        var line = loungeLine(ag.id);
+        ag.say = line; ag.sayT = 5.4; ag.sayDur = 5.4;
+        pushLog({ id: ag.id, who: staffName(ag.id), color: staffColor(ag.id), text: line, place: LOUNGE.name, lounge: true });
+      });
+      if (!ok) { delete taken[spot.id]; resting--; releaseRest(a); }
+    });
   }
 
   /* ---------- 본부장 브리핑(대표님 옆으로) ---------- */
@@ -4612,7 +4932,7 @@ var TVE = window.TVE || {};
     }
     nudge.cool -= dt;
     if (nudge.cool > 0 || uiBusy() || vipSocial.phase || vipReserving('efchair')) return;
-    if (a.group || a.solo || a.social || a.path.length || a.sayT > 0) return;
+    if (a.group || a.solo || a.social || a.rest || a.path.length || a.sayT > 0) return;
     if (userPos.moving && userPos.path.length) return;
     var sp = nearSpotFor(userPos.x, userPos.y);
     if (!sp) { nudge.cool = 6; return; }
@@ -4631,6 +4951,7 @@ var TVE = window.TVE || {};
     });
     updateTalks(dt);
     updateSolo(dt);
+    updateLoungeRest(dt);
     updateGuideNudge(dt);
     updateRobo(dt);
     if (moved) rebuildHotspots();
@@ -4761,6 +5082,8 @@ var TVE = window.TVE || {};
     ctx.fillStyle = st.color; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.stroke();
     if (ag.social && vipSocial.coffee && vipSocial.partner === st.id && vipSocial.phase === 'chat') {
       drawCoffeeCup(p.x + baseR * 1.02, topY + baseR * .58, s, vipSocial.sip);
+    } else if (ag.cup) {
+      drawCoffeeCup(p.x + baseR * 1.02, topY + baseR * .56, s, ag.sip || 0);
     }
     var fs = Math.max(9, Math.min(12.5, 11 * s / .55));
     ctx.font = '900 ' + fs.toFixed(1) + 'px ' + FONT;
@@ -4955,9 +5278,9 @@ var TVE = window.TVE || {};
         cands.push({ x: p.x + side * (baseR + 12) + (side < 0 ? -w : 0), y: pinTop - h * 0.62 - lv1 * (h + 8) });
       }
     });
-    [1, 2, 3, 4, 5].forEach(function (lv) {
+    [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (lv) {
       var yy = above - lv * (h + 9);
-      [-0.95, -0.5, 0, 0.5, 0.95].forEach(function (kx) { cands.push({ x: p.x + kx * w - w / 2, y: yy }); });
+      [-1.15, -0.72, -0.3, 0.3, 0.72, 1.15].forEach(function (kx) { cands.push({ x: p.x + kx * w - w / 2, y: yy }); });
     });
     cands.push({ x: p.x - w / 2, y: p.y - h - 18 });
     cands.push({ x: p.x - w / 2, y: p.y + 16 });
@@ -5172,6 +5495,12 @@ var TVE = window.TVE || {};
     block(13.3, 6.75, 16.35, 6.98);   /* war room south wall (west of door) */
     block(18.75, 6.75, 20.7, 6.98);   /* war room south wall (east of door) */
     block(14.85, 4.0, 19.15, 5.4);    /* war room table */
+    /* ☕ 라운지 */
+    block(12.4, 19.35, 17.2, 20.25);  /* 바 카운터 */
+    block(18.65, 20.95, 21.6, 22.15); /* 동쪽 소파 */
+    block(19.4, 22.2, 20.85, 22.95);  /* 티테이블 */
+    block(12.0, 22.35, 14.5, 23.45);  /* 서쪽 소파 */
+    block(21.25, 19.35, 21.98, 21.4); /* 책장 */
   }
 
   function toCell(x, y) {
@@ -5526,6 +5855,16 @@ var TVE = window.TVE || {};
       return { id: m.id, partner: m.partner, vipOk: v, staffOk: p2,
         dist: st ? +Math.hypot(st.home[0] - m.staffSpot[0], st.home[1] - m.staffSpot[1]).toFixed(2) : null };
     });
+    var loungeSpots = (typeof LOUNGE !== 'undefined' && LOUNGE.spots) ? LOUNGE.spots.map(function (sp) {
+      var ok = free(sp.x, sp.y);
+      if (!ok) bad.push('lounge:' + sp.id);
+      return { id: sp.id, kind: sp.kind, x: sp.x, y: sp.y, ok: ok };
+    }) : [];
+    var resting = [];
+    Object.keys(AGENT).forEach(function (id) {
+      var a = AGENT[id];
+      if (a && a.rest) resting.push({ id: id, spot: a.restSpot ? a.restSpot.id : null, t: +a.restT.toFixed(1) });
+    });
     var homes = Object.keys(AGENT).map(function (id) {
       var a = AGENT[id], ok = free(a.home[0], a.home[1]);
       if (!ok) bad.push('home:' + id);
@@ -5555,6 +5894,7 @@ var TVE = window.TVE || {};
       },
       talks: TALK.active.map(function (t) { return { id: t.g.id, phase: t.phase, line: t.line, place: t.g.place }; }),
       meetSpots: meetSpots,
+      lounge: { spots: loungeSpots, resting: resting, maxRest: (typeof LOUNGE !== 'undefined' ? LOUNGE.maxRest : 0) },
       social: vipSocial.phase ? {
         phase: vipSocial.phase, meet: vipSocial.cur ? vipSocial.cur.id : null,
         place: vipSocial.cur ? vipSocial.cur.place : null, partner: vipSocial.partner,
@@ -5566,6 +5906,46 @@ var TVE = window.TVE || {};
     };
   };
   TVE.staffPos = staffPos;
+  TVE.lounge = function () {
+    var L = (typeof LOUNGE !== 'undefined' && LOUNGE) ? LOUNGE : null;
+    if (!L) return null;
+    var resting = [], idle = [];
+    STAFF.forEach(function (st) {
+      var a = AGENT[st.id], r = !!(a && a.rest);
+      var row = {
+        id: st.id, name: st.name, tag: st.tagName || st.name, color: st.color, photo: st.photo,
+        resting: r, cup: !!(a && a.cup), spot: (a && a.restSpot) ? a.restSpot.id : null,
+        say: (a && r && a.say && a.sayT > 0) ? a.say : null,
+        left: (a && a.rest === 'rest') ? Math.max(0, Math.round(a.restT)) : null
+      };
+      (r ? resting : idle).push(row);
+    });
+    return {
+      name: L.name, en: L.en, rule: L.rule, hours: L.hours, seats: L.spots.length, maxRest: L.maxRest,
+      spots: L.spots.map(function (sp) {
+        var who = null;
+        STAFF.forEach(function (st) { var a = AGENT[st.id]; if (a && a.restSpot && a.restSpot.id === sp.id) who = st.name; });
+        return { id: sp.id, kind: sp.kind, x: sp.x, y: sp.y, who: who };
+      }),
+      resting: resting, idle: idle,
+      vipHere: Math.hypot(userPos.x - 17.0, userPos.y - 22.0) < 4.4
+    };
+  };
+  TVE.sendVipToLounge = function (idx) {
+    if (typeof LOUNGE === 'undefined' || !LOUNGE) return false;
+    if (vipSocial.phase) endVipSocial(true);
+    var sp = LOUNGE.spots[idx == null ? 0 : idx] || LOUNGE.spots[0];
+    var line = LOUNGE.vip[Math.floor(Math.random() * LOUNGE.vip.length)];
+    var ok = walkTo(sp.x, sp.y, function (good) {
+      if (!good) return;
+      vipAuto.place = LOUNGE.name;
+      vipSay(line, 6.2);
+      vipAuto.wait = 6.4;
+    });
+    vipAuto.cool = Math.max(vipAuto.cool, 9);
+    vipAuto.wait = 0;
+    return ok;
+  };
   TVE.staffStatus = function (id) {
     var a = AGENT[id]; if (!a) return null;
     if (a.group) {
@@ -5579,6 +5959,10 @@ var TVE = window.TVE || {};
       var mm = vipSocial.cur;
       return { kind: 'social', place: a.place,
         text: (a.place || '오피스') + '에서 이투니 대표님과 ' + (mm && mm.coffee ? '커피·스몰토크' : '스몰토크') + ' 중' };
+    }
+    if (a.rest) {
+      return { kind: 'lounge', place: a.place,
+        text: (a.place || LOUNGE.name) + '에서 ' + (a.cup ? '커피 한 잔 들고 ' : '') + '5분 쉬는 중' };
     }
     if (a.solo) return { kind: 'solo', place: a.place, text: (a.place || '오피스') + '에서 확인 작업 중' };
     if (a.guide) return { kind: 'guide', place: a.place || '대표님 옆', text: '대표님께 오늘의 결재 안건 브리핑 중' };
@@ -5738,7 +6122,8 @@ var TVE = window.TVE || {};
         '<button class="mqCard" data-q="re"><span class="e">🏢</span><span>부동산 본부<span class="s">저평가·4단계</span></span></button>' +
         '<button class="mqCard" data-q="bond"><span class="e">🏦</span><span>채권·외환<span class="s">금리·환율</span></span></button>' +
         '<button class="mqCard" data-q="cmdty"><span class="e">🪙</span><span>원자재<span class="s">금·은·구리·WTI</span></span></button>' +
-        '<button class="mqCard" data-q="atrium"><span class="e">📊</span><span>트레이딩 플로어<span class="s">크로스 토의</span></span></button>';
+        '<button class="mqCard" data-q="atrium"><span class="e">📊</span><span>트레이딩 플로어<span class="s">크로스 토의</span></span></button>' +
+        '<button class="mqCard" data-q="lounge"><span class="e">☕</span><span>라운지 · 쉼터<span class="s">13인 휴식 현황</span></span></button>';
       $('mQuick').querySelectorAll('[data-q]').forEach(function (el) {
         el.onclick = function () {
           var q = el.getAttribute('data-q');
@@ -5772,6 +6157,7 @@ var TVE = window.TVE || {};
     if (id === 'bond') return openBond();
     if (id === 'cmdty') return openCommodity();
     if (id === 'atrium') return openAtrium();
+    if (id === 'lounge') return openLounge();
     openCEO();
   }
 
@@ -5954,6 +6340,7 @@ var TVE = window.TVE || {};
         else if (g === 'bond') openBond();
         else if (g === 'cmdty') openCommodity();
         else if (g === 'stock') openStock();
+        else if (g === 'lounge') openLounge();
         else if (g === 'etf-plan') { var t = $('planApprove'); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
       };
     });
@@ -6473,6 +6860,72 @@ var TVE = window.TVE || {};
   }
 
   /* ============================================================
+     ☕ 라운지 · 쉼터
+     ============================================================ */
+  function openLounge() {
+    var L = (typeof LOUNGE !== 'undefined' && LOUNGE) ? LOUNGE : null;
+    var lv = (window.TVE && TVE.lounge) ? TVE.lounge() : null;
+    if (!L || !lv) { toast('라운지 정보를 불러오지 못했습니다', '☕'); return; }
+    var here = lv.resting.length;
+    var byId = {};
+    lv.idle.concat(lv.resting).forEach(function (r) { byId[r.id] = r; });
+    var body =
+      '<div class="placeHero"><div class="em">☕</div><div class="tx">' +
+      '<div class="k">COFFEE LOUNGE · 5-MINUTE BREAK</div>' +
+      '<div class="a">☕ 라운지 · 쉼터 <em>커피 · 소파 · 5분의 여백</em></div>' +
+      '<div class="b">주식 본부와 부동산 본부 사이, 트레이딩 플로어 아래쪽의 작은 쉼터입니다. 13명이 번갈아 내려와 커피를 들고 5분씩 숨을 돌리고 올라갑니다. 결재와 리밸런싱은 여기서 하지 않습니다.</div>' +
+      '</div></div>' +
+      '<div class="lngNow">' +
+      '<div class="c"><div class="v">' + here + '<small>/' + lv.maxRest + '</small></div><div class="l">지금 쉬는 중</div></div>' +
+      '<div class="c"><div class="v">' + lv.seats + '<small>석</small></div><div class="l">라운지 자리</div></div>' +
+      '<div class="c"><div class="v">' + (13 - here) + '<small>인</small></div><div class="l">데스크 근무</div></div>' +
+      '<div class="c"><div class="v" style="font-size:14px">' + (lv.vipHere ? '☕ 대표님' : '—') + '</div><div class="l">대표님 위치</div></div></div>' +
+      '<div class="miniH">☕ 커피 바<span class="sp"></span><span class="x">' + esc(lv.hours) + '</span></div>' +
+      '<div class="lngMenu">' + L.menu.map(function (m) {
+        return '<div class="mi"><div class="nm">' + esc(m.k) + '<span>' + esc(m.en) + '</span></div><div class="nt">' + esc(m.note) + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="miniH">🪑 자리 배치<span class="sp"></span><span class="x">바 3 · 소파 3</span></div>' +
+      '<div class="lngSeats">' + lv.spots.map(function (sp) {
+        var kk = sp.kind === 'bar' ? '바 스툴' : sp.kind === 'table' ? '소파 테이블' : '소파';
+        return '<div class="seat' + (sp.who ? ' on' : '') + '"><div class="k">' + (sp.kind === 'bar' ? '🪑' : '🛋️') + ' ' + kk + '</div>' +
+          '<div class="w">' + (sp.who ? esc(sp.who) : '<span class="free">비어 있음</span>') + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="miniH">👥 지금 라운지에 있는 사람<span class="sp"></span><span class="x">실시간</span></div>' +
+      (here ? '<div class="lngLive">' + lv.resting.map(function (r) {
+        return '<div class="row"><img src="' + PORTRAITS[r.photo] + '" alt=""><div class="tx">' +
+          '<div class="hd"><span class="nm">' + esc(r.name) + '</span><span class="st pro">☕ ' + (r.left != null ? r.left + '초' : '자리로 이동') + '</span></div>' +
+          '<div class="e">' + esc(r.say || '커피를 들고 자리로 가는 중입니다.') + '</div></div></div>';
+      }).join('') + '</div>' : '<div class="empty">지금은 조용합니다. 곧 누군가 내려옵니다.</div>') +
+      '<div class="miniH">🏛️ 13인 현황<span class="sp"></span><span class="x">라운지 · 데스크</span></div>' +
+      '<div class="lngAll">' + STAFF.map(function (st) {
+        var r = byId[st.id];
+        var live = (window.TVE && TVE.staffStatus) ? TVE.staffStatus(st.id) : null;
+        var txt = (r && r.resting) ? '☕ 라운지에서 휴식 중' : (live ? live.text : '업무 중');
+        return '<div class="row' + (r && r.resting ? ' on' : '') + '"><span class="dot" style="background:' + st.color + '"></span>' +
+          '<span class="nm">' + esc(st.name) + '</span><span class="t">' + esc(txt) + '</span></div>';
+      }).join('') + '</div>' +
+      '<div class="pat" style="margin-top:10px"><div class="en">☕ 하우스 룰</div><div class="ko">' + esc(lv.rule) + ' · ' + esc(lv.hours) + '</div></div>';
+    show({
+      view: 'lounge', cls: 'wide', kicker: 'COFFEE LOUNGE · REST & RESET',
+      title: '☕ 라운지 · 쉼터',
+      sub: '주식·부동산 본부 사이 · 13인 자율 휴식 · 커피 한 잔 하고 다시 데스크로',
+      body: body,
+      foot: '<button class="btn amber" style="flex:1" data-lng-go>☕ 대표님도 라운지로</button>' +
+        '<button class="btn ghost" data-go="approve">🗂️ 결재함</button>',
+      after: function () {
+        var go = shBody.querySelector('[data-lng-go]');
+        if (go) go.onclick = function () {
+          var ok = (window.TVE && TVE.sendVipToLounge) ? TVE.sendVipToLounge(0) : false;
+          close();
+          if (window.TVE) TVE.focusRoom('lounge');
+          toast(ok ? '대표님이 라운지로 내려갑니다 ☕' : '라운지 자리를 찾지 못했습니다', '☕');
+        };
+        bindFoot();
+      }
+    });
+  }
+
+  /* ============================================================
      👑 대표실 — 결재함
      ============================================================ */
   function openCEO() {
@@ -6684,6 +7137,11 @@ var TVE = window.TVE || {};
     if ($('vcPhoto')) $('vcPhoto').src = PORTRAITS.vip;
     if ($('vcFigure')) $('vcFigure').src = PORTRAITS.vip;
     if ($('mAvatar')) $('mAvatar').src = PORTRAITS.vip;
+    window.TVEOPEN = {
+      room: function (id) { openRoom(id); },
+      staff: function (id) { openStaff(id); },
+      ceo: function () { openCEO(); }
+    };
     TVE.onLog = function (e) { pushTalk(e); };
     renderSide();
     bindGlobal();
@@ -6697,7 +7155,7 @@ var TVE = window.TVE || {};
       }
       var panel = qp.get('panel');
       if (panel === 'commodity' || panel === 'raw') panel = 'cmdty';
-      if (panel && (panel === 'stock' || panel === 'etf' || panel === 're' || panel === 'bond' || panel === 'cmdty' || panel === 'ceo' || panel === 'atrium')) {
+      if (panel && (panel === 'stock' || panel === 'etf' || panel === 're' || panel === 'bond' || panel === 'cmdty' || panel === 'ceo' || panel === 'atrium' || panel === 'lounge')) {
         setTimeout(function () {
           openRoom(panel);
           if (qp.get('sec') === 'report') {
@@ -6718,7 +7176,8 @@ var TVE = window.TVE || {};
   /* expose for 검수 */
   window.TUIO = {
     openRoom: openRoom, openStaff: openStaff, openCEO: openCEO, close: close,
-    openStock: openStock, openETF: openETF, openRE: openRE, openBond: openBond, openCommodity: openCommodity, openAtrium: openAtrium
+    openStock: openStock, openETF: openETF, openRE: openRE, openBond: openBond, openCommodity: openCommodity, openAtrium: openAtrium,
+    openLounge: openLounge
   };
 })();
 
