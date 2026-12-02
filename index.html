@@ -3289,30 +3289,33 @@ var TVE = window.TVE || {};
         ledBack(w, h);
         ctx.textAlign = 'left'; ctx.textBaseline = 'top';
         ctx.fillStyle = '#F2C877';
-        ctx.font = '900 ' + Math.max(0.09, h * 0.15).toFixed(3) + 'px ' + FONT;
-        ctx.fillText('COMMODITIES LIVE: GOLD · SILVER · COPPER · WTI', w * 0.035, h * 0.07);
+        ctx.font = '900 ' + (h * 0.19).toFixed(3) + 'px ' + FONT;
+        ctx.fillText('COMMODITIES LIVE', w * 0.035, h * 0.05);
+        ctx.fillStyle = 'rgba(226,238,246,.62)';
+        ctx.font = '800 ' + (h * 0.115).toFixed(3) + 'px ' + FONT;
+        ctx.fillText('GOLD · SILVER · COPPER · WTI', w * 0.035, h * 0.25);
         var n = Math.min(4, mk.length), cw = (w * 0.93) / n;
         for (var i = 0; i < n; i++) {
           var m = mk[i], cx = w * 0.035 + i * cw;
           ctx.fillStyle = 'rgba(226,238,246,.6)';
-          ctx.font = '900 ' + (h * 0.085).toFixed(3) + 'px ' + FONT;
-          ctx.fillText((m.name || '') + ' · ' + (m.en || ''), cx, h * 0.36);
+          ctx.font = '900 ' + (h * 0.08).toFixed(3) + 'px ' + FONT;
+          ctx.fillText((m.name || '') + ' ' + (m.en || ''), cx, h * 0.46);
           ctx.fillStyle = 'rgba(248,244,232,.97)';
-          ctx.font = '900 ' + (h * 0.23).toFixed(3) + 'px ' + FONT;
-          ctx.fillText(m.last || '', cx, h * 0.47);
+          ctx.font = '900 ' + (h * 0.15).toFixed(3) + 'px ' + FONT;
+          ctx.fillText(m.last || '', cx, h * 0.56);
           ctx.fillStyle = m.up ? '#2FCF8B' : '#FF5F5F';
           ctx.shadowColor = m.up ? 'rgba(47,207,139,.55)' : 'rgba(255,95,95,.55)';
           ctx.shadowBlur = 4;
           ctx.font = '900 ' + (h * 0.1).toFixed(3) + 'px ' + FONT;
-          ctx.fillText(m.chg || '', cx, h * 0.79);
+          ctx.fillText(m.chg || '', cx, h * 0.76);
           ctx.shadowBlur = 0;
           if (i) {
             ctx.fillStyle = 'rgba(120,140,160,.3)';
-            ctx.fillRect(cx - w * 0.015, h * 0.4, 0.006, h * 0.45);
+            ctx.fillRect(cx - w * 0.015, h * 0.44, 0.006, h * 0.44);
           }
         }
-        ctx.fillStyle = 'rgba(226,238,246,.4)';
-        ctx.font = '700 ' + (h * 0.062).toFixed(3) + 'px ' + FONT;
+        ctx.fillStyle = 'rgba(226,238,246,.38)';
+        ctx.font = '700 ' + (h * 0.05).toFixed(3) + 'px ' + FONT;
         ctx.fillText((d && d.asOfLabel ? d.asOfLabel : '2026.12.02 기준') + ' · USD', w * 0.035, h * 0.93);
       });
     });
@@ -3709,7 +3712,7 @@ var TVE = window.TVE || {};
 
     /* ===== 🪙 원자재 본부 — COMMODITY DESK ===== */
     rug(1.9, 10.2, 7.6, 6.4, 'rgba(150,116,52,.22)', 'rgba(190,150,84,.34)');
-    commodityBoard(1.55, 9.75, 9.32, 2.35, 4.35);
+    commodityBoard(1.55, 9.75, 9.32, 2.1, 5.3);
     warTable(2.5, 11.6, 6.2, [4.0, 6.8]);
     /* 금고 · 금괴 진열 */
     prop(2.3, 10.5, function () {
