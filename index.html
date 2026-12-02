@@ -5403,7 +5403,7 @@ var TVE = window.TVE || {};
       '<div class="a">부동산 본부 <em>시세 → 실질손익 → 타이밍 → 매도/보유</em></div>' +
       '<div class="b">강민석 의장 · 윤하늘 · 오세라 — 서울·경기 6개 지역 12개 단지를 4단계로 평가해 의장이 대표님께 보고합니다.</div>' +
       '</div></div>' +
-      '<div class="miniH">🗺️ 지역 선택<span class="sp"></span><span class="x">' + esc((RE_REGIONS.filter(function (r) { return r.id === re.region; })[0] || RE_REGIONS[0]).note) + '</span></div>' +
+      '<div class="miniH">🗺️ 지역 선택<span class="sp"></span><span class="x" id="regionNote">' + esc((RE_REGIONS.filter(function (r) { return r.id === re.region; })[0] || RE_REGIONS[0]).note) + '</span></div>' +
       '<div class="regionChips">' + RE_REGIONS.map(function (r) {
         return '<button class="rchip' + (r.id === re.region ? ' on' : '') + '" data-region="' + r.id + '">' + r.name + '</button>';
       }).join('') + '</div>' +
@@ -5469,6 +5469,8 @@ var TVE = window.TVE || {};
         TVS.setRe({ pick: p2 ? p2.id : null });
         shBody.querySelectorAll('[data-region]').forEach(function (x) { x.classList.remove('on'); });
         el.classList.add('on');
+        var noteEl = $('regionNote');
+        if (noteEl) noteEl.textContent = (RE_REGIONS.filter(function (r) { return r.id === id; })[0] || RE_REGIONS[0]).note;
         $('cxList').innerHTML = cxListHtml(list, p2);
         $('cxDetail').innerHTML = p2 ? cxDetailHtml(p2) : '<div class="empty">단지가 없습니다</div>';
         bindCx();
