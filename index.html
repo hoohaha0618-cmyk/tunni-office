@@ -919,7 +919,7 @@ html,body{background:#EDF1F5}
       <div class="roster" id="roster"></div>
     </div>
 
-    <div class="note" style="text-align:center;padding:0 6px">TUNNI OFFICE · 이투니 대표 전용 패밀리 오피스<br>2026.12.03 기준 실제 시세·실거래 반영 · 결재 기록은 이 기기에만 저장됩니다</div>
+    <div class="note" style="text-align:center;padding:0 6px">TUNNI OFFICE · 이투니 대표 전용 패밀리 오피스<br>2026.12.04 08:30 기준 실제 시세·실거래 반영 · 결재 기록은 이 기기에만 저장됩니다</div>
   </aside>
 
   <nav id="mobileTabs">
@@ -1204,7 +1204,7 @@ var fearGreed = {
 };
 
 /* ============================================================
-   🏦 채권·외환 데스크 — 2026-12-03 실제 금리·환율·상품
+   🏦 채권·외환 데스크 — 2026-12-04 08:30 실제 금리·환율·상품
    출처: 연합인포맥스·연합뉴스(美·韓·日 국채), 한국은행 ECOS(환율 평균),
          서울외환시장(원/달러), iShares(TLT·SGOV·SHV), KRX(KODEX 국고채10년)
    투자 판단 자료가 아닙니다.
@@ -1256,7 +1256,7 @@ var BOND = {
       ['fxdesk', '원·엔은 820.53원입니다. 19년 최저를 이틀째 지키고 있고 10년 평균보다 17.2% 낮습니다. 엔/달러 160.9엔이라 개입 경계가 크고, 오늘 밤 고용보고서가 엔과 달러 방향을 다시 정합니다.'],
       ['bondchair', '정리합니다. 달러는 SGOV·SHV로 이자 3.9%, 엔은 820원대에서 3분할 2차까지, 국고 10년은 3.956%에서 듀레이션 8년입니다. 12/4 고용보고서와 12/9 FOMC를 보고 3차를 넣습니다.']
     ],
-    summary: '달러는 “사는” 자리가 아니라 “이자 받는” 자리이고, 환차익은 달러가 아니라 엔에서 봅니다. 12/3 원·달러는 1,321.3원(−4.9원)으로 26개월 만의 원화 강세를 기록했지만 10년 평균보다 5.5% 높고, 원·엔은 820.53원으로 19년 최저입니다. 국고 10년은 3.956%로 4%까지 4.4bp까지 다가섰고, 미 10년 5.076%·2년 4.862%로 10-2는 +21.4bp 정상 커브입니다. 12/3 뉴욕 채권은 안전자산 수요와 반도체 반등 사이에서 보합으로 끝났습니다.'
+    summary: '달러는 “사는” 자리가 아니라 “이자 받는” 자리이고, 환차익은 달러가 아니라 엔에서 봅니다. 12/3 원·달러는 1,321.3원(−4.9원)으로 26개월 만의 원화 강세를 기록했지만 10년 평균보다 5.5% 높고, 원·엔은 820.53원으로 19년 최저입니다. 국고 10년은 3.956%로 4%에 4.4bp까지 다가섰고, 미 10년 5.076%·2년 4.862%로 10-2는 +21.4bp 정상 커브입니다. 12/3 뉴욕 채권은 안전자산 수요와 반도체 반등 사이에서 보합으로 끝났습니다.'
   },
   report: {
     headline: '미 10년 5.076% 보합 · 국고 10년 3.956% — 원·달러 1,321원 26개월 최저, 원·엔 820원',
@@ -1279,7 +1279,7 @@ var BOND = {
 };
 
 /* ============================================================
-   🪙 원자재 본부 — COMMODITY DESK (금·은·구리·유가) · 2026-12-03
+   🪙 원자재 본부 — COMMODITY DESK (금·은·구리·유가) · 2026-12-04 08:30
    출처: Investing.com·COMEX·LME·NYMEX·ICE(12/3), KRX 금시장·한국수출입은행(원화 환산), 뉴시스·한국경제·서울신문(금리·재고·수급)
    ▶ 매일 시세 업데이트는 이 블록의 asOf·asOfLabel·markets[]·energy·levels[]·
      drivers[]·debate·report·products 값만 오늘 수치로 갈아 끼우면 됩니다.
@@ -3443,7 +3443,7 @@ var TVE = window.TVE || {};
         }
         ctx.fillStyle = 'rgba(226,238,246,.38)';
         ctx.font = '700 ' + (h * 0.05).toFixed(3) + 'px ' + FONT;
-        ctx.fillText((d && d.asOfLabel ? d.asOfLabel : '2026.12.03 기준') + ' · USD', w * 0.035, h * 0.93);
+        ctx.fillText((d && d.asOfLabel ? d.asOfLabel : '2026.12.04 기준') + ' · USD', w * 0.035, h * 0.93);
       });
     });
   }
@@ -6348,7 +6348,7 @@ var TVE = window.TVE || {};
     h += planChips(id, plan);
     h += '<div class="statusLine ' + cls + '" data-plan-status>' + txt +
       (ap.memo ? ' <span class="m">· “' + esc(ap.memo) + '”</span>' : '') + '</div>';
-    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 범계 1순위 유지, 주말 임장', bond: '대표 지시·메모 (선택) — 예: 달러 단기채 40% 유지, 엔은 3분할', cmdty: '대표 지시·메모 (선택) — 예: 금 2차 20%만, 은은 45달러 이하' }[id] || '대표 지시·메모 (선택)';
+    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 범계 1순위 유지, 주말 임장', bond: '대표 지시·메모 (선택) — 예: 달러 단기채 40% 유지, 엔은 3분할', cmdty: '대표 지시·메모 (선택) — 예: 금 2차 20%만, 은은 46달러 이하' }[id] || '대표 지시·메모 (선택)';
     h += '<textarea class="memoIn" id="apMemo" placeholder="' + ph + '"></textarea>';
     h += '<div class="apprBar">' +
       '<button class="btn green" style="flex:1" data-ap="approved" data-approve-main' + (plan ? '' : ' disabled') + '>' +
@@ -6730,7 +6730,7 @@ var TVE = window.TVE || {};
           '<td>' + r.diff + '</td><td><span class="vbadge ' + (r.cheap ? 'v2' : 'v4') + ' mini">' + (r.cheap ? '싸다' : '비싸다') + '</span></td></tr>';
       }).join('') + '</table>' +
       '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 달러는 10년 평균보다 5.5% 비싸지만 5년 평균보다는 2.9% 싸고, 엔은 두 평균 모두보다 12~17% 싼 19년 최저입니다. 그래서 “달러를 사서 평균만 올라도 버는” 자리는 지금 달러가 아니라 <b>엔</b>입니다.</div>' +
-      '<div class="miniH">📑 채권 상품 — 이자와 듀레이션<span class="sp"></span><span class="x">iShares · KRX 2026-12-03</span></div>' +
+      '<div class="miniH">📑 채권 상품 — 이자와 듀레이션<span class="sp"></span><span class="x">iShares · KRX 12/3 마감</span></div>' +
       '<table class="stkTable"><tr><th>상품</th><th>시장</th><th>가격</th><th>수익률</th><th>듀레이션</th></tr>' +
       b.products.map(function (p) {
         return '<tr><td><b>' + p.name + '</b><br><span class="cd">' + esc(p.note) + '</span></td>' +
