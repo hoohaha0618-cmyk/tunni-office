@@ -21,6 +21,9 @@
   --r:18px;
   --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
   --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
+  /* 하단 탭바 높이 — 홈 인디케이터 안전영역 포함. 아래 UI는 모두 이 값을 기준으로 띄운다(JS가 실제 높이로 덮어씀) */
+  --mnav-base:62px; --mnav-safe:env(safe-area-inset-bottom,0px); --mnav-total:calc(var(--mnav-base) + var(--mnav-safe));
+  --mnav-gap:10px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans);
@@ -208,8 +211,8 @@ input,textarea,select{font-family:inherit;color:inherit}
 .qbtn.amber{background:linear-gradient(150deg,#FCEED7,#F8E1BE);border-color:rgba(217,138,43,.32)}
 
 /* ================= mobile tabs ================= */
-#mobileTabs{display:none;position:absolute;left:0;right:0;bottom:0;z-index:26;height:calc(62px + env(safe-area-inset-bottom,0px));
-  padding:6px 8px env(safe-area-inset-bottom,0px);background:rgba(255,255,255,.95);backdrop-filter:blur(18px);
+#mobileTabs{display:none;position:absolute;left:0;right:0;bottom:0;z-index:26;height:var(--mnav-total);
+  padding:6px 8px var(--mnav-safe,0px);background:rgba(255,255,255,.95);backdrop-filter:blur(18px);
   border-top:1px solid var(--line);grid-template-columns:repeat(7,1fr);align-items:center}
 .mtab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;font-weight:800;color:#87978F;padding:4px 0;border-radius:10px}
 .mtab .i{font-size:17px;line-height:1}
@@ -660,11 +663,11 @@ input,textarea,select{font-family:inherit;color:inherit}
   .topspacer{flex:1}
   #side{display:none}
   #mobileTabs{display:grid}
-  #stage{padding-bottom:62px}
+  #stage{padding-bottom:var(--mnav-total)}
   #directorNote{display:none}
   #viewCtl{left:10px;top:10px;gap:5px}
   .vbtn{width:30px;height:30px;font-size:13px;border-radius:9px}
-  #mQuick{display:flex;gap:8px;position:absolute;left:10px;right:10px;bottom:72px;overflow-x:auto;padding:2px 2px 8px;z-index:14;scrollbar-width:none}
+  #mQuick{display:flex;gap:8px;position:absolute;left:10px;right:10px;bottom:calc(var(--mnav-total) + var(--mnav-gap));overflow-x:auto;padding:2px 2px 8px;z-index:14;scrollbar-width:none}
   #mQuick::-webkit-scrollbar{display:none}
   .mqCard{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.96);
     border:1px solid rgba(28,36,32,.10);box-shadow:0 6px 18px rgba(20,40,28,.14);font-size:11px;font-weight:800;color:#26332C;backdrop-filter:blur(12px)}
@@ -680,7 +683,7 @@ input,textarea,select{font-family:inherit;color:inherit}
   .btxt .t1{max-width:150px}
   .chip .lb{display:none}
   .mlb{display:inline;font-weight:900}
-  #talkWrap{left:10px;right:10px;bottom:126px;gap:6px}
+  #talkWrap{left:10px;right:10px;bottom:calc(var(--mnav-total) + var(--mnav-gap) + 66px);gap:6px}
   #talkFeed{padding:7px 10px;border-radius:12px}
   #talkFeed .tx b{max-width:38%}
   #talkFeed .tx i{font-size:11px}
@@ -691,7 +694,7 @@ input,textarea,select{font-family:inherit;color:inherit}
   #sheet{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:92vh;border-radius:22px 22px 0 0;
     animation:up .3s cubic-bezier(.2,.9,.2,1)}
   @keyframes up{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
-  .sh-body{padding:15px 15px 26px}
+  .sh-body{padding:15px 15px calc(26px + var(--mnav-safe,0px))}
   .sh-head{padding:15px 16px 12px}
   .sh-title{font-size:17px}
   .planGrid{grid-template-columns:1fr}
@@ -714,6 +717,7 @@ input,textarea,select{font-family:inherit;color:inherit}
   .rulerT th,.rulerT td{padding:6px 6px;font-size:9.4px}
   .staffHero img{width:70px;height:70px;border-radius:18px}
   .sh-foot{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(var(--mnav-total) + 14px)}
   .briefSummary{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:420px){
@@ -7210,6 +7214,33 @@ var TVE = window.TVE || {};
     /* 대표·직원을 화면에 알리기 위한 첫 안내 */
     setTimeout(function () { pushTalk({ place: '🏛️ 오피스', who: '한도윤 의장', text: '대표님, 리밸런싱 창 3분 남았습니다. 결재 다섯 건 먼저 봐 주세요.' }); }, 1800);
   }
+  /* ---------------- 하단 탭바 실측 동기화 ----------------
+     홈 화면(standalone)에서는 홈 인디케이터 안전영역만큼 탭바가 더 높아진다.
+     실제 높이를 재서 --mnav-total에 넣어 위쪽 칩 줄·토의 바가 탭바에 가려지지 않게 한다. */
+  function syncNavHeight() {
+    var t = $('mobileTabs');
+    if (!t) return;
+    var h = t.getBoundingClientRect().height;
+    if (!h) { document.documentElement.style.removeProperty('--mnav-total'); return; }
+    var px = Math.round(h) + 'px';
+    if (document.documentElement.style.getPropertyValue('--mnav-total') !== px) {
+      document.documentElement.style.setProperty('--mnav-total', px);
+    }
+  }
+  function queueNavHeight() {
+    if (window.requestAnimationFrame) requestAnimationFrame(syncNavHeight);
+    else setTimeout(syncNavHeight, 60);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', queueNavHeight);
+  else queueNavHeight();
+  window.addEventListener('resize', queueNavHeight);
+  window.addEventListener('load', queueNavHeight);
+  window.addEventListener('orientationchange', function () { setTimeout(syncNavHeight, 250); });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', queueNavHeight);
+    window.visualViewport.addEventListener('scroll', queueNavHeight);
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
