@@ -2592,6 +2592,7 @@ var TVS = (function () {
     var cp = approvalOf('cmdty');
     var cd = (typeof COMMODITY_DESK !== 'undefined' && COMMODITY_DESK) ? COMMODITY_DESK : null;
     var mk = cd && cd.markets ? cd.markets : [];
+    var lv = cd && cd.levels ? cd.levels : [];
     function q(i) { return mk[i] || { name: '', last: '', chg: '', up: null, note: '' }; }
     return [
       { id: 'stock', emoji: '📈', name: '주식 본부', headline: m.report.headline,
@@ -2610,7 +2611,7 @@ var TVS = (function () {
         sub: '미 10년 5.016% · 국고 10년 3.929% · 원·달러 1,318.2원 · 원·엔 822.8원',
         approval: bp },
       { id: 'cmdty', emoji: '🪙', name: '원자재 본부',
-        headline: '금 ' + q(0).last + ' 고점 대비 −35% · WTI ' + q(3).last + ' (' + q(3).chg + ') — 금 2차 분할, 유가 추격 금지',
+        headline: '금 ' + q(0).last + ' 고점 대비 ' + (lv[0] ? lv[0].from : '') + ' · WTI ' + q(3).last + ' (' + q(3).chg + ') — 금 2차 분할, 유가 추격 금지',
         sub: '은 ' + q(1).last + ' · 구리 ' + q(2).last + (cd && cd.krx ? ' · 원화 금 ' + cd.krx.gold : ''),
         note: q(0).chg, up: q(0).up, approval: cp }
     ];
