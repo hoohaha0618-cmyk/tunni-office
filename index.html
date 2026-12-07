@@ -2033,7 +2033,7 @@ var TALK_GROUPS = [
       ['cmdchair', '한 번에 안 사네. 3분할 2차까지. 중앙은행은 3분기에 321t을 샀고 ETF에는 310억 달러가 들어왔어.'],
       ['cmdmetal', '그럼 은은요? 46.24달러로 이틀 만에 반등했고 고점에서 62% 빠졌으며 금은비가 82.0입니다. 저는 오히려 은을 보는데요.'],
       ['cmdchair', '은은 태양광 수요가 21% 줄었어. 산업 수요가 빠지면 금은비는 더 벌어질 수 있어.'],
-      ['cmdmetal', '동의합니다. 은은 46달러 이하에서만, 유가는 10% 이내로. 오늘 결론은 그걸로 올리죠.']
+      ['cmdmetal', '동의합니다. 은은 45달러 이하에서만, 유가는 10% 이내로. 오늘 결론은 그걸로 올리죠.']
     ]
   },
   {
@@ -6363,7 +6363,7 @@ var TVE = window.TVE || {};
     h += planChips(id, plan);
     h += '<div class="statusLine ' + cls + '" data-plan-status>' + txt +
       (ap.memo ? ' <span class="m">· “' + esc(ap.memo) + '”</span>' : '') + '</div>';
-    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 범계 1순위 유지, 주말 임장', bond: '대표 지시·메모 (선택) — 예: 달러 단기채 40% 유지, 엔은 3분할', cmdty: '대표 지시·메모 (선택) — 예: 금 2차 20%만, 은은 46달러 이하' }[id] || '대표 지시·메모 (선택)';
+    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 범계 1순위 유지, 주말 임장', bond: '대표 지시·메모 (선택) — 예: 달러 단기채 40% 유지, 엔은 3분할', cmdty: '대표 지시·메모 (선택) — 예: 금 2차 20%만, 은은 45달러 이하' }[id] || '대표 지시·메모 (선택)';
     h += '<textarea class="memoIn" id="apMemo" placeholder="' + ph + '"></textarea>';
     h += '<div class="apprBar">' +
       '<button class="btn green" style="flex:1" data-ap="approved" data-approve-main' + (plan ? '' : ' disabled') + '>' +
