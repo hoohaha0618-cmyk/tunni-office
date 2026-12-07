@@ -2,7 +2,7 @@
    TUNNI OFFICE — data layer (Private Family Office)
    ============================================================ */
 var BOSS = {
-  name: '이투니', en: 'LEE KUNSEUNG', title: '대표',
+  name: '이투니', en: 'TUNNI', title: '대표',
   since: '2026년 11월', no: '0001'
 };
 
