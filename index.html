@@ -6365,7 +6365,7 @@ var TVE = window.TVE || {};
     h += planChips(id, plan);
     h += '<div class="statusLine ' + cls + '" data-plan-status>' + txt +
       (ap.memo ? ' <span class="m">· “' + esc(ap.memo) + '”</span>' : '') + '</div>';
-    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 범계 1순위 유지, 주말 임장', bond: '대표 지시·메모 (선택) — 예: 달러 단기채 40% 유지, 엔은 3분할', cmdty: '대표 지시·메모 (선택) — 예: 금 2차 20%만, 은은 45달러 이하' }[id] || '대표 지시·메모 (선택)';
+    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 범계 1순위 유지, 주말 임장', bond: '대표 지시·메모 (선택) — 예: 달러 단기채 40% 유지, 엔은 3분할', cmdty: '대표 지시·메모 (선택) — 예: 금 2차 20%만, 은은 44달러 이하' }[id] || '대표 지시·메모 (선택)';
     h += '<textarea class="memoIn" id="apMemo" placeholder="' + ph + '"></textarea>';
     h += '<div class="apprBar">' +
       '<button class="btn green" style="flex:1" data-ap="approved" data-approve-main' + (plan ? '' : ' disabled') + '>' +
