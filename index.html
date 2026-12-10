@@ -6289,7 +6289,7 @@ var TVE = window.TVE || {};
           '<div class="am' + (f.up ? '' : ' down') + '">' + f.amt + '</div></div>' +
           '<div style="font-size:9px;color:#7C8B85;margin:-3px 0 7px 105px">' + esc(f.msg) + '</div>';
       }).join('') +
-      '<div class="miniH">🔎 주도 종목 · 현재가<span class="sp"></span><span class="x">12/10 종가 · 한국·미국</span></div>' +
+      '<div class="miniH">🔎 주도 종목 · 현재가<span class="sp"></span><span class="x">국내 12/10 종가</span></div>' +
       '<table class="stkTable"><tr><th>종목</th><th>시장</th><th>현재가</th><th>등락</th></tr>' +
       md.stocks.map(function (s) {
         return '<tr><td><b>' + s.name + '</b><br><span class="cd">' + s.code + ' · ' + s.tag + '</span></td>' +
@@ -6759,8 +6759,8 @@ var TVE = window.TVE || {};
           '<td>' + r.avg + '</td><td class="' + (r.cheap ? 'up' : 'down') + '">' + r.now + '</td>' +
           '<td>' + r.diff + '</td><td><span class="vbadge ' + (r.cheap ? 'v2' : 'v4') + ' mini">' + (r.cheap ? '싸다' : '비싸다') + '</span></td></tr>';
       }).join('') + '</table>' +
-      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 달러는 10년 평균보다 5.5% 비싸지만 5년 평균보다는 2.9% 싸고, 엔은 두 평균 모두보다 12.6~17.3% 싼 19년 최저권(819.44원)입니다. 코스피가 1.71% 오른 날에도 국고 10년은 3.719%로 내려 장기물 금리는 오히려 낮아졌습니다. “달러를 사서 평균만 올라도 버는” 자리는 지금 달러가 아니라 <b>엔</b>입니다.</div>' +
-      '<div class="miniH">📑 채권 상품 — 이자와 듀레이션<span class="sp"></span><span class="x">iShares 12/9 · KRX 12/10 마감</span></div>' +
+      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 원·달러는 10년 평균보다 ' + esc(b.fx.usd.pos10) + ', 5년 평균보다는 ' + esc(b.fx.usd.pos5) + '이고, 원·엔은 10년 평균 대비 ' + esc(b.fx.jpy.pos10) + '·5년 평균 대비 ' + esc(b.fx.jpy.pos5) + '입니다. 평균으로 되돌아갈 여지가 큰 쪽은 엔입니다. “달러를 사서 평균만 올라도 버는” 자리는 지금 달러가 아니라 엔입니다.</div>' +
+      '<div class="miniH">📑 채권 상품 — 이자와 듀레이션<span class="sp"></span><span class="x">iShares 12/10 · KRX 12/10 마감</span></div>' +
       '<table class="stkTable"><tr><th>상품</th><th>시장</th><th>가격</th><th>수익률</th><th>듀레이션</th></tr>' +
       b.products.map(function (p) {
         return '<tr><td><b>' + p.name + '</b><br><span class="cd">' + esc(p.note) + '</span></td>' +
@@ -6835,10 +6835,10 @@ var TVE = window.TVE || {};
       '<div class="ko">' + esc(e.note) + '</div></div>' +
       '<div class="miniH">🇰🇷 원화 환산 — 국내에서 살 때<span class="sp"></span><span class="x">KRX 금시장 · 매매기준율</span></div>' +
       '<div class="kv">' +
-      '<div class="c"><div class="l">금 1g (KRX)</div><div class="v">' + esc(c.krx.gold) + '</div><div class="d">12/10 종가 · 고점 대비 ' + esc(c.levels[0] ? c.levels[0].from : '') + '</div></div>' +
+      '<div class="c"><div class="l">금 1g (KRX)</div><div class="v">' + esc(c.krx.gold) + '</div><div class="d">KRX 최근 종가 · 고점 대비 ' + esc(c.levels[0] ? c.levels[0].from : '') + '</div></div>' +
       '<div class="c"><div class="l">금 한 돈 (3.75g)</div><div class="v">' + esc(c.krx.goldDon) + '</div><div class="d">세공비·부가세 별도</div></div>' +
       '<div class="c"><div class="l">은 1g</div><div class="v">' + esc(c.krx.silverG) + '</div><div class="d down">국제 은 환산 참고값</div></div>' +
-      '<div class="c"><div class="l">원·달러</div><div class="v">' + esc(c.krx.fx) + '</div><div class="d">12/10 15:30 종가</div></div>' +
+      '<div class="c"><div class="l">원·달러</div><div class="v">' + esc(c.krx.fx) + '</div><div class="d">서울·역외 최근 종가</div></div>' +
       '</div>' +
       '<div style="font-size:9.6px;color:var(--muted);margin-top:5px">* ' + esc(c.krx.note) + '</div>' +
       '<div class="miniH">📉 2026년 고점 대비 — “싸다”를 숫자로<span class="sp"></span><span class="x">1월·9월 고점 기준</span></div>' +
@@ -6874,7 +6874,7 @@ var TVE = window.TVE || {};
       '<ul>' + c.report.insights.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<div class="actionBox">🎯 <b>오늘의 액션</b> · ' + esc(c.report.action) + '</div>' +
       '<div class="riskBox"><b>⚠️ 리스크</b><br>' + c.report.risks.map(esc).join('<br>') + '</div></div>' +
-      '<div class="miniH">🧷 원자재 상품 — 국내 상장<span class="sp"></span><span class="x">12/10 종가 · 한국·미국</span></div>' +
+      '<div class="miniH">🧷 원자재 상품 — 국내 상장<span class="sp"></span><span class="x">국내 12/10 종가</span></div>' +
       '<table class="stkTable"><tr><th>상품</th><th>시장</th><th>가격</th><th>비고</th></tr>' +
       c.products.map(function (p) {
         return '<tr><td><b>' + esc(p.name) + '</b></td><td><span class="tag">' + esc(p.mkt) + '</span></td>' +
