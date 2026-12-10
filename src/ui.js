@@ -303,7 +303,7 @@
     h += planChips(id, plan);
     h += '<div class="statusLine ' + cls + '" data-plan-status>' + txt +
       (ap.memo ? ' <span class="m">· “' + esc(ap.memo) + '”</span>' : '') + '</div>';
-    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 범계 1순위 유지, 주말 임장', bond: '대표 지시·메모 (선택) — 예: 달러 단기채 40% 유지, 엔은 3분할', cmdty: '대표 지시·메모 (선택) — 예: 금 2차 20%만, 은은 45달러 이하' }[id] || '대표 지시·메모 (선택)';
+    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 범계 1순위 유지, 주말 임장', bond: '대표 지시·메모 (선택) — 예: 달러 단기채 40% 유지, 엔은 3분할', cmdty: '대표 지시·메모 (선택) — 예: 금 2차 20%만, 은은 43달러 이하' }[id] || '대표 지시·메모 (선택)';
     h += '<textarea class="memoIn" id="apMemo" placeholder="' + ph + '"></textarea>';
     h += '<div class="apprBar">' +
       '<button class="btn green" style="flex:1" data-ap="approved" data-approve-main' + (plan ? '' : ' disabled') + '>' +
@@ -773,7 +773,7 @@
           '<td>' + esc(r.high) + '</td><td class="' + (r.cheap ? 'up' : 'down') + '">' + esc(r.now) + '</td>' +
           '<td class="down">' + esc(r.from) + '</td><td class="' + (String(r.year).charAt(0) === '−' || String(r.year).charAt(0) === '-' ? 'down' : 'up') + '">' + esc(r.year) + '</td></tr>';
       }).join('') + '</table>' +
-      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 고점 대비 낙폭이 크다는 것과 지금이 바닥이라는 것은 다릅니다. 금·은은 금리(미 10년 4.931%, 실질 2.8%대)와 22:30 CPI가, 구리는 LME 12,329달러/t(12/9 +1.31%)와 중국 수입(+17%)이, 유가는 공급(IEA 과잉 전망·재고 5주 연속 증가·아람코 가격 인하)이 방향을 정합니다.</div>' +
+      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 고점 대비 낙폭이 크다는 것과 지금이 바닥이라는 것은 다릅니다. 금·은은 금리와 달러(미 10년 4.919%, 실질 2.77%, 달러인덱스 105.69)가, 구리는 LME 재고와 중국 수입(+17%)이, 유가는 공급(IEA 과잉 전망·재고 5주 연속 증가·아람코 가격 인하)이 방향을 정합니다.</div>' +
       '<div class="cmdDrv">' + c.drivers.map(function (d) {
         return '<div class="pat"><div class="en">' + d.emoji + ' ' + esc(d.k) + '<br><b>' + esc(d.v) + '</b></div>' +
           '<div class="ko">' + esc(d.d) + '</div></div>';
