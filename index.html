@@ -1402,6 +1402,7 @@ var MARKET_DAYS = [
       { k: 'SOX', v: '8,794.95', chg: '−4.69%', up: false, note: '12/10 마감 · −433.20p · 전일 +3.29% 반납 · 엔비디아 −5.46%·AMD −6.94%·인텔 −7.42%·SK하이닉스 ADR −6.85%' },
       { k: 'USD/KRW', v: '1,332.1', chg: '+0.82%', up: true, note: '12/11 간밤 역외·야간 종가 · 12/10 서울 종가 1,321.2원 대비 +10.9원 · 달러인덱스 105.69(21개월 최고) · NDF 1개월 1,331.0원' }
     ],
+    flowsLabel: '뉴욕 12/10 업종 · 뉴욕 마감 (한국은 09:00 개장 전)',
     flows: [
       { s: '반도체', amt: '−4.69%', pct: 6, up: false, msg: '엔비디아 −5.46%·마이크론 −3.97%·AMD −6.94%·인텔 −7.42%·SK하이닉스 ADR −6.85% — 엔스케일 데이터센터 중단에 투매' },
       { s: '반도체 장비', amt: '−7.5%', pct: 4, up: false, msg: 'AMAT −8.92%·램리서치 −7.22%·ASML −4.75% — AI 설비 발주 지연 우려가 가장 먼저 반영' },
@@ -6282,7 +6283,7 @@ var TVE = window.TVE || {};
           }).join('') + '<span class="pin" style="left:' + fg.score + '%"></span></div>' +
           '</div></div>';
       })() +
-      '<div class="miniH">📐 업종별 등락<span class="sp"></span><span class="x">12/10 코스피 업종 · 한국 장 마감</span></div>' +
+      '<div class="miniH">📐 업종별 등락<span class="sp"></span><span class="x">' + esc(md.flowsLabel || '업종 · 최근 마감') + '</span></div>' +
       md.flows.map(function (f) {
         return '<div class="flowRow"><div class="nm">' + f.s + '</div><div class="tr"><div class="fl' + (f.up ? '' : ' down') + '" style="width:' + f.pct + '%"></div></div>' +
           '<div class="am' + (f.up ? '' : ' down') + '">' + f.amt + '</div></div>' +
