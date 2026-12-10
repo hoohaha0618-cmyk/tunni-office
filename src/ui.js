@@ -1,0 +1,1212 @@
+/* ============================================================
+   TUNNI OFFICE — UI layer
+   ============================================================ */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var sheetRoot = $('sheetRoot'), sheet = $('sheet'), shBody = $('shBody'), shFoot = $('shFoot');
+  var shTitle = $('shTitle'), shSub = $('shSub'), shKicker = $('shKicker');
+  var S = TVS.S;
+  var sheetView = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function money(n) { return TVS.money(n); }
+  function vTone(badge) {
+    return badge === '적극 저평가' ? 'v1' : badge === '저평가' ? 'v2' : badge === '적정' ? 'v3' : badge === '고평가' ? 'v4' : 'v5';
+  }
+  function pctIn(v, lo, hi) { return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)); }
+  var toastT = null;
+  function toast(msg, icon) {
+    var t = $('toast');
+    $('toastTxt').innerHTML = msg;
+    t.querySelector('.i').textContent = icon || '✅';
+    t.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.classList.remove('on'); }, 3400);
+  }
+  if (window.TVV) TVV.setNotify(toast);
+  var actx = null;
+  function sfx(kind) {    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.connect(g); g.connect(actx.destination);
+      o.frequency.value = kind === 'ok' ? 640 : kind === 'no' ? 240 : 480;
+      o.type = 'sine';
+      g.gain.setValueAtTime(0.0001, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.04, actx.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.16);
+      o.start(); o.stop(actx.currentTime + 0.18);
+    } catch (e) { }
+  }
+
+  /* ---------------- sheet ---------------- */
+  function show(o) {
+    sheetView = o.view || null;
+    sheet.className = o.cls || '';
+    shKicker.textContent = o.kicker || 'TUNNI OFFICE';
+    shTitle.innerHTML = o.title || '';
+    shSub.innerHTML = o.sub || '';
+    shSub.style.display = o.sub ? 'block' : 'none';
+    shBody.className = 'sh-body' + (o.bodyClass ? ' ' + o.bodyClass : '');
+    shBody.innerHTML = o.body || '';
+    shBody.scrollTop = 0;
+    if (window.TVV) TVV.attach(shBody);   /* 모든 지시·메모 입력창에 🎤 부착 */
+    if (o.foot) { shFoot.style.display = 'flex'; shFoot.innerHTML = o.foot; }
+    else { shFoot.style.display = 'none'; shFoot.innerHTML = ''; }
+    sheetRoot.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    if (o.after) setTimeout(o.after, 20);
+  }
+  function close() {
+    if (window.TVV) TVV.stopAll();
+    sheetRoot.classList.remove('on');
+    sheet.className = '';
+    sheetView = null;
+    renderSide();
+    if (window.TVE && TVE.refresh) TVE.refresh();
+  }
+  $('shClose').onclick = close;
+  $('scrim').onclick = close;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  /* ---------------- side panel ---------------- */
+  function statusPill(st) {
+    var cls = st === 'approved' ? 'appr' : st === 'hold' ? 'hold' : st === 'revise' ? 'rev' : 'pend';
+    return '<span class="st ' + cls + '">' + TVS.statusKo(st) + '</span>';
+  }
+  function renderSide() {
+    var pend = TVS.pendingCount(), appr = TVS.approvedCount();
+    $('vcPending').innerHTML = pend + '<small>건</small>';
+    $('vcApproved').innerHTML = appr + '<small>건</small>';
+    var prog = Math.round(appr / 5 * 100);
+    $('vcProg').style.width = prog + '%';
+    $('vcProgTxt').textContent = prog + '%';
+    $('vcBriefDate').textContent = (TVS.today().getMonth() + 1) + '/' + TVS.today().getDate();
+    $('topCnt').textContent = pend;
+    $('topCnt').style.display = pend ? '' : 'none';
+    $('mlbCount').textContent = pend;
+    if ($('quickHint')) $('quickHint').textContent = pend ? '결재 ' + pend + '건 대기' : '오늘 결재 완료';
+
+    var b = TVS.briefing();
+    $('briefList').innerHTML = b.map(function (x) {
+      var chg = x.up == null ? '' : '<span class="chg" style="color:' + (x.up ? '#2C7A4F' : '#BF5340') + '">' + esc(x.note || '') + '</span>';
+      return '<div class="briefRow" data-desk="' + x.id + '"><div class="em">' + x.emoji + '</div>' +
+        '<div class="tx"><div class="a">' + x.name + ' ' + chg + '</div><div class="b">' + esc(x.headline) + '</div></div>' +
+        statusPill(x.approval.status) + '</div>';
+    }).join('');
+    $('briefList').querySelectorAll('[data-desk]').forEach(function (el) {
+      el.onclick = function () { openRoom(el.getAttribute('data-desk')); };
+    });
+
+    $('roster').innerHTML = STAFF.map(function (st) {
+      return '<div class="staffTile" data-staff="' + st.id + '">' +
+        '<img src="' + PORTRAITS[st.photo] + '" alt="' + esc(st.name) + '">' +
+        '<div class="n">' + st.name + '</div><div class="r">' + (st.short || st.role) + '</div></div>';
+    }).join('');
+    $('roster').querySelectorAll('[data-staff]').forEach(function (el) {
+      el.onclick = function () { openStaff(el.getAttribute('data-staff')); };
+    });
+
+    var badge = $('approveBadge');
+    if (pend > 0) {
+      badge.classList.add('on');
+      $('abCnt').textContent = pend + '건';
+      var btx = badge.querySelector('.tx'); if (btx) btx.textContent = '오늘의 결재 대기';
+    } else badge.classList.remove('on');
+
+    if ($('mQuick')) {
+      $('mQuick').innerHTML =
+        '<button class="mqCard rec" data-q="approve"><span class="e">🗂️</span><span>결재함<span class="s">' + (pend ? pend + '건 대기' : '완료') + '</span></span></button>' +
+        '<button class="mqCard" data-q="stock"><span class="e">📈</span><span>주식 본부<span class="s">3인 토론</span></span></button>' +
+        '<button class="mqCard" data-q="etf"><span class="e">💰</span><span>ETF 본부<span class="s">월배당 시뮬</span></span></button>' +
+        '<button class="mqCard" data-q="re"><span class="e">🏢</span><span>부동산 본부<span class="s">저평가·4단계</span></span></button>' +
+        '<button class="mqCard" data-q="bond"><span class="e">🏦</span><span>채권·외환<span class="s">금리·환율</span></span></button>' +
+        '<button class="mqCard" data-q="cmdty"><span class="e">🪙</span><span>원자재<span class="s">금·은·구리·WTI</span></span></button>' +
+        '<button class="mqCard" data-q="atrium"><span class="e">📊</span><span>트레이딩 플로어<span class="s">크로스 토의</span></span></button>' +
+        '<button class="mqCard" data-q="lounge"><span class="e">☕</span><span>라운지 · 쉼터<span class="s">13인 휴식 현황</span></span></button>';
+      $('mQuick').querySelectorAll('[data-q]').forEach(function (el) {
+        el.onclick = function () {
+          var q = el.getAttribute('data-q');
+          if (q === 'approve') openCEO();
+          else if (q === 'atrium') openRoom('atrium');
+          else openRoom(q);
+        };
+      });
+    }
+    renderDirectorNote();
+  }
+
+  function renderDirectorNote() {
+    var box = $('directorNote');
+    var b = TVS.briefing();
+    var pend = TVS.pendingCount();
+    if (!box) return;
+    $('dnBody').innerHTML = pend
+      ? '대표님, 오늘 <b>' + pend + '건</b>의 결재가 남았습니다.<br>' + esc(b[0].headline)
+      : '오늘 ' + b.length + '건 결재를 모두 마쳤습니다. 다섯 본부가 승인 내용대로 실행 중입니다.';
+    $('dnFoot').innerHTML = '💼 한도윤 의장 · ' + TVS.dateLabel();
+    box.classList.remove('hidden');
+  }
+  $('dnClose').onclick = function () { $('directorNote').classList.add('hidden'); };
+  /* ---------------- room router ---------------- */
+  function openRoom(id) {
+    if (id === 'ceo') return openCEO();
+    if (id === 'stock') return openStock();
+    if (id === 'etf') return openETF();
+    if (id === 're') return openRE();
+    if (id === 'bond') return openBond();
+    if (id === 'cmdty') return openCommodity();
+    if (id === 'atrium') return openAtrium();
+    if (id === 'lounge') return openLounge();
+    openCEO();
+  }
+
+  /* ============================================================
+     📈 주식 본부
+     ============================================================ */
+  function stanceOf(md, id) {
+    var v = md.debate.verdict;
+    if (v.pro === id) return ['pro', '찬성'];
+    if (v.con === id) return ['con', '반대'];
+    return ['mid', '중립'];
+  }
+  function openStock() {
+    var md = TVS.marketDay();
+    var ap = TVS.approvalOf('stock');
+    var people = ['buffett', 'munger', 'wood'].map(function (id) {
+      for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === id) return STAFF[i];
+    });
+    var body =
+      '<div class="placeHero"><div class="em">📈</div><div class="tx">' +
+      '<div class="k">STOCK INVESTMENT DESK · 3 PERSONAS</div>' +
+      '<div class="a">주식 본부 <em>가치 · 리스크 · 성장의 3인 토론</em></div>' +
+      '<div class="b">' + people.map(function (p) { return p.name; }).join(' · ') + ' — 오늘의 주제: <b>' + esc(md.debate.topic) + '</b></div>' +
+      '</div></div>' +
+      '<div class="miniH">📊 오늘의 지수<span class="sp"></span><span class="x">' + esc(md.asOfLabel || TVS.dateLabel()) + '</span></div>' +
+      '<div class="idxGrid">' + md.indices.map(function (x) {
+        return '<div class="idx"><div class="k">' + x.k + '</div><div class="v">' + x.v + '</div>' +
+          '<div class="c ' + (x.up ? 'up' : 'down') + '">' + x.chg + '</div><div class="n">' + esc(x.note) + '</div></div>';
+      }).join('') + '</div>' +
+      (function () {
+        var fg = TVS.fearGreed();
+        var segs = [[25, '#FF5F5F'], [20, '#FFA33C'], [10, '#F2C877'], [20, '#5BD98C'], [25, '#2FCF8B']];
+        return '<div class="miniH">😱 CNN 공포·탐욕 지수<span class="sp"></span><span class="x">' + esc(fg.updatedAt || fg.source) + '</span></div>' +
+          '<div class="fgCard">' +
+          '<div class="s" style="color:' + fg.tone.color + '">' + fg.shown + '</div>' +
+          '<div class="m">' +
+          '<div class="lb" style="color:' + fg.tone.color + '">' + esc(fg.ratingKo) +
+          '<span>' + esc(String(fg.label).toUpperCase()) + '</span></div>' +
+          '<div class="sub">전일 ' + (fg.previousClose == null ? '—' : Math.round(fg.previousClose)) +
+          ' · 1주 전 ' + (fg.weekAgo == null ? '—' : Math.round(fg.weekAgo)) +
+          ' · 1개월 전 ' + (fg.monthAgo == null ? '—' : Math.round(fg.monthAgo)) +
+          ' · ' + esc(fg.asOf || '') + '</div>' +
+          '<div class="fgGauge">' + segs.map(function (s) {
+            return '<i style="flex:0 0 ' + s[0] + '%;background:' + s[1] + '"></i>';
+          }).join('') + '<span class="pin" style="left:' + fg.score + '%"></span></div>' +
+          '</div></div>';
+      })() +
+      '<div class="miniH">📐 업종별 등락<span class="sp"></span><span class="x">' + esc(md.flowsLabel || '업종 · 최근 마감') + '</span></div>' +
+      md.flows.map(function (f) {
+        return '<div class="flowRow"><div class="nm">' + f.s + '</div><div class="tr"><div class="fl' + (f.up ? '' : ' down') + '" style="width:' + f.pct + '%"></div></div>' +
+          '<div class="am' + (f.up ? '' : ' down') + '">' + f.amt + '</div></div>' +
+          '<div style="font-size:9px;color:#7C8B85;margin:-3px 0 7px 105px">' + esc(f.msg) + '</div>';
+      }).join('') +
+      '<div class="miniH">🔎 주도 종목 · 현재가<span class="sp"></span><span class="x">12/10 종가 · 한국·미국</span></div>' +
+      '<table class="stkTable"><tr><th>종목</th><th>시장</th><th>현재가</th><th>등락</th></tr>' +
+      md.stocks.map(function (s) {
+        return '<tr><td><b>' + s.name + '</b><br><span class="cd">' + s.code + ' · ' + s.tag + '</span></td>' +
+          '<td><span class="tag">' + s.mkt + '</span></td>' +
+          '<td class="' + (s.up ? 'up' : 'down') + '">' + s.amt + '</td>' +
+          '<td class="' + (s.up ? 'up' : 'down') + '">' + s.chg + '</td></tr>';
+      }).join('') + '</table>' +
+      '<div class="miniH">🔥 3인 찬반 토론<span class="sp"></span><span class="x">' + esc(md.debate.topic) + '</span></div>' +
+      '<div class="debate">' + md.debate.lines.map(function (ln) {
+        var st = null;
+        for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === ln[0]) st = STAFF[i];
+        var sp = stanceOf(md, ln[0]);
+        return '<div class="row"><img src="' + PORTRAITS[st.photo] + '" alt="">' +
+          '<div class="tx"><div class="hd"><span class="nm">' + st.name + '</span><span class="st ' + sp[0] + '">' + sp[1] + '</span></div>' +
+          '<div class="e">' + esc(ln[1]) + '</div></div></div>';
+      }).join('') + '</div>' +
+      '<div class="miniH">🧾 토론 결론<span class="sp"></span><span class="x">의장 없이 3인 합의</span></div>' +
+      '<div class="reportCard"><div class="h">DEBATE SUMMARY</div><div class="b">' + esc(md.debate.summary) + '</div></div>' +
+      '<div id="reportBlock"><div class="miniH">📨 대표님 일일 보고서<span class="sp"></span><span class="x">16:30 상신</span></div>' +
+      '<div class="reportCard"><div class="h">DAILY REPORT · ' + TVS.dateLabel() + '</div>' +
+      '<div class="b">' + esc(md.report.headline) + '</div>' +
+      '<div style="font-size:11.2px;line-height:1.6;color:#41504A;margin-top:7px">' + esc(md.report.summary) + '</div>' +
+      '<ul>' + md.report.insights.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<div class="actionBox">🎯 <b>오늘의 액션</b> · ' + esc(md.report.action) + '</div>' +
+      '<div class="riskBox"><b>⚠️ 리스크</b><br>' + md.report.risks.map(esc).join('<br>') + '</div></div></div>' +
+      approvalBlock('stock', ap);
+
+    show({
+      view: 'stock', cls: 'wide', kicker: 'STOCK DESK · DAILY REPORT',
+      title: '📈 주식 본부 · 오늘의 시장 보고',
+      sub: esc(md.asOfLabel || TVS.dateLabel()) + ' · ' + esc(md.tag) + ' · 3인 토론 → 대표 결재',
+      body: body,
+      foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함에서 5건 한 번에 보기</button>' +
+        '<button class="btn ghost" data-go="atrium">📊 트레이딩 플로어</button>',
+      after: function () { bindApproval('stock'); bindFoot(); }
+    });
+  }
+
+  function planChips(desk, cur) {
+    var l = TVS.planList(desk);
+    var info = cur ? TVS.planInfo(desk, cur) : null;
+    return '<div class="planChips">' + l.map(function (p) {
+      return '<button class="pchip' + (cur === p.id ? ' on' : '') + '" data-pick="' + p.id + '">' +
+        (p.rec ? '<span class="rec">의장 추천</span>' : '') +
+        '<span class="id">' + p.id + '안</span><span class="nm">' + esc(p.name) + '</span></button>';
+    }).join('') + '</div>' +
+      '<div class="planWho" data-plan-who>' + esc(info ? (info.who + ' · ' + info.line) : '아래 A·B·C안 중 하나를 선택해 주세요') + '</div>';
+  }
+  function bindPlanChips(desk, afterPick, root) {
+    var box = root || shBody;
+    box.querySelectorAll('[data-pick]').forEach(function (el) {
+      el.onclick = function () {
+        TVS.setDeskPlan(desk, el.getAttribute('data-pick'));
+        if (afterPick) afterPick(); else refreshPlanUI(desk);
+      };
+    });
+  }
+  function refreshPlanUI(desk) {
+    var plan = TVS.planOf(desk);
+    var info = plan ? TVS.planInfo(desk, plan) : null;
+    shBody.querySelectorAll('[data-pick]').forEach(function (x) {
+      x.classList.toggle('on', x.getAttribute('data-pick') === plan);
+    });
+    shBody.querySelectorAll('[data-plan-who]').forEach(function (w) {
+      w.textContent = info ? (info.who + ' · ' + info.line) : '아래 A·B·C안 중 하나를 선택해 주세요';
+    });
+    shBody.querySelectorAll('[data-plan-status]').forEach(function (st) {
+      if (plan) { st.className = 'statusLine pend'; st.innerHTML = '⏳ 제안 ' + plan + '안 결재 대기 — 아래 버튼으로 승인'; }
+    });
+    shBody.querySelectorAll('[data-approve-main]').forEach(function (b) {
+      b.disabled = !plan; b.innerHTML = plan ? '💼 ' + plan + '안 대표 승인' : '안을 먼저 선택해 주세요';
+    });
+    renderSide();
+  }
+  function approvalBlock(id, ap) {
+    var label = TVS.DESK_META[id].short;
+    var plan = ap.plan || TVS.planOf(id);
+    var info = plan ? TVS.planInfo(id, plan) : null;
+    var cls = ap.status === 'approved' ? 'appr' : ap.status === 'hold' ? 'hold' : ap.status === 'revise' ? 'rev' : 'pend';
+    var txt;
+    if (ap.status === 'approved') txt = '✅ 승인 완료' + (info ? ' · ' + plan + '안 · ' + info.name : '');
+    else if (ap.status === 'hold') txt = '⏸ 보류' + (info ? ' · ' + plan + '안' : '');
+    else if (ap.status === 'revise') txt = '✏️ 수정 요청' + (info ? ' · ' + plan + '안' : '');
+    else txt = plan ? '⏳ 제안 ' + plan + '안 결재 대기 — 아래 버튼으로 승인' : '👆 A·B·C안 중 하나를 선택해 주세요';
+    var h = '<div class="miniH">🗂️ 대표 결재<span class="sp"></span><span class="x">' + esc(label) + '</span></div>';
+    h += planChips(id, plan);
+    h += '<div class="statusLine ' + cls + '" data-plan-status>' + txt +
+      (ap.memo ? ' <span class="m">· “' + esc(ap.memo) + '”</span>' : '') + '</div>';
+    var ph = { stock: '대표 지시·메모 (선택) — 예: 손절선 -8% 유지, 내일 다시 보고', etf: '대표 지시·메모 (선택) — 예: C안 중심, A안 30% 병행', re: '대표 지시·메모 (선택) — 예: 범계 1순위 유지, 주말 임장', bond: '대표 지시·메모 (선택) — 예: 달러 단기채 40% 유지, 엔은 3분할', cmdty: '대표 지시·메모 (선택) — 예: 금 2차 20%만, 은은 45달러 이하' }[id] || '대표 지시·메모 (선택)';
+    h += '<textarea class="memoIn" id="apMemo" placeholder="' + ph + '"></textarea>';
+    h += '<div class="apprBar">' +
+      '<button class="btn green" style="flex:1" data-ap="approved" data-approve-main' + (plan ? '' : ' disabled') + '>' +
+      (plan ? '💼 ' + plan + '안 대표 승인' : '안을 먼저 선택해 주세요') + '</button>' +
+      '<button class="btn ghost" data-ap="hold">⏸ 보류</button>' +
+      '<button class="btn ghost" data-ap="revise">✏️ 수정 요청</button></div>';
+    return h;
+  }
+  function bindApproval(id) {
+    bindPlanChips(id);
+    shBody.querySelectorAll('[data-ap]').forEach(function (el) {
+      el.onclick = function () {
+        var st = el.getAttribute('data-ap');
+        var memo = ($('apMemo') && $('apMemo').value || '').trim();
+        var plan = TVS.planOf(id);
+        if (st === 'approved' && !plan) { toast('A·B·C안 중 하나를 먼저 선택해 주세요', '🗂️'); return; }
+        TVS.setApproval(id, st, memo, plan);
+        renderSide();
+        sfx(st === 'approved' ? 'ok' : 'no');
+        toast(TVS.DESK_META[id].name + ' 보고' + (plan ? ' <b>' + plan + '안</b>' : '') + '을 <b>' + TVS.statusKo(st) + '</b> 처리했습니다', st === 'approved' ? '✅' : '🗂️');
+        if (id === 'stock') openStock();
+        else if (id === 'etf') openETF();
+        else if (id === 'bond') openBond();
+        else if (id === 'cmdty') openCommodity();
+        else openRE();
+      };
+    });
+  }
+  function bindFoot() {
+    shFoot.querySelectorAll('[data-go]').forEach(function (el) {
+      el.onclick = function () {
+        var g = el.getAttribute('data-go');
+        if (g === 'approve') openCEO();
+        else if (g === 'atrium') openRoom('atrium');
+        else if (g === 'etf') openETF();
+        else if (g === 're') openRE();
+        else if (g === 'bond') openBond();
+        else if (g === 'cmdty') openCommodity();
+        else if (g === 'stock') openStock();
+        else if (g === 'lounge') openLounge();
+        else if (g === 'etf-plan') { var t = $('planApprove'); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
+      };
+    });
+  }
+
+  /* ============================================================
+     💰 고배당 ETF 본부
+     ============================================================ */
+  function openETF() {
+    var e = TVS.etfState();
+    var tier = TVS.tierById(e.tier);
+    var ap = TVS.approvalOf('etf');
+    var sim = TVS.etfSim();
+    var body =
+      '<div class="placeHero"><div class="em">💰</div><div class="tx">' +
+      '<div class="k">DIVIDEND ETF DESK · CHAIR + 2 SPECIALISTS</div>' +
+      '<div class="a">고배당 ETF 본부 <em>초급 → 중급 → 상급 · 10년 현금흐름 설계</em></div>' +
+      '<div class="b">한도윤 의장 · 소피아 리 · 정세훈 — “10년 안에 직접 투자해 월배당으로 받는 구조”를 단계별로 설계합니다.</div>' +
+      '</div></div>' +
+      '<div class="tierTabs">' + ETF_TIERS.map(function (t) {
+        return '<button class="tierTab' + (t.id === e.tier ? ' on' : '') + '" data-tier="' + t.id + '">' +
+          '<div class="n">STEP ' + t.n + ' · ' + t.name + '</div><div class="t">' + esc(t.title) + '</div>' +
+          '<div class="y">목표 배당률 ' + t.yield + '%</div></button>';
+      }).join('') + '</div>' +
+      '<div class="tierBody" id="tierBody">' + tierBodyHtml(tier) + '</div>' +
+      '<div class="miniH">🧮 투자금 · 목표 월배당 시뮬레이터<span class="sp"></span><span class="x">세후 기준</span></div>' +
+      '<div class="simGrid">' +
+      '<div class="simField"><div class="l">투자 원금</div><div class="row"><input id="simP" type="number" min="500" max="200000" step="500" value="' + e.principal + '"><span class="u">만원</span></div></div>' +
+      '<div class="simField"><div class="l">목표 월배당</div><div class="row"><input id="simT" type="number" min="10" max="2000" step="10" value="' + e.target + '"><span class="u">만원</span></div></div>' +
+      '</div>' +
+      '<div id="simOut">' + simOutHtml(sim) + '</div>' +
+      '<div style="font-size:9.6px;color:var(--muted);margin-top:6px">* ' + tier.name + ' 단계 세전 ' + tier.yield + '% · 세후 ' + sim.netRate + '% 기준. 배당소득세 15.4% 또는 연금 과세이연을 반영한 단순 계산입니다.</div>' +
+      '<div class="miniH">📑 의장 제안 포트폴리오<span class="sp"></span><span class="x">3안 중 1안 · 대표 결재</span></div>' +
+      '<div class="planGrid">' + ETF_PROPOSALS.map(function (p) {
+        var m = Math.round(e.principal * p.net / 100 / 12);
+        return '<button class="planCard' + (TVS.planOf('etf') === p.id ? ' on' : '') + '" data-plan="' + p.id + '">' +
+          '<div class="hd"><span class="e">' + p.emoji + '</span><span class="id">' + p.id + '안</span>' + (p.id === 'C' ? '<span class="recTag">의장 추천</span>' : '') + '</div>' +
+          '<div class="nm">' + esc(p.name) + '</div><div class="d">' + esc(p.desc) + '</div>' +
+          '<div class="w">' + p.weights.map(function (w) { return '<span>' + w[0] + ' ' + w[1] + '</span>'; }).join('') + '</div>' +
+          '<div class="y">세후 ' + p.net + '% · 월 약 ' + m + '만 원</div><div class="c">⚠ ' + esc(p.caution) + '</div></button>';
+      }).join('') + '</div>' +
+      '<div class="chairSay"><img src="' + PORTRAITS['e_chair'] + '" alt="">' +
+      '<div><div class="a">한도윤 의장 · 제안 요지</div><div class="b">10년 뒤 월 150만 원이 목표라면 <b>C안</b>이 세후 기준 가장 빠릅니다. 다만 55세 전 인출 제약이 있어, 여유 자금의 30%는 A안으로 병행하는 것을 권합니다. 결재해 주시면 다음 분기 적립 계획까지 만들어 올리겠습니다.</div></div></div>' +
+      '<div id="planApprove" style="margin-top:10px">' + approvalBlock('etf', ap) + '</div>' +
+      '<div class="apprBar" style="margin-top:8px"><button class="btn ghost" style="flex:1" data-go2="stock">📈 주식 본부</button></div>';
+
+    show({
+      view: 'etf', cls: 'wide', kicker: 'DIVIDEND ETF DESK · 3-STEP CONSULTING',
+      title: '💰 고배당 ETF 본부 · 월배당 설계',
+      sub: TVS.dateLabel() + ' · ' + tier.name + ' 단계 진행 중 · 의장 제안 → 대표 결재',
+      body: body,
+      foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함</button>' +
+        '<button class="btn ghost" data-go="re">🏢 부동산 본부</button>',
+      after: function () {
+        bindTierTabs();
+        bindSim();
+        bindPlan();
+        bindApproval('etf');
+        bindFoot();
+      }
+    });
+  }
+  function approvalBlockMemoOnly(id, ap) {
+    return '<div class="miniH">🗂️ 본부 보고 처리<span class="sp"></span><span class="x">' + TVS.DESK_META[id].short + '</span></div>' +
+      '<div class="statusLine ' + (ap.status === 'approved' ? 'appr' : ap.status === 'hold' ? 'hold' : ap.status === 'revise' ? 'rev' : 'pend') + '">' +
+      (ap.status === 'approved' ? '✅ 승인 완료' : ap.status === 'hold' ? '⏸ 보류' : ap.status === 'revise' ? '✏️ 수정 요청' : '⏳ 결재 대기') +
+      (ap.memo ? ' <span class="m">· “' + esc(ap.memo) + '”</span>' : '') + '</div>' +
+      '<textarea class="memoIn" id="apMemo" placeholder="대표 지시·메모 (선택)"></textarea>' +
+      '<div class="apprBar"><button class="btn ghost" style="flex:1" data-ap="hold">⏸ 보류</button>' +
+      '<button class="btn ghost" data-ap="revise">✏️ 수정 요청</button></div>';
+  }
+  function tierBodyHtml(t) {
+    return '<div class="reportCard" style="background:linear-gradient(140deg,#F1F8F2,#FBFDFA);border-color:rgba(47,107,74,.2)">' +
+      '<div class="h" style="color:#2F6B4A">STEP ' + t.n + ' · ' + t.name + ' — ' + esc(t.title) + '</div>' +
+      '<div class="b" style="color:#26332C">' + esc(t.goal) + '</div></div>' +
+      '<div class="steps" style="margin-top:9px">' + t.steps.map(function (s, i) {
+        return '<div class="stp"><div class="n">' + (i + 1) + '</div><div><div class="t">' + esc(s.t) + '</div><div class="d">' + esc(s.d) + '</div></div></div>';
+      }).join('') + '</div>' +
+      '<div class="miniH">📌 ' + t.name + ' 추천 상품<span class="sp"></span><span class="x">지급 월이 겹치지 않게</span></div>' +
+      '<table class="etfTable"><tr><th>상품</th><th>시장</th><th>지급 주기</th><th>배당률</th><th>비고</th></tr>' +
+      t.etfs.map(function (x) {
+        return '<tr><td><b>' + x.name + '</b></td><td>' + x.mkt + '</td><td>' + x.cycle + '</td>' +
+          '<td class="rt">' + x.rate + '</td><td>' + esc(x.note) + '</td></tr>';
+      }).join('') + '</table>' +
+      '<div class="pat" style="margin-top:9px"><div class="en">💼 ' + esc(t.chairNote) + '</div></div>' +
+      '<div class="riskBox"><b>주의</b> · ' + esc(t.warning) + '</div>';
+  }
+  function simOutHtml(s) {
+    return '<div class="simOut">' +
+      '<div class="lbl">세후 예상 월배당</div>' +
+      '<div class="row1"><span class="big">' + money(s.netMonthly) + '<small>만 원 / 월</small></span>' +
+      '<span style="font-size:11px;color:rgba(238,246,238,.6);margin-left:auto">세전 ' + money(s.grossMonthly) + '만 원</span></div>' +
+      '<div class="coverBar"><div class="fl" style="width:' + Math.min(100, s.coverage) + '%"></div></div>' +
+      '<div class="sub">' +
+      '<div class="c"><div class="l">목표 달성률</div><div class="v">' + s.coverage + '%</div></div>' +
+      '<div class="c"><div class="l">연 세후 배당</div><div class="v">' + money(s.annualNet) + '만</div></div>' +
+      '<div class="c"><div class="l">필요 원금</div><div class="v">' + money(s.needPrincipal) + '만</div></div></div>' +
+      '<div class="gap">' + (s.shortfall > 0
+        ? '목표 월 ' + s.target + '만 원에 도달하려면 <b>' + money(s.shortfall) + '만 원</b>이 더 필요합니다. 지금 속도(연 적립 1,200만 가정)면 약 <b>' + Math.ceil(s.shortfall / 1200) + '년</b> 뒤 도달합니다.'
+        : '목표를 이미 넘었습니다. 초과분은 재투자(DRIP)로 돌리면 복리가 빨라집니다.') + '</div>' +
+      '</div>';
+  }
+  function bindTierTabs() {
+    shBody.querySelectorAll('[data-tier]').forEach(function (el) {
+      el.onclick = function () {
+        var id = el.getAttribute('data-tier');
+        TVS.setETF({ tier: id });
+        var t = TVS.tierById(id);
+        shBody.querySelectorAll('[data-tier]').forEach(function (x) { x.classList.remove('on'); });
+        el.classList.add('on');
+        $('tierBody').innerHTML = tierBodyHtml(t);
+        var sim = TVS.etfSim(id);
+        if ($('simOut')) $('simOut').innerHTML = simOutHtml(sim);
+        /* 제안 카드의 월 금액도 새 단계 기준으로 */
+        renderSide();
+      };
+    });
+  }
+  function bindSim() {
+    var p = $('simP'), t = $('simT');
+    function upd() {
+      var pv = Math.max(500, Math.min(200000, +p.value || 500));
+      var tv = Math.max(10, Math.min(2000, +t.value || 10));
+      TVS.setETF({ principal: pv, target: tv });
+      var sim = TVS.etfSim();
+      if ($('simOut')) $('simOut').innerHTML = simOutHtml(sim);
+    }
+    if (p) p.oninput = upd;
+    if (t) t.oninput = upd;
+    if (p) p.onchange = function () { p.value = TVS.etfState().principal; upd(); };
+    if (t) t.onchange = function () { t.value = TVS.etfState().target; upd(); };
+  }
+  function bindPlan() {
+    shBody.querySelectorAll('[data-plan]').forEach(function (el) {
+      el.onclick = function () {
+        TVS.setDeskPlan('etf', el.getAttribute('data-plan'));
+        shBody.querySelectorAll('[data-plan]').forEach(function (x) {
+          x.classList.toggle('on', x.getAttribute('data-plan') === TVS.planOf('etf'));
+        });
+        refreshPlanUI('etf');
+      };
+    });
+    shBody.querySelectorAll('[data-go2]').forEach(function (el) {
+      el.onclick = function () { openRoom(el.getAttribute('data-go2')); };
+    });
+  }
+
+  /* ============================================================
+     🏢 부동산 본부
+     ============================================================ */
+  function openRE() {
+    var re = TVS.S.re;
+    var list = TVS.reList();
+    var pick = re.pick ? TVS.complexById(re.pick) : null;
+    if (pick && re.region !== 'all' && pick.region !== re.region) pick = null;
+    if (!pick && list.length) pick = list[0];
+    var ap = TVS.approvalOf('re');
+    var body =
+      '<div class="placeHero"><div class="em">🏢</div><div class="tx">' +
+      '<div class="k">REAL ESTATE DESK · CHAIR + 2 SPECIALISTS</div>' +
+      '<div class="a">부동산 본부 <em>시세 → 실질손익 → 타이밍 → 매도/보유</em></div>' +
+      '<div class="b">강민석 의장 · 윤하늘 · 오세라 — 서울·경기 6개 지역 12개 단지를 <b>저평가 진단 + 4단계</b>로 평가해 의장이 대표님께 보고합니다.</div>' +
+      '</div></div>' +
+      valueTopHtml() +
+      '<div class="miniH">🗺️ 지역 선택<span class="sp"></span><span class="x" id="regionNote">' + esc((RE_REGIONS.filter(function (r) { return r.id === re.region; })[0] || RE_REGIONS[0]).note) + '</span></div>' +
+      '<div class="regionChips">' + RE_REGIONS.map(function (r) {
+        return '<button class="rchip' + (r.id === re.region ? ' on' : '') + '" data-region="' + r.id + '">' + r.name + '</button>';
+      }).join('') + '</div>' +
+      '<div class="cxList" id="cxList">' + cxListHtml(list, pick) + '</div>' +
+      '<div id="cxDetail">' + (pick ? cxDetailHtml(pick) : '<div class="empty">지역을 선택해 주세요</div>') + '</div>' +
+      approvalBlock('re', ap);
+
+    show({
+      view: 're', cls: 'wide', kicker: 'REAL ESTATE DESK · VALUATION + 4-STEP',
+      title: '🏢 부동산 본부 · 저평가·시세·손익 대시보드',
+      sub: TVS.dateLabel() + ' · 국토부 실거래(계약 2026.09~11) 기준 · 의장 보고 → 대표 결재',
+      body: body,
+      foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함</button>' +
+        '<button class="btn ghost" data-go="etf">💰 ETF 본부</button>',
+      after: function () {
+        bindRegion(pick);
+        bindTopCx();
+        bindApproval('re');
+        bindFoot();
+      }
+    });
+  }
+  function valueTopHtml() {
+    var top = RE_COMPLEXES.slice().sort(function (a, b) { return (b.value ? b.value.score : 0) - (a.value ? a.value.score : 0); }).slice(0, 3);
+    return '<div class="miniH">🎯 저평가·매수 적기 TOP 3<span class="sp"></span><span class="x">㎡당 가격 · 전고점 · 거래량 종합</span></div>' +
+      '<div class="topVal">' + top.map(function (c, i) {
+        return '<button class="tvCard ' + vTone(c.value.badge) + '" data-topcx="' + c.id + '">' +
+          '<div class="rk">' + (i + 1) + '</div>' +
+          '<div class="nm">' + c.name + '<span>' + c.dong.replace(/^.+?\s/, '') + '</span></div>' +
+          '<div class="sc"><b>' + c.value.score + '</b><span>' + c.value.badge + '</span></div>' +
+          '<div class="gp">' + esc(c.value.gap) + '</div>' +
+          '<div class="by">' + esc(c.value.buy) + ' · ' + esc(c.value.upside) + '</div></button>';
+      }).join('') + '</div>';
+  }
+  function bindTopCx() {
+    shBody.querySelectorAll('[data-topcx]').forEach(function (el) {
+      el.onclick = function () {
+        var c = TVS.complexById(el.getAttribute('data-topcx'));
+        if (!c) return;
+        TVS.setRe({ region: c.region, pick: c.id });
+        openRE();
+      };
+    });
+  }
+  function valueCardHtml(c) {
+    var v = c.value;
+    if (!v) return '';
+    var t = vTone(v.badge);
+    var hi = c.high === '신고가' ? '신고가 (0%)' : c.high;
+    return '<div class="valCard ' + t + '">' +
+      '<div class="valTop">' +
+      '<div class="valScore"><b>' + v.score + '</b><span>저평가 지수</span><i><em style="width:' + v.score + '%"></em></i></div>' +
+      '<div class="valTx"><div class="vt"><span class="vbadge ' + t + '">' + esc(v.badge) + '</span><span class="vbuy">' + esc(v.buy) + '</span></div>' +
+      '<div class="vline">' + esc(v.line) + '</div></div></div>' +
+      '<div class="valRows">' +
+      '<div class="vr"><div class="l">타 지역 대비</div><div class="v">' + esc(v.gap) + '</div></div>' +
+      '<div class="vr"><div class="l">전고점 대비</div><div class="v">' + esc(hi) + '</div></div>' +
+      '<div class="vr"><div class="l">추가 상승 여력</div><div class="v">' + esc(v.upside) + '</div></div></div></div>';
+  }
+  function cxListHtml(list, pick) {
+    return list.map(function (c) {
+      var on = pick && pick.id === c.id;
+      return '<button class="cxRow' + (on ? ' on' : '') + '" data-cx="' + c.id + '">' +
+        '<div class="rg">' + (c.rg || (c.region === 'seoul' ? '서울' : c.region === 'gwangmyeong' ? '광명' : c.region === 'gwacheon' ? '과천' : c.region === 'bundang' ? '분당' : c.region === 'anyang' ? '동안구' : '수원')) + '</div>' +
+        '<div class="tx"><div class="n">' + c.name + ' <span class="grade ' + (c.timing.grade[0] === 'A' ? 'gA' : c.timing.grade[0] === 'B' ? 'gB' : 'gC') + '">' + c.timing.grade + '</span></div>' +
+        '<div class="s">' + c.dong + ' · ' + c.area + ' · ' + c.vol + '</div></div>' +
+        '<div class="p"><div class="v">' + c.price + '억</div><div class="c ' + (c.chg[0] === '-' ? 'down' : 'up') + '">' + c.chg + '</div>' +
+        (c.value ? '<div class="vbadge ' + vTone(c.value.badge) + ' mini">' + c.value.badge + ' ' + c.value.score + '</div>' : '') + '</div></button>';
+    }).join('');
+  }
+  function cxDetailHtml(c) {
+    var t = c.tax;
+    return '<div class="miniH" style="margin-top:14px">🔎 ' + c.name + ' · 저평가 진단 + 4단계 평가<span class="sp"></span><span class="x">' + c.area + ' · 전고점 ' + c.high + '</span></div>' +
+      valueCardHtml(c) +
+      '<div class="fourStep">' +
+      '<div class="fs"><div class="no">1</div><div><div class="hd">STEP 1 · 시세 추적</div><div class="tt">' + c.price + '억 원 · 최근 ' + c.chg + '</div>' +
+      '<div class="b">최근 실거래 <b>' + esc(c.lastTrade) + '</b><br>거래량 ' + c.vol + ' · 전고점 대비 ' + c.high + '</div></div></div>' +
+      '<div class="fs"><div class="no">2</div><div><div class="hd">STEP 2 · 이자·세금 뺀 실질손익</div>' +
+      '<div class="tt">2년 보유 시 세후 손익</div>' +
+      '<div class="grid2">' +
+      '<div class="cell"><div class="l">취득세</div><div class="v">' + esc(t.acq) + '</div></div>' +
+      '<div class="cell"><div class="l">대출이자</div><div class="v">' + esc(t.loan) + '</div></div>' +
+      '<div class="cell"><div class="l">보유 비용</div><div class="v">' + esc(t.cost) + '</div></div>' +
+      '<div class="cell"><div class="l">매도 시</div><div class="v">' + esc(t.net) + '</div></div></div></div></div>' +
+      '<div class="fs"><div class="no">3</div><div><div class="hd">STEP 3 · 호재 / 타이밍</div>' +
+      '<div class="tt">타이밍 등급 <span class="grade ' + (c.timing.grade[0] === 'A' ? 'gA' : c.timing.grade[0] === 'B' ? 'gB' : 'gC') + '">' + c.timing.grade + '</span></div>' +
+      '<div class="b">' + esc(c.timing.note) + '</div></div></div>' +
+      '<div class="fs"><div class="no">4</div><div><div class="hd">STEP 4 · 매도 / 보유 전략</div><div class="tt">' + esc(c.view.sell) + '</div>' +
+      '<div class="b">' + esc(c.view.why) + '<br><b>실행</b> · ' + esc(c.view.action) + '</div></div></div></div>' +
+      '<div class="plusminus">' +
+      '<div class="pm good"><div class="h">▲ 호재 · 강점</div><ul>' + c.good.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="pm bad"><div class="h">▼ 주의 · 리스크</div><ul>' + c.caution.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>' +
+      '<div class="chairSay"><img src="' + PORTRAITS['r_chair'] + '" alt="">' +
+      '<div><div class="a">강민석 의장 · 보고</div><div class="b">' + esc(c.chair) + '</div></div></div>';
+  }
+  function bindRegion(pick) {
+    shBody.querySelectorAll('[data-region]').forEach(function (el) {
+      el.onclick = function () {
+        var id = el.getAttribute('data-region');
+        TVS.setRe({ region: id, pick: null });
+        var list = TVS.reList();
+        var p2 = list.length ? list[0] : null;
+        TVS.setRe({ pick: p2 ? p2.id : null });
+        shBody.querySelectorAll('[data-region]').forEach(function (x) { x.classList.remove('on'); });
+        el.classList.add('on');
+        var noteEl = $('regionNote');
+        if (noteEl) noteEl.textContent = (RE_REGIONS.filter(function (r) { return r.id === id; })[0] || RE_REGIONS[0]).note;
+        $('cxList').innerHTML = cxListHtml(list, p2);
+        $('cxDetail').innerHTML = p2 ? cxDetailHtml(p2) : '<div class="empty">단지가 없습니다</div>';
+        bindCx();
+      };
+    });
+    bindCx();
+    if (pick) TVS.setRe({ pick: pick.id });
+  }
+  function bindCx() {
+    shBody.querySelectorAll('[data-cx]').forEach(function (el) {
+      el.onclick = function () {
+        var id = el.getAttribute('data-cx');
+        TVS.setRe({ pick: id });
+        var c = TVS.complexById(id);
+        shBody.querySelectorAll('[data-cx]').forEach(function (x) { x.classList.remove('on'); });
+        el.classList.add('on');
+        $('cxDetail').innerHTML = cxDetailHtml(c);
+      };
+    });
+  }
+
+  /* ============================================================
+     🏦 채권·외환 데스크
+     ============================================================ */
+  function fxNum(v) { return money(Math.round(v * 10) / 10) + '원'; }
+  function fxCardHtml(f) {
+    var lo = Math.min(f.value, f.avg10, f.avg5, f.low52) * 0.995;
+    var hi = Math.max(f.value, f.avg10, f.avg5, f.high52) * 1.005;
+    var pNow = pctIn(f.value, lo, hi), pA10 = pctIn(f.avg10, lo, hi), pA5 = pctIn(f.avg5, lo, hi);
+    var tone = f.tone === 'good' ? 'v2' : 'v4';
+    return '<div class="fxCard ' + tone + '">' +
+      '<div class="fxTop"><div><div class="pair">' + esc(f.pair) + '</div>' +
+      '<div class="val">' + esc(f.display) + '</div></div>' +
+      '<div class="rt"><span class="chg ' + (f.up ? 'up' : 'down') + '">' + esc(f.prev) + '</span>' +
+      '<span class="vbadge ' + tone + '">' + esc(f.verdict) + '</span></div></div>' +
+      '<div class="fxGauge"><div class="tr"><div class="fl" style="width:' + pNow + '%"></div></div>' +
+      '<i class="tick a10" style="left:' + pA10 + '%"></i><i class="tick a5" style="left:' + pA5 + '%"></i>' +
+      '<i class="now" style="left:' + pNow + '%"></i></div>' +
+      '<div class="fxScale"><span>10년 평균 <b>' + fxNum(f.avg10) + '</b></span><span>5년 평균 <b>' + fxNum(f.avg5) + '</b></span><span>52주 최고 <b>' + fxNum(f.high52) + '</b></span></div>' +
+      '<div class="fxPos"><span>10년 평균 대비 <b>' + esc(f.pos10) + '</b></span><span>5년 평균 대비 <b>' + esc(f.pos5) + '</b></span><span>현재 <b>' + esc(f.display) + '</b></span></div>' +
+      '<div class="fxCom">' + esc(f.comment) + '</div></div>';
+  }
+  function openBond() {
+    var b = BOND;
+    var ap = TVS.approvalOf('bond');
+    var people = ['bondchair', 'fxdesk'].map(function (id) {
+      for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === id) return STAFF[i];
+    });
+    var body =
+      '<div class="placeHero"><div class="em">🏦</div><div class="tx">' +
+      '<div class="k">BOND & FX DESK · CHAIR + FX STRATEGIST</div>' +
+      '<div class="a">채권·외환 데스크 <em>금리로 이자, 환율로 가격차</em></div>' +
+      '<div class="b">' + people.map(function (p) { return p.name; }).join(' · ') + ' — 미·한·일 금리와 원·달러·원·엔을 함께 보고 “지금 사도 되는 자리인지”를 숫자로 답합니다.</div>' +
+      '</div></div>' +
+      '<div class="miniH">📈 오늘의 금리<span class="sp"></span><span class="x">' + esc(b.asOfLabel) + '</span></div>' +
+      '<div class="bondRates">' + b.rates.map(function (r) {
+        return '<div class="bondRate"><div class="k">' + r.k + '</div><div class="v">' + r.v + '</div>' +
+          '<div class="c ' + (r.up ? 'up' : 'down') + '">' + r.chg + '</div><div class="n">' + esc(r.note) + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="miniH">💱 환율 — 장기 평균 대비 위치<span class="sp"></span><span class="x">한국은행 ECOS 평균 · 서울외환시장</span></div>' +
+      fxCardHtml(b.fx.usd) + fxCardHtml(b.fx.jpy) +
+      '<div class="miniH">🧭 “지금 달러·엔을 사도 되나” 판정<span class="sp"></span><span class="x">장기 평균 회귀 기준</span></div>' +
+      '<table class="rulerT"><tr><th>기준</th><th>평균</th><th>현재</th><th>차이</th><th>판정</th></tr>' +
+      b.rulers.map(function (r) {
+        return '<tr><td><b>' + r.name + '</b><br><span class="cd">' + esc(r.note) + '</span></td>' +
+          '<td>' + r.avg + '</td><td class="' + (r.cheap ? 'up' : 'down') + '">' + r.now + '</td>' +
+          '<td>' + r.diff + '</td><td><span class="vbadge ' + (r.cheap ? 'v2' : 'v4') + ' mini">' + (r.cheap ? '싸다' : '비싸다') + '</span></td></tr>';
+      }).join('') + '</table>' +
+      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 달러는 10년 평균보다 5.5% 비싸지만 5년 평균보다는 2.9% 싸고, 엔은 두 평균 모두보다 12.6~17.3% 싼 19년 최저권(819.44원)입니다. 코스피가 1.71% 오른 날에도 국고 10년은 3.719%로 내려 장기물 금리는 오히려 낮아졌습니다. “달러를 사서 평균만 올라도 버는” 자리는 지금 달러가 아니라 <b>엔</b>입니다.</div>' +
+      '<div class="miniH">📑 채권 상품 — 이자와 듀레이션<span class="sp"></span><span class="x">iShares 12/9 · KRX 12/10 마감</span></div>' +
+      '<table class="stkTable"><tr><th>상품</th><th>시장</th><th>가격</th><th>수익률</th><th>듀레이션</th></tr>' +
+      b.products.map(function (p) {
+        return '<tr><td><b>' + p.name + '</b><br><span class="cd">' + esc(p.note) + '</span></td>' +
+          '<td><span class="tag">' + esc(p.mkt) + '</span></td><td>' + p.price + '</td>' +
+          '<td class="up">' + p.yield + '</td><td>' + p.dur + '</td></tr>';
+      }).join('') + '</table>' +
+      '<div style="font-size:9.6px;color:var(--muted);margin-top:5px">* TLT·SGOV·SHV는 30일 SEC 수익률, KODEX는 전일 YTM입니다. TLT는 듀레이션이 16년이라 금리 1%p에 원금이 약 16% 움직입니다.</div>' +
+      '<div class="miniH">🔥 2인 토론 — ' + esc(b.debate.topic) + '<span class="sp"></span><span class="x">의장 vs 외환</span></div>' +
+      '<div class="debate">' + b.debate.lines.map(function (ln) {
+        var st = null;
+        for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === ln[0]) st = STAFF[i];
+        return '<div class="row"><img src="' + PORTRAITS[st.photo] + '" alt="">' +
+          '<div class="tx"><div class="hd"><span class="nm">' + st.name + '</span>' +
+          '<span class="st mid">' + (ln[0] === 'fxdesk' ? '외환' : '채권') + '</span></div>' +
+          '<div class="e">' + esc(ln[1]) + '</div></div></div>';
+      }).join('') + '</div>' +
+      '<div class="miniH">🧾 토론 결론<span class="sp"></span><span class="x">의장 정리</span></div>' +
+      '<div class="reportCard"><div class="h">DEBATE SUMMARY</div><div class="b">' + esc(b.debate.summary) + '</div></div>' +
+      '<div class="miniH">📨 대표님 보고서<span class="sp"></span><span class="x">' + esc(b.asOf) + '</span></div>' +
+      '<div class="reportCard"><div class="h">BOND & FX REPORT · ' + TVS.dateLabel() + '</div>' +
+      '<div class="b">' + esc(b.report.headline) + '</div>' +
+      '<div style="font-size:11.2px;line-height:1.6;color:#41504A;margin-top:7px">' + esc(b.report.summary) + '</div>' +
+      '<ul>' + b.report.insights.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<div class="actionBox">🎯 <b>오늘의 액션</b> · ' + esc(b.report.action) + '</div>' +
+      '<div class="riskBox"><b>⚠️ 리스크</b><br>' + b.report.risks.map(esc).join('<br>') + '</div></div>' +
+      approvalBlock('bond', ap);
+
+    show({
+      view: 'bond', cls: 'wide', kicker: 'BOND & FX DESK · RATES & CURRENCY',
+      title: '🏦 채권·외환 데스크 · 금리·환율 전략',
+      sub: esc(b.asOfLabel) + ' · 금리 → 이자, 환율 → 평균 회귀 · 2인 토론 → 대표 결재',
+      body: body,
+      foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함</button>' +
+        '<button class="btn ghost" data-go="re">🏢 부동산</button>' +
+        '<button class="btn ghost" data-go="stock">📈 주식</button>',
+      after: function () { bindApproval('bond'); bindFoot(); }
+    });
+  }
+
+  /* ============================================================
+     🪙 원자재 본부 — 금·은·구리·유가
+     ============================================================ */
+  function openCommodity() {
+    var c = (typeof COMMODITY_DESK !== 'undefined' && COMMODITY_DESK) ? COMMODITY_DESK : null;
+    if (!c) { toast('원자재 데이터를 불러오지 못했습니다', '🪙'); return; }
+    var ap = TVS.approvalOf('cmdty');
+    var fg = TVS.fearGreed();
+    var people = ['cmdchair', 'cmdmetal'].map(function (id) {
+      for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === id) return STAFF[i];
+    });
+    var e = c.energy;
+    var body =
+      '<div class="placeHero"><div class="em">🪙</div><div class="tx">' +
+      '<div class="k">COMMODITY DESK · CHAIR + PRECIOUS METALS & ENERGY</div>' +
+      '<div class="a">원자재 본부 <em>금·은·구리·WTI — 인플레 헤지인가, 경기 순환인가</em></div>' +
+      '<div class="b">' + people.map(function (p) { return p.name; }).join(' · ') +
+      ' — 국제 시세와 원화 환산, 2026년 고점 대비 위치를 함께 놓고 “지금 담아도 버틸 비중”을 정합니다.</div>' +
+      '</div></div>' +
+      '<div class="miniH">🌐 오늘의 국제 시세<span class="sp"></span><span class="x">' + esc(c.asOfLabel) + '</span></div>' +
+      '<div class="cmdGrid">' + c.markets.map(function (m) {
+        return '<div class="cmdCard ' + (m.up ? 'u' : 'd') + '">' +
+          '<div class="k">' + m.emoji + ' ' + esc(m.sym || '') + '</div>' +
+          '<div class="nm">' + esc(m.name) + '<span>' + esc(m.en) + '</span></div>' +
+          '<div class="v">' + esc(m.last) + '<small>' + esc(m.unit || '') + '</small></div>' +
+          '<div class="c ' + (m.up ? 'u' : 'd') + '">' + esc(m.chg) + '</div>' +
+          '<div class="n">' + esc(m.note) + '</div>' +
+          '<div class="kr">' + esc(m.kr) + ' · ' + esc(m.extra) + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="pat" style="margin-top:8px"><div class="en">🛢️ 브렌트 ' + esc(e.brent) +
+      ' <b class="' + (e.brentUp ? 'up' : 'down') + '">' + esc(e.brentChg) + '</b> · 두바이 ' + esc(e.dubai) +
+      ' <b class="' + (e.dubaiUp ? 'up' : 'down') + '">' + esc(e.dubaiChg) + '</b></div>' +
+      '<div class="ko">' + esc(e.note) + '</div></div>' +
+      '<div class="miniH">🇰🇷 원화 환산 — 국내에서 살 때<span class="sp"></span><span class="x">KRX 금시장 · 매매기준율</span></div>' +
+      '<div class="kv">' +
+      '<div class="c"><div class="l">금 1g (KRX)</div><div class="v">' + esc(c.krx.gold) + '</div><div class="d">12/10 종가 · 고점 대비 ' + esc(c.levels[0] ? c.levels[0].from : '') + '</div></div>' +
+      '<div class="c"><div class="l">금 한 돈 (3.75g)</div><div class="v">' + esc(c.krx.goldDon) + '</div><div class="d">세공비·부가세 별도</div></div>' +
+      '<div class="c"><div class="l">은 1g</div><div class="v">' + esc(c.krx.silverG) + '</div><div class="d down">국제 은 환산 참고값</div></div>' +
+      '<div class="c"><div class="l">원·달러</div><div class="v">' + esc(c.krx.fx) + '</div><div class="d">12/10 15:30 종가</div></div>' +
+      '</div>' +
+      '<div style="font-size:9.6px;color:var(--muted);margin-top:5px">* ' + esc(c.krx.note) + '</div>' +
+      '<div class="miniH">📉 2026년 고점 대비 — “싸다”를 숫자로<span class="sp"></span><span class="x">1월·9월 고점 기준</span></div>' +
+      '<table class="rulerT"><tr><th>자산</th><th>2026 고점</th><th>현재</th><th>고점 대비</th><th>전년 대비</th></tr>' +
+      c.levels.map(function (r) {
+        return '<tr><td><b>' + esc(r.name) + '</b><br><span class="cd">' + esc(r.note) + '</span></td>' +
+          '<td>' + esc(r.high) + '</td><td class="' + (r.cheap ? 'up' : 'down') + '">' + esc(r.now) + '</td>' +
+          '<td class="down">' + esc(r.from) + '</td><td class="' + (String(r.year).charAt(0) === '−' || String(r.year).charAt(0) === '-' ? 'down' : 'up') + '">' + esc(r.year) + '</td></tr>';
+      }).join('') + '</table>' +
+      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 고점 대비 낙폭이 크다는 것과 지금이 바닥이라는 것은 다릅니다. 금·은은 금리(미 10년 4.931%, 실질 2.8%대)와 22:30 CPI가, 구리는 LME 12,329달러/t(12/9 +1.31%)와 중국 수입(+17%)이, 유가는 공급(IEA 과잉 전망·재고 5주 연속 증가·아람코 가격 인하)이 방향을 정합니다.</div>' +
+      '<div class="cmdDrv">' + c.drivers.map(function (d) {
+        return '<div class="pat"><div class="en">' + d.emoji + ' ' + esc(d.k) + '<br><b>' + esc(d.v) + '</b></div>' +
+          '<div class="ko">' + esc(d.d) + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="pat" style="margin-top:8px"><div class="en">😱 시장 심리 — CNN 공포·탐욕 ' + fg.shown + ' · ' + esc(fg.ratingKo) + '</div>' +
+      '<div class="ko">주식 심리 지표지만 원자재 역발상 판단에 같이 봅니다. 심리가 꺾인 자리에서 금이 먼저 반등하는 경우가 많습니다.' +
+      (fg.updatedAt ? ' (' + esc(fg.updatedAt) + ')' : '') + '</div></div>' +
+      '<div class="miniH">🔥 2인 토론 — ' + esc(c.debate.topic) + '<span class="sp"></span><span class="x">의장 vs 귀금속·에너지</span></div>' +
+      '<div class="debate">' + c.debate.lines.map(function (ln) {
+        var st = null;
+        for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === ln[0]) st = STAFF[i];
+        return '<div class="row"><img src="' + PORTRAITS[st.photo] + '" alt="">' +
+          '<div class="tx"><div class="hd"><span class="nm">' + st.name + '</span>' +
+          '<span class="st ' + (ln[0] === 'cmdchair' ? 'pro' : 'con') + '">' + (ln[0] === 'cmdchair' ? '인플레 헤지' : '경기·에너지') + '</span></div>' +
+          '<div class="e">' + esc(ln[1]) + '</div></div></div>';
+      }).join('') + '</div>' +
+      '<div class="miniH">🧾 토론 결론<span class="sp"></span><span class="x">의장 정리</span></div>' +
+      '<div class="reportCard"><div class="h">DEBATE SUMMARY</div><div class="b">' + esc(c.debate.summary) + '</div></div>' +
+      '<div class="miniH">📨 대표님 보고서<span class="sp"></span><span class="x">' + esc(c.asOf) + '</span></div>' +
+      '<div class="reportCard"><div class="h">COMMODITY REPORT · ' + TVS.dateLabel() + '</div>' +
+      '<div class="b">' + esc(c.report.headline) + '</div>' +
+      '<div style="font-size:11.2px;line-height:1.6;color:#41504A;margin-top:7px">' + esc(c.report.summary) + '</div>' +
+      '<ul>' + c.report.insights.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<div class="actionBox">🎯 <b>오늘의 액션</b> · ' + esc(c.report.action) + '</div>' +
+      '<div class="riskBox"><b>⚠️ 리스크</b><br>' + c.report.risks.map(esc).join('<br>') + '</div></div>' +
+      '<div class="miniH">🧷 원자재 상품 — 국내 상장<span class="sp"></span><span class="x">12/10 종가 · 한국·미국</span></div>' +
+      '<table class="stkTable"><tr><th>상품</th><th>시장</th><th>가격</th><th>비고</th></tr>' +
+      c.products.map(function (p) {
+        return '<tr><td><b>' + esc(p.name) + '</b></td><td><span class="tag">' + esc(p.mkt) + '</span></td>' +
+          '<td>' + esc(p.price) + '</td><td><span class="cd">' + esc(p.note) + '</span></td></tr>';
+      }).join('') + '</table>' +
+      '<div style="font-size:9.6px;color:var(--muted);margin-top:5px">* 출처: ' + esc(c.source) + '. 시세는 참고값이며 투자 판단 자료가 아닙니다.</div>' +
+      approvalBlock('cmdty', ap);
+
+    show({
+      view: 'cmdty', cls: 'wide', kicker: 'COMMODITY DESK · GOLD · SILVER · COPPER · WTI',
+      title: '🪙 원자재 본부 · 금·은·구리·유가 전략',
+      sub: esc(c.asOfLabel) + ' · 2인 토론 → A·B·C안 → 대표 결재',
+      body: body,
+      foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함</button>' +
+        '<button class="btn ghost" data-go="bond">🏦 채권·외환</button>' +
+        '<button class="btn ghost" data-go="stock">📈 주식</button>',
+      after: function () { bindApproval('cmdty'); bindFoot(); }
+    });
+  }
+
+  /* ============================================================
+     📊 트레이딩 플로어
+     ============================================================ */
+  function openAtrium() {
+    var log = (window.TVE && TVE.talkLog) ? TVE.talkLog() : [];
+    var recent = log.slice(-6).reverse();
+    var body =
+      '<div class="placeHero"><div class="em">📊</div><div class="tx">' +
+      '<div class="k">TUNNI TRADING FLOOR</div>' +
+      '<div class="a">트레이딩 플로어 <em>시세 기둥 · WAR ROOM · 더 플로어 바</em></div>' +
+      '<div class="b">다섯 데스크가 시세 기둥 아래에서 섞입니다. 주식 3인, ETF 3인, 부동산 3인, 채권·외환 2인, 원자재 2인이 호가창과 전광판을 보며 짝을 바꿔 토론하고, 대표님도 커피를 들고 합류합니다.</div>' +
+      '</div></div>' +
+      '<div class="miniH">💬 방금 오간 이야기<span class="sp"></span><span class="x">실시간</span></div>' +
+      (recent.length ? '<div class="debate">' + recent.map(function (e) {
+        return '<div class="row"><div class="tx"><div class="hd"><span class="nm">' + esc(e.who) + '</span>' +
+          '<span class="st mid">' + esc((e.place || '').replace(/^[^ ]+\s/, '')) + '</span></div>' +
+          '<div class="e">' + esc(e.text) + '</div></div></div>';
+      }).join('') + '</div>' : '<div class="empty">직원들이 자리로 돌아가는 중입니다…</div>') +
+      '<div class="miniH">📊 이 플로어에서 열리는 크로스 토의</div>' +
+      '<div class="twoCol" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+      [['🎩💼', '가치투자 vs 배당', '버핏 · 한도윤 — “배당은 회사가 좋아서 나오는 것”'],
+       ['🚀📊', '성장주 vs 부동산', '캐시 우드 · 윤하늘 — 레버리지와 금리의 대화'],
+       ['🧐🏙️', '역발상 vs 규제', '멍거 · 강민석 — “떨어지는 칼은 잡지 않는다”'],
+       ['🌏🧾🧮', '커피타임 세제 회의', '소피아 · 정세훈 · 오세라 — 이자와 세후 수익'],
+       ['👑', '대표 합류 대화', '이투니 대표가 커피를 들고 다섯 본부에 직접 묻습니다'],
+       ['🪙🛢️', '금 vs 유가', '천석원 · 임채원 — 인플레 헤지와 공급 충격의 줄다리기']].map(function (x) {
+        return '<div class="pat"><div class="en">' + x[0] + ' ' + x[1] + '</div><div class="ko">' + x[2] + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="note" style="margin-top:10px">화면 속 13인은 지금도 계속 걷고, 모이고, 토론합니다. 바닥을 탭하면 대표님이 그 자리로 걸어갑니다.</div>';
+    show({
+      view: 'atrium', cls: 'wide', kicker: 'THE FLOOR · CROSS DISCUSSION',
+      title: '📊 트레이딩 플로어',
+      sub: '시세 기둥 아래, 다섯 본부가 만나는 곳 · 실시간 토의 로그',
+      body: body,
+      foot: '<button class="btn green" style="flex:1" data-go="stock">📈 주식</button>' +
+        '<button class="btn ghost" data-go="etf">💰 ETF</button>' +
+        '<button class="btn ghost" data-go="re">🏢 부동산</button>' +
+        '<button class="btn ghost" data-go="cmdty">🪙 원자재</button>',
+      after: bindFoot
+    });
+  }
+
+  /* ============================================================
+     ☕ 라운지 · 쉼터
+     ============================================================ */
+  function openLounge() {
+    var L = (typeof LOUNGE !== 'undefined' && LOUNGE) ? LOUNGE : null;
+    var lv = (window.TVE && TVE.lounge) ? TVE.lounge() : null;
+    if (!L || !lv) { toast('라운지 정보를 불러오지 못했습니다', '☕'); return; }
+    var here = lv.resting.length;
+    var byId = {};
+    lv.idle.concat(lv.resting).forEach(function (r) { byId[r.id] = r; });
+    var body =
+      '<div class="placeHero"><div class="em">☕</div><div class="tx">' +
+      '<div class="k">COFFEE LOUNGE · 5-MINUTE BREAK</div>' +
+      '<div class="a">☕ 라운지 · 쉼터 <em>커피 · 소파 · 5분의 여백</em></div>' +
+      '<div class="b">주식 본부와 부동산 본부 사이, 트레이딩 플로어 아래쪽의 작은 쉼터입니다. 13명이 번갈아 내려와 커피를 들고 5분씩 숨을 돌리고 올라갑니다. 결재와 리밸런싱은 여기서 하지 않습니다.</div>' +
+      '</div></div>' +
+      '<div class="lngNow">' +
+      '<div class="c"><div class="v">' + here + '<small>/' + lv.maxRest + '</small></div><div class="l">지금 쉬는 중</div></div>' +
+      '<div class="c"><div class="v">' + lv.seats + '<small>석</small></div><div class="l">라운지 자리</div></div>' +
+      '<div class="c"><div class="v">' + (13 - here) + '<small>인</small></div><div class="l">데스크 근무</div></div>' +
+      '<div class="c"><div class="v" style="font-size:14px">' + (lv.vipHere ? '☕ 대표님' : '—') + '</div><div class="l">대표님 위치</div></div></div>' +
+      '<div class="miniH">☕ 커피 바<span class="sp"></span><span class="x">' + esc(lv.hours) + '</span></div>' +
+      '<div class="lngMenu">' + L.menu.map(function (m) {
+        return '<div class="mi"><div class="nm">' + esc(m.k) + '<span>' + esc(m.en) + '</span></div><div class="nt">' + esc(m.note) + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="miniH">🪑 자리 배치<span class="sp"></span><span class="x">바 3 · 소파 3</span></div>' +
+      '<div class="lngSeats">' + lv.spots.map(function (sp) {
+        var kk = sp.kind === 'bar' ? '바 스툴' : sp.kind === 'table' ? '소파 테이블' : '소파';
+        return '<div class="seat' + (sp.who ? ' on' : '') + '"><div class="k">' + (sp.kind === 'bar' ? '🪑' : '🛋️') + ' ' + kk + '</div>' +
+          '<div class="w">' + (sp.who ? esc(sp.who) : '<span class="free">비어 있음</span>') + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="miniH">👥 지금 라운지에 있는 사람<span class="sp"></span><span class="x">실시간</span></div>' +
+      (here ? '<div class="lngLive">' + lv.resting.map(function (r) {
+        return '<div class="row"><img src="' + PORTRAITS[r.photo] + '" alt=""><div class="tx">' +
+          '<div class="hd"><span class="nm">' + esc(r.name) + '</span><span class="st pro">☕ ' + (r.left != null ? r.left + '초' : '자리로 이동') + '</span></div>' +
+          '<div class="e">' + esc(r.say || '커피를 들고 자리로 가는 중입니다.') + '</div></div></div>';
+      }).join('') + '</div>' : '<div class="empty">지금은 조용합니다. 곧 누군가 내려옵니다.</div>') +
+      '<div class="miniH">🏛️ 13인 현황<span class="sp"></span><span class="x">라운지 · 데스크</span></div>' +
+      '<div class="lngAll">' + STAFF.map(function (st) {
+        var r = byId[st.id];
+        var live = (window.TVE && TVE.staffStatus) ? TVE.staffStatus(st.id) : null;
+        var txt = (r && r.resting) ? '☕ 라운지에서 휴식 중' : (live ? live.text : '업무 중');
+        return '<div class="row' + (r && r.resting ? ' on' : '') + '"><span class="dot" style="background:' + st.color + '"></span>' +
+          '<span class="nm">' + esc(st.name) + '</span><span class="t">' + esc(txt) + '</span></div>';
+      }).join('') + '</div>' +
+      '<div class="pat" style="margin-top:10px"><div class="en">☕ 하우스 룰</div><div class="ko">' + esc(lv.rule) + ' · ' + esc(lv.hours) + '</div></div>';
+    show({
+      view: 'lounge', cls: 'wide', kicker: 'COFFEE LOUNGE · REST & RESET',
+      title: '☕ 라운지 · 쉼터',
+      sub: '주식·부동산 본부 사이 · 13인 자율 휴식 · 커피 한 잔 하고 다시 데스크로',
+      body: body,
+      foot: '<button class="btn amber" style="flex:1" data-lng-go>☕ 대표님도 라운지로</button>' +
+        '<button class="btn ghost" data-go="approve">🗂️ 결재함</button>',
+      after: function () {
+        var go = document.querySelector('[data-lng-go]');
+        if (go) go.onclick = function () {
+          var ok = (window.TVE && TVE.sendVipToLounge) ? TVE.sendVipToLounge(0) : false;
+          close();
+          if (window.TVE) TVE.focusRoom('lounge');
+          toast(ok ? '대표님이 라운지로 내려갑니다 ☕' : '라운지 자리를 찾지 못했습니다', '☕');
+        };
+        bindFoot();
+      }
+    });
+  }
+
+  /* ============================================================
+     👑 대표실 — 결재함
+     ============================================================ */
+  function openCEO() {
+    var b = TVS.briefing();
+    var pend = TVS.pendingCount(), appr = TVS.approvedCount();
+    var body =
+      '<div class="placeHero"><div class="em">👑</div><div class="tx">' +
+      '<div class="k">CEO SUITE · APPROVAL HUB</div>' +
+      '<div class="a">투니 대표실 <em>결재 · 보고 수신 허브</em></div>' +
+      '<div class="b">다섯 본부의 보고가 여기로 모입니다. 승인하면 그대로 실행되고, 보류·수정 요청은 본부로 되돌아갑니다.</div>' +
+      '</div></div>' +
+      '<div class="briefSummary" style="margin-top:12px">' +
+      '<div class="c"><div class="v">' + pend + '</div><div class="l">결재 대기</div></div>' +
+      '<div class="c"><div class="v">' + appr + '</div><div class="l">승인 완료</div></div>' +
+      '<div class="c"><div class="v">' + (5 - pend - appr) + '</div><div class="l">보류·수정</div></div></div>' +
+      '<div class="miniH">🗂️ 오늘의 결재<span class="sp"></span><span class="x">' + TVS.dateLabel() + '</span></div>' +
+      b.map(function (x) {
+        var ap = x.approval;
+        var plan = ap.plan || TVS.planOf(x.id);
+        var memoHtml = ap.memo ? '<div class="memo"><b>대표 지시</b> · ' + esc(ap.memo) + '</div>' : '';
+        var pickHtml = '<div class="planMini">' + planChips(x.id, plan) + '</div>';
+        var acts = ap.status === 'pending'
+          ? '<div class="acts"><button class="btn green"' + (plan ? '' : ' disabled') + ' data-ceo-ap="' + x.id + '|approved" data-plan-btn="' + x.id + '">' +
+            (plan ? '✅ ' + plan + '안 승인' : '안 선택 후 승인') + '</button>' +
+            '<button class="btn ghost" data-ceo-ap="' + x.id + '|hold">⏸ 보류</button>' +
+            '<button class="btn ghost" data-ceo-ap="' + x.id + '|revise">✏️ 수정</button>' +
+            '<button class="btn ghost" data-open="' + x.id + '" style="margin-left:auto">보고서 ›</button></div>'
+          : '<div class="acts"><button class="btn ghost" data-ceo-ap="' + x.id + '|pending">↩ 결재 취소</button>' +
+            '<button class="btn ghost" data-open="' + x.id + '" style="margin-left:auto">보고서 ›</button></div>';
+        return '<div class="approveItem" data-desk="' + x.id + '"><div class="hd"><span class="em">' + x.emoji + '</span><span class="nm">' + x.name + '</span>' +
+          '<span class="sp"></span>' + statusPill(ap.status) + '</div>' +
+          '<div class="hl">' + esc(x.headline) + '</div><div class="sub">' + esc(x.sub) + '</div>' +
+          (ap.status === 'approved' && plan ? '<div class="sub"><b>승인 ' + plan + '안</b> · ' + esc((TVS.planInfo(x.id, plan) || {}).name || '') + '</div>' : '') +
+          pickHtml + memoHtml + acts + '</div>';
+      }).join('') +
+      '<div class="miniH">✍️ 오늘의 지시<span class="sp"></span><span class="x">다섯 본부에 전달</span></div>' +
+      '<textarea class="memoIn" id="ceoMemo" style="height:70px" placeholder="예: 이번 주는 배당 C안 중심으로, 부동산은 안양 동안구만 보자."></textarea>' +
+      '<div class="apprBar"><button class="btn amber" id="ceoMemoSend" style="flex:1">📣 지시 전달</button></div>' +
+      (S.ceoMemo && S.ceoMemo.length ? '<div style="margin-top:10px">' + S.ceoMemo.slice(-3).reverse().map(function (m) {
+        return '<div class="histRow"><span class="d">' + m.date.slice(5) + '</span><span class="t">' + esc(m.text) + '</span></div>';
+      }).join('') + '</div>' : '') +
+      '<div class="miniH">📜 최근 결재 이력</div>' +
+      (S.history && S.history.length ? S.history.slice(-5).reverse().map(function (h) {
+        return '<div class="histRow"><span class="d">' + h.date.slice(5) + '</span><span class="t">' + TVS.DESK_META[h.desk].name + ' · ' + TVS.statusKo(h.status) + (h.plan ? ' · ' + h.plan + '안' : '') + '</span>' +
+          '<span style="color:#7C8B85">' + (h.memo ? esc(h.memo) : '') + '</span></div>';
+      }).join('') : '<div class="empty">아직 결재 이력이 없습니다</div>');
+
+    show({
+      view: 'ceo', cls: 'wide', kicker: 'CEO SUITE · APPROVAL HUB',
+      title: '👑 투니 대표실 · 결재함',
+      sub: TVS.dateLabel() + ' · 결재 대기 ' + pend + '건 · 승인 ' + appr + '건',
+      body: body,
+      foot: '<button class="btn green" style="flex:1" data-go="stock">📈 주식 보고</button>' +
+        '<button class="btn ghost" data-go="etf">💰 ETF</button>' +
+        '<button class="btn ghost" data-go="re">🏢 부동산</button>' +
+        '<button class="btn ghost" data-go="bond">🏦 채권·외환</button>' +
+        '<button class="btn ghost" data-go="cmdty">🪙 원자재</button>',
+      after: function () {
+        bindFoot();
+        shBody.querySelectorAll('.approveItem').forEach(function (item) {
+          bindPlanChips(item.getAttribute('data-desk'), function () { openCEO(); }, item);
+        });
+        shBody.querySelectorAll('[data-ceo-ap]').forEach(function (el) {
+          el.onclick = function () {
+            var parts = el.getAttribute('data-ceo-ap').split('|');
+            var plan = TVS.planOf(parts[0]);
+            if (parts[1] === 'approved' && !plan) { toast('A·B·C안 중 하나를 먼저 선택해 주세요', '🗂️'); return; }
+            TVS.setApproval(parts[0], parts[1], '', plan);
+            renderSide();
+            sfx(parts[1] === 'approved' ? 'ok' : 'no');
+            toast(TVS.DESK_META[parts[0]].name + (parts[1] === 'approved' && plan ? ' · <b>' + plan + '안</b>' : '') + ' · <b>' + TVS.statusKo(parts[1]) + '</b>', parts[1] === 'approved' ? '✅' : '🗂️');
+            openCEO();
+          };
+        });
+        shBody.querySelectorAll('[data-open]').forEach(function (el) {
+          el.onclick = function () { openRoom(el.getAttribute('data-open')); };
+        });
+        var send = $('ceoMemoSend');
+        if (send) send.onclick = function () {
+          var v = ($('ceoMemo') && $('ceoMemo').value || '').trim();
+          if (!v) { toast('전달할 지시를 적어 주세요', '✍️'); return; }
+          TVS.ceoMemoAdd(v);
+          renderSide();
+          sfx('ok');
+          toast('지시를 다섯 본부에 전달했습니다', '📣');
+          openCEO();
+        };
+      }
+    });
+  }
+
+  /* ============================================================
+     STAFF
+     ============================================================ */
+  function openStaff(id) {
+    var st = null;
+    for (var i = 0; i < STAFF.length; i++) if (STAFF[i].id === id) st = STAFF[i];
+    if (!st) return;
+    var live = (window.TVE && TVE.staffStatus) ? TVE.staffStatus(id) : null;
+    var deskMeta = TVS.DESK_META[st.desk];
+    var body =
+      '<div class="staffHero"><img src="' + PORTRAITS[st.photo] + '" alt="">' +
+      '<div class="tx"><div class="r">' + esc(st.role) + ' · ' + deskMeta.name + '</div>' +
+      '<div class="n">' + st.name + '<em>' + st.en + '</em></div>' +
+      '<div class="b">' + esc(st.bio) + '</div></div></div>' +
+      '<div class="liveNow"><span class="d"></span><span>' + (live ? esc(live.text) : '홈 좌석에서 분석 중') + '</span></div>' +
+      '<div class="kv" style="margin-top:12px">' + st.stats.map(function (s) {
+        return '<div class="c"><div class="l">' + s[0] + '</div><div class="v" style="font-size:14px">' + s[1] + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="miniH">📌 오늘의 작업</div>' +
+      st.todo.map(function (t, k) {
+        return '<div class="todo' + (k === 0 ? ' done' : '') + '"><div class="c">' + (k === 0 ? '✓' : '') + '</div>' +
+          '<div class="tx"><div class="t">' + esc(t[0]) + '</div><div class="s">' + esc(t[1]) + '</div></div></div>';
+      }).join('') +
+      '<div class="pat" style="margin-top:12px"><div class="en">' + esc(st.quote) + '</div></div>' +
+      '<div class="miniH">🏛️ 소속 본부</div>' +
+      '<div class="pat"><div class="en">' + deskMeta.emoji + ' ' + deskMeta.name + ' · ' + esc(st.tag) + '</div>' +
+      '<div class="ko">이 본부의 다른 전문가와 수시로 모여 토론합니다.</div></div>';
+    show({
+      view: 'staff', kicker: deskMeta.name.toUpperCase() + ' · TEAM',
+      title: st.emoji + ' ' + st.name + ' <em style="font-style:normal;font-size:12px;color:#7C8B85">' + st.en + '</em>',
+      sub: st.role + ' · ' + st.tag,
+      body: body,
+      foot: '<button class="btn green" style="flex:1" data-go="' + st.desk + '">' + deskMeta.emoji + ' ' + deskMeta.name + ' 열기</button>' +
+        '<button class="btn ghost" data-go="ceo">🗂️ 결재함</button>',
+      after: bindFoot
+    });
+  }
+
+  /* ============================================================
+     LIVE TALK FEED
+     ============================================================ */
+  var talkEntries = [];
+  function pushTalk(e) {
+    if (!e) return;
+    talkEntries.push(e);
+    if (talkEntries.length > 40) talkEntries.shift();
+    var who = $('talkWho'), line = $('talkLine');
+    if (who) who.textContent = (e.place || '오피스') + ' · ' + e.who;
+    if (line) line.textContent = e.text;
+    var f = $('talkFeed');
+    if (f) { f.classList.remove('pop'); void f.offsetWidth; f.classList.add('pop'); }
+    if ($('talkWrap') && $('talkWrap').classList.contains('on')) runeLog();
+    if (sheetView === 'atrium') { /* 아트리움 시트는 다음 열 때 갱신 */ }
+  }
+  function runeLog() {
+    var box = $('talkLogList'); if (!box) return;
+    if (!talkEntries.length) { box.innerHTML = '<div class="emp">본부들이 아직 자리로 돌아가는 중입니다…</div>'; return; }
+    box.innerHTML = talkEntries.slice(-26).reverse().map(function (e) {
+      return '<div class="lg"><span class="p">' + esc((e.place || '').replace(/^[^ ]+\s/, '')) + '</span>' +
+        '<span class="n">' + esc(e.who) + '</span><span class="t">' + esc(e.text) + '</span></div>';
+    }).join('');
+  }
+
+  /* ============================================================
+     wiring
+     ============================================================ */
+  function tickClock() {
+    var d = new Date();
+    var hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
+    if ($('clockTxt')) $('clockTxt').textContent = hh + ':' + mm;
+    if ($('dateTxt')) $('dateTxt').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] + ')';
+    if ($('briefDate')) $('briefDate').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+  function bindGlobal() {
+    $('topApproveBtn').onclick = openCEO;
+    $('approveBadge').onclick = openCEO;
+    $('mCeoChip').onclick = openCEO;
+    $('ceoCard').onclick = openCEO;
+    $('briefingCard').onclick = function (ev) { if (!ev.target.closest('[data-desk]')) openCEO(); };
+    document.querySelectorAll('#side .qbtn[data-act]').forEach(function (el) {
+      el.onclick = function () {
+        var a = el.getAttribute('data-act');
+        if (a === 'approve') openCEO(); else openRoom(a);
+      };
+    });
+    document.querySelectorAll('.vbtn').forEach(function (el) {
+      el.onclick = function () {
+        var z = el.getAttribute('data-zoom');
+        if (z === 'in') TVE.zoom(1);
+        else if (z === 'out') TVE.zoom(-1);
+        else TVE.resetView();
+      };
+    });
+    $('talkFeed').onclick = function () {
+      $('talkWrap').classList.toggle('on');
+      if ($('talkWrap').classList.contains('on')) runeLog();
+    };
+    $('soundBtn').onclick = function () {
+      var on = $('soundBtn').textContent === '🔔';
+      $('soundBtn').textContent = on ? '🔕' : '🔔';
+      toast(on ? '알림 소리를 껐습니다' : '알림 소리를 켰습니다', on ? '🔕' : '🔔');
+    };
+    document.querySelectorAll('#mobileTabs .mtab').forEach(function (el) {
+      el.onclick = function () {
+        var t = el.getAttribute('data-tab');
+        document.querySelectorAll('#mobileTabs .mtab').forEach(function (x) { x.classList.remove('on'); });
+        el.classList.add('on');
+        if (t === 'office') { close(); TVE.resetView(); }
+        else if (t === 'approve') openCEO();
+        else openRoom(t);
+      };
+    });
+    setInterval(tickClock, 20000);
+    tickClock();
+  }
+
+  function init() {
+    if ($('vcPhoto')) $('vcPhoto').src = PORTRAITS.vip;
+    if ($('vcFigure')) $('vcFigure').src = PORTRAITS.vip;
+    if ($('mAvatar')) $('mAvatar').src = PORTRAITS.vip;
+    window.TVEOPEN = {
+      room: function (id) { openRoom(id); },
+      staff: function (id) { openStaff(id); },
+      ceo: function () { openCEO(); }
+    };
+    TVE.onLog = function (e) { pushTalk(e); };
+    renderSide();
+    bindGlobal();
+    TVE.boot();
+    try {
+      var qp = new URLSearchParams(location.search);
+      if (qp.get('still') === '1') {
+        var st = document.createElement('style');
+        st.textContent = '*{animation:none!important;transition:none!important}';
+        document.head.appendChild(st);
+      }
+      var panel = qp.get('panel');
+      if (panel === 'commodity' || panel === 'raw') panel = 'cmdty';
+      if (panel && (panel === 'stock' || panel === 'etf' || panel === 're' || panel === 'bond' || panel === 'cmdty' || panel === 'ceo' || panel === 'atrium' || panel === 'lounge')) {
+        setTimeout(function () {
+          openRoom(panel);
+          if (qp.get('sec') === 'report') {
+            setTimeout(function () {
+              var el = document.getElementById('reportBlock');
+              if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' });
+            }, 120);
+          }
+        }, 700);
+      }
+    } catch (e) { }
+    /* 대표·직원을 화면에 알리기 위한 첫 안내 */
+    setTimeout(function () { pushTalk({ place: '🏛️ 오피스', who: '한도윤 의장', text: '대표님, 리밸런싱 창 3분 남았습니다. 결재 다섯 건 먼저 봐 주세요.' }); }, 1800);
+  }
+  /* ---------------- 하단 탭바 실측 동기화 ----------------
+     홈 화면(standalone)에서는 홈 인디케이터 안전영역만큼 탭바가 더 높아진다.
+     실제 높이를 재서 --mnav-total에 넣어 위쪽 칩 줄·토의 바가 탭바에 가려지지 않게 한다. */
+  function syncNavHeight() {
+    var t = $('mobileTabs');
+    if (!t) return;
+    var h = t.getBoundingClientRect().height;
+    if (!h) { document.documentElement.style.removeProperty('--mnav-total'); return; }
+    var px = Math.round(h) + 'px';
+    if (document.documentElement.style.getPropertyValue('--mnav-total') !== px) {
+      document.documentElement.style.setProperty('--mnav-total', px);
+    }
+  }
+  function queueNavHeight() {
+    if (window.requestAnimationFrame) requestAnimationFrame(syncNavHeight);
+    else setTimeout(syncNavHeight, 60);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', queueNavHeight);
+  else queueNavHeight();
+  window.addEventListener('resize', queueNavHeight);
+  window.addEventListener('load', queueNavHeight);
+  window.addEventListener('orientationchange', function () { setTimeout(syncNavHeight, 250); });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', queueNavHeight);
+    window.visualViewport.addEventListener('scroll', queueNavHeight);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  /* expose for 검수 */
+  window.TUIO = {
+    openRoom: openRoom, openStaff: openStaff, openCEO: openCEO, close: close,
+    openStock: openStock, openETF: openETF, openRE: openRE, openBond: openBond, openCommodity: openCommodity, openAtrium: openAtrium,
+    openLounge: openLounge
+  };
+})();
