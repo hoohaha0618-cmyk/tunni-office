@@ -489,7 +489,9 @@ var MARKET_DAYS = [
       { name: '알테오젠', code: '196170', mkt: 'KOSDAQ', amt: '168,700', chg: '−6.33%', up: false, tag: '바이오 · 코스닥 시총 1위 (12/11)' },
       { name: 'NVDA', code: 'NVDA', mkt: 'NASDAQ', amt: '$127.53', chg: '+1.56%', up: true, tag: 'AI 가속기 · 장중 약세 딛고 반등 (12/11)' },
       { name: 'MU', code: 'MU', mkt: 'NASDAQ', amt: '$756.75', chg: '+6.62%', up: true, tag: 'HBM·D램 · 저전력 D램 샘플 출하 (12/11) · 실적 12/18 새벽' },
-      { name: 'AVGO', code: 'AVGO', mkt: 'NASDAQ', amt: '$350.80', chg: '+8.72%', up: true, tag: 'AI ASIC · 자사주 200억달러·배당 11%↑ (12/11)' }
+      { name: 'AVGO', code: 'AVGO', mkt: 'NASDAQ', amt: '$350.80', chg: '+8.72%', up: true, tag: 'AI ASIC · 자사주 200억달러·배당 11%↑ (12/11)' },
+      { name: 'AAPL', code: 'AAPL', mkt: 'NASDAQ', amt: '$338.65', chg: '−0.81%', up: false, tag: '아이폰·서비스 · 반등장에서 소외 (12/11 · 12/10 −3.08%)' },
+      { name: 'ORCL', code: 'ORCL', mkt: 'NYSE', amt: '$97.18', chg: '+0.43%', up: true, tag: 'AI 클라우드 · 실적 12/15 06:00 KST(예상 EPS $1.56) · 24시간 선물 $98.88(+1.75%)' }
     ],
     debate: {
       topic: '개장 전 — 프리장 삼전 +2.96%·하닉 +3.26%·야간선물 +1.99%, G20 개막과 12/15 오라클·PPI 전까지 시초 추격 금지 (코스피 5,064.32)',
