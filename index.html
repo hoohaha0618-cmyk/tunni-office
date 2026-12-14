@@ -2124,7 +2124,7 @@ var SOLO_TRIPS = [
   { id: 'rchair', spot: [25.0, 18.6], place: '🏢 부동산 본부 입구', dur: 10, say: '문래자이랑 범계 샛별한양, 실질손익으로 다시 놓고 보자.' },
   { id: 'ranalyst', spot: [28.8, 18.4], place: '🏢 부동산 본부 · 지도', dur: 11, say: 'GTX-C 호재가 이미 가격에 들어갔나? 거래량부터 보자.' },
   { id: 'rtax', spot: [30.2, 18.6], place: '🏢 부동산 · 세무', dur: 9, say: '2년 보유 조건과 이자 4.2%, 둘 다 다시 계산해야 해.' },
-  { id: 'bondchair', spot: [26.6, 13.2], place: '🏦 채권·외환 데스크', dur: 10, say: '미 10년 5.01%, 국고 10년 3.84%. 커브가 정상이니 만기를 다시 보자.' },
+  { id: 'bondchair', spot: [26.6, 13.2], place: '🏦 채권·외환 데스크', dur: 10, say: '국고 3년 3.562%, 10년 3.654%로 마감. 3-10이 9.2bp니 만기를 다시 보자.' },
   { id: 'fxdesk', spot: [22.6, 12.6], place: '📊 트레이딩 플로어 동측', dur: 10, say: '원·엔 820원은 10년 평균보다 17% 낮아. 3분할로 담을 구간이야.' },
   { id: 'cmdchair', spot: [15.3, 15.4], place: '📊 트레이딩 플로어 남측', dur: 10, say: '금 3분할 2차, 오늘은 20%만. 서두르지 말자.' },
   { id: 'cmdmetal', spot: [20.4, 11.6], place: '📊 시세 기둥 앞', dur: 9, say: 'LME 12,329달러, 3일째 상승. 재고가 줄어야 구리를 산다.' }
@@ -2659,8 +2659,8 @@ var TVS = (function () {
         sub: '서울·경기 12개 단지 국토부 실거래 4단계 평가 완료',
         approval: rp },
       { id: 'bond', emoji: '🏦', name: '채권·외환 데스크',
-        headline: '달러는 4.37% 이자, 엔은 822.26원 분할 — 국고10년 3.642%',
-        sub: '미 10년 4.883%(12/11) · 국고 10년 3.642%(12/11) · 원·달러 1,327.7원 · 원·엔 822.26원 · 코스피 5,064.32(−5.36%)',
+        headline: '달러는 4.37% 이자, 엔은 818.25원 분할 — 국고10년 3.654%',
+        sub: '미 10년 4.883%(12/11) · 국고 10년 3.654%(12/14) · 원·달러 1,322.3원 · 원·엔 818.25원 · 코스피 5,131.24(+1.32%)',
         approval: bp },
       { id: 'cmdty', emoji: '🪙', name: '원자재 본부',
         headline: '금 ' + q(0).last + ' 고점 대비 ' + (lv[0] ? lv[0].from : '') + ' · WTI ' + q(3).last + ' (' + q(3).chg + ') — 유가 −6%가 금을 살렸다, 갭 추격 금지',
@@ -3882,7 +3882,7 @@ var TVE = window.TVE || {};
 
     /* ===== 🏦 채권·외환 데스크 ===== */
     rug(25.3, 10.4, 6.6, 3.0, 'rgba(88,102,148,.24)', 'rgba(180,140,80,.30)');
-    boardY(25.5, 32.5, 7.92, 2.35, 4.35, 'BOND CURVE · FX LIVE', '미10Y 5.01% · 국고10Y 3.84% · 원·달러 1,318 · 원·엔 820', '#B9C6FF', false);
+    boardY(25.5, 32.5, 7.92, 2.35, 4.35, 'BOND CURVE · FX LIVE', '미10Y 4.883% · 국고10Y 3.654% · 원·달러 1,322.3 · 원·엔 818.25', '#B9C6FF', false);
     warTable(25.6, 11.0, 5.8, [26.6, 28.4, 30.2]);
     prop(32.0, 16.2, function () {
       rect3(31.6, 15.4, 0.9, 1.6, 0, 1.1, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.3)');
@@ -4266,10 +4266,10 @@ var TVE = window.TVE || {};
     /* 대형 지수 보드 — 북벽 (대표실 뒤 / ETF 뒤) */
     wallBoardY(1.6, 8.2, 0.06, 3.5, 5.55, 'KOSPI · KOSDAQ LIVE',
       tickerRows(['KOSPI', 'KOSDAQ', 'USD/KRW'],
-        [['KOSPI', '5,064.32', '−5.36%', false], ['KOSDAQ', '707.88', '−3.53%', false], ['USD/KRW', '1,327.7', '+0.49%', true]]));
+        [['KOSPI', '5,131.24', '+1.32%', true], ['KOSDAQ', '734.17', '+3.71%', true], ['USD/KRW', '1,322.3', '−0.40%', false]]));
     wallBoardY(26.8, 32.6, 0.06, 3.5, 5.55, 'NASDAQ · S&P · DOW',
       tickerRows(['NASDAQ', 'S&P500', 'DOW'],
-        [['NASDAQ', '24,063.38', '+0.16%', true], ['S&P500', '7,258.07', '+0.01%', true], ['DOW', '50,735.17', '-0.01%', false]]));
+        [['NASDAQ', '23,587.96', '+1.09%', true], ['S&P500', '7,066.17', '+0.28%', true], ['DOW', '48,993.88', '−0.31%', false]]));
     /* CNN 공포·탐욕 게이지 (서쪽 벽) — data.js 의 fearGreed 값을 그대로 읽는다 */
     var fg = (typeof TVS !== 'undefined' && TVS.fearGreed) ? TVS.fearGreed() : {
       score: 50, shown: 50, label: 'Neutral', ratingKo: '중립', previousClose: null,
@@ -6875,7 +6875,7 @@ var TVE = window.TVE || {};
           '<td>' + esc(r.high) + '</td><td class="' + (r.cheap ? 'up' : 'down') + '">' + esc(r.now) + '</td>' +
           '<td class="down">' + esc(r.from) + '</td><td class="' + (String(r.year).charAt(0) === '−' || String(r.year).charAt(0) === '-' ? 'down' : 'up') + '">' + esc(r.year) + '</td></tr>';
       }).join('') + '</table>' +
-      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 고점 대비 낙폭이 크다는 것과 지금이 바닥이라는 것은 다릅니다. 금·은은 금리와 달러(미 10년 4.883%, 실질 2.77%, 달러인덱스 105.497)가, 구리는 LME 재고와 중국 수입 흐름이, 유가는 공급(IEA 2027년 과잉 전망·미국 재고 증가·이란전 완화)이 방향을 정합니다.</div>' +
+      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 고점 대비 낙폭이 크다는 것과 지금이 바닥이라는 것은 다릅니다. 금·은은 금리와 달러(미 10년 4.883%, 실질 2.77%, 달러인덱스 105.544)가, 구리는 LME 재고와 중국 수입 흐름이, 유가는 공급(IEA 2027년 과잉 전망·미국 재고 증가·이란전 완화)이 방향을 정합니다.</div>' +
       '<div class="cmdDrv">' + c.drivers.map(function (d) {
         return '<div class="pat"><div class="en">' + d.emoji + ' ' + esc(d.k) + '<br><b>' + esc(d.v) + '</b></div>' +
           '<div class="ko">' + esc(d.d) + '</div></div>';
