@@ -1,0 +1,119 @@
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="logo"><span>T</span></div>
+      <div class="btxt">
+        <div class="t1">TUNNI <em>OFFICE</em></div>
+        <div class="t2">Private Family Office · 이투니 대표 전용 · 1784 Campus</div>
+      </div>
+    </div>
+    <div class="topspacer"></div>
+    <div class="chip live" id="clockChip"><span class="dot"></span><span id="clockTxt">--:--</span><span class="lb" id="dateTxt">12월 1일 (화)</span></div>
+    <button class="chip btn" id="topApproveBtn"><span>🗂️</span><span class="lb">결재함</span><span class="mlb" id="mlbCount">5</span><span class="cnt" id="topCnt">5</span></button>
+    <button class="chip btn mchip" id="mCeoChip"><img class="mav" id="mAvatar" alt="이투니 대표"><span>이투니</span><span class="lb" id="mStatus">대표</span></button>
+    <button class="iconbtn" id="soundBtn" title="사운드">🔔</button>
+  </header>
+
+  <main id="stage">
+    <canvas id="world"></canvas>
+    <div id="viewCtl">
+      <button class="vbtn" data-zoom="in" title="확대">＋</button>
+      <button class="vbtn" data-zoom="out" title="축소">－</button>
+      <button class="vbtn" data-zoom="reset" title="전체 보기">⌂</button>
+    </div>
+    <div id="hintBar"><span>🏛️ <b>본부·직원·대표</b>를 눌러 보세요</span><span class="k">TIP</span><span id="hintTxt">13인이 계속 토의 중 · 바닥을 탭하면 대표가 걸어갑니다</span></div>
+    <div id="directorNote" class="hidden">
+      <button class="x" id="dnClose">✕</button>
+      <div class="dn-h">💼 본부장 브리핑</div>
+      <div class="dn-b" id="dnBody"></div>
+      <div class="dn-f" id="dnFoot"></div>
+    </div>
+    <button id="approveBadge" type="button">
+      <span class="e">🗂️</span>
+      <span class="tx">오늘의 결재 대기</span>
+      <span class="v" id="abCnt">5건</span>
+      <span class="k">열기 ›</span>
+    </button>
+    <div id="talkWrap">
+      <button id="talkFeed" type="button">
+        <span class="e">💬</span>
+        <span class="tx"><b id="talkWho">오피스 토의</b><i id="talkLine">본부별 토론이 이어지고 있어요</i></span>
+        <span class="ck" id="talkCk">로그 ›</span>
+      </button>
+      <div id="talkLogList"></div>
+    </div>
+    <div id="mQuick"></div>
+  </main>
+
+  <aside id="side">
+    <div class="vipcard" id="ceoCard">
+      <img class="vc-figure" id="vcFigure" alt="" aria-hidden="true">
+      <div class="vc-top"><span>👑 PRIVATE FAMILY OFFICE</span><span class="sp"></span><span class="tier" id="vcTier">CEO</span></div>
+      <div class="vc-name"><img class="vc-ph" id="vcPhoto" alt="이투니 대표"><span class="nm">이투니<small> 대표</small></span><span class="no">NO. 0001</span></div>
+      <div class="vc-sub"><i>TUNNI</i><i>·</i><i id="vcSince">2026년 11월 개소</i></div>
+      <div class="vc-rows">
+        <div class="vc-stat"><div class="l">오늘 결재 대기</div><div class="v" id="vcPending">5<small>건</small></div></div>
+        <div class="vc-stat"><div class="l">승인 완료</div><div class="v" id="vcApproved">0<small>건</small></div></div>
+        <div class="vc-stat"><div class="l">전담 인원</div><div class="v">13<small>인</small></div></div>
+        <div class="vc-stat"><div class="l">본부</div><div class="v">5<small>곳</small></div></div>
+      </div>
+      <div class="vc-bar">
+        <div class="lab"><span>오늘 결재 진행</span><span id="vcProgTxt">0%</span></div>
+        <div class="tr"><div class="fl" id="vcProg" style="width:0%"></div></div>
+      </div>
+      <div class="vc-foot"><span>🗂️ 결재함</span><span>·</span><span>보고 수신 <b id="vcBriefDate">12/01</b></span><span>·</span><span>실시간 토의 13인</span></div>
+    </div>
+
+    <div class="sec briefingCard" id="briefingCard">
+      <div class="sec-h"><span>📋 오늘의 5본부 브리핑</span><span class="sp"></span><span class="mini" id="briefDate">12월 1일</span></div>
+      <div id="briefList" style="margin-top:6px"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><span>⚡ 바로가기</span><span class="sp"></span><span class="mini" id="quickHint">결재 5건 대기</span></div>
+      <div class="quick">
+        <button class="qbtn amber" data-act="approve"><span class="q">🗂️</span><span class="a">결재함</span><span class="b">5본부 보고 승인/보류</span></button>
+        <button class="qbtn" data-act="stock"><span class="q">📈</span><span class="a">주식 일일 보고</span><span class="b">3인 토론 · 자금 흐름</span></button>
+        <button class="qbtn" data-act="etf"><span class="q">💰</span><span class="a">ETF 시뮬레이터</span><span class="b">월배당 3단계 설계</span></button>
+        <button class="qbtn" data-act="re"><span class="q">🏢</span><span class="a">부동산 대시보드</span><span class="b">6개 지역 저평가·4단계</span></button>
+        <button class="qbtn" data-act="bond"><span class="q">🏦</span><span class="a">채권·외환 데스크</span><span class="b">금리 커브 · 원·달러·원·엔</span></button>
+        <button class="qbtn" data-act="cmdty"><span class="q">🪙</span><span class="a">원자재 본부</span><span class="b">금·은·구리·WTI · 고점 대비</span></button>
+        <button class="qbtn" data-act="lounge"><span class="q">☕</span><span class="a">라운지 · 쉼터</span><span class="b">13인 휴식 현황</span></button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><span>🏛️ 전담 13인 · 5본부</span><span class="sp"></span><span class="mini">상시 토의 중</span></div>
+      <div class="roster" id="roster"></div>
+    </div>
+
+    <div class="note" style="text-align:center;padding:0 6px">TUNNI OFFICE · 이투니 대표 전용 패밀리 오피스<br>2026.12.15 16:00 기준 실제 시세·실거래 반영(한국 장 마감 · 뉴욕 12/14 마감 · 국토부 12/15 신고분) · 결재 기록은 이 기기에만 저장됩니다</div>
+  </aside>
+
+  <nav id="mobileTabs">
+    <button class="mtab on" data-tab="office"><span class="i">🏢</span>오피스</button>
+    <button class="mtab" data-tab="stock"><span class="i">📈</span>주식</button>
+    <button class="mtab" data-tab="etf"><span class="i">💰</span>ETF</button>
+    <button class="mtab" data-tab="re"><span class="i">🏢</span>부동산</button>
+    <button class="mtab" data-tab="bond"><span class="i">🏦</span>채권</button>
+    <button class="mtab" data-tab="cmdty"><span class="i">🪙</span>원자재</button>
+    <button class="mtab" data-tab="approve"><span class="i">🗂️</span>결재</button>
+  </nav>
+</div>
+
+<div id="sheetRoot">
+  <div id="scrim"></div>
+  <div id="sheet">
+    <div class="sh-head">
+      <div class="tt">
+        <div class="sh-kicker" id="shKicker">TUNNI OFFICE</div>
+        <div class="sh-title" id="shTitle">제목</div>
+        <div class="sh-sub" id="shSub"></div>
+      </div>
+      <button class="sh-close" id="shClose">✕</button>
+    </div>
+    <div class="sh-body" id="shBody"></div>
+    <div class="sh-foot" id="shFoot" style="display:none"></div>
+  </div>
+</div>
+<div class="toast" id="toast"><span class="i">✅</span><span id="toastTxt"></span></div>
