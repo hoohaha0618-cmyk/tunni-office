@@ -214,7 +214,7 @@
           '<div class="am' + (f.up ? '' : ' down') + '">' + f.amt + '</div></div>' +
           '<div style="font-size:9px;color:#7C8B85;margin:-3px 0 7px 105px">' + esc(f.msg) + '</div>';
       }).join('') +
-      '<div class="miniH">🔎 주도 종목 · 현재가<span class="sp"></span><span class="x">국내 12/16 종가 · 미국 12/15 마감</span></div>' +
+      '<div class="miniH">🔎 주도 종목 · 현재가<span class="sp"></span><span class="x">국내 12/16 종가 · 미국 12/16 마감</span></div>' +
       '<table class="stkTable"><tr><th>종목</th><th>시장</th><th>현재가</th><th>등락</th></tr>' +
       md.stocks.map(function (s) {
         return '<tr><td><b>' + s.name + '</b><br><span class="cd">' + s.code + ' · ' + s.tag + '</span></td>' +
@@ -685,7 +685,7 @@
           '<td>' + r.diff + '</td><td><span class="vbadge ' + (r.cheap ? 'v2' : 'v4') + ' mini">' + (r.cheap ? '싸다' : '비싸다') + '</span></td></tr>';
       }).join('') + '</table>' +
       '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 원·달러는 10년 평균보다 ' + esc(b.fx.usd.pos10) + ', 5년 평균보다는 ' + esc(b.fx.usd.pos5) + '이고, 원·엔은 10년 평균 대비 ' + esc(b.fx.jpy.pos10) + '·5년 평균 대비 ' + esc(b.fx.jpy.pos5) + '입니다. 평균으로 되돌아갈 여지가 큰 쪽은 엔입니다. “달러를 사서 평균만 올라도 버는” 자리는 지금 달러가 아니라 엔입니다.</div>' +
-      '<div class="miniH">📑 채권 상품 — 이자와 듀레이션<span class="sp"></span><span class="x">iShares 12/15 · KRX 12/15 마감</span></div>' +
+      '<div class="miniH">📑 채권 상품 — 이자와 듀레이션<span class="sp"></span><span class="x">iShares 12/16 · KRX 12/15 마감</span></div>' +
       '<table class="stkTable"><tr><th>상품</th><th>시장</th><th>가격</th><th>수익률</th><th>듀레이션</th></tr>' +
       b.products.map(function (p) {
         return '<tr><td><b>' + p.name + '</b><br><span class="cd">' + esc(p.note) + '</span></td>' +
@@ -773,7 +773,7 @@
           '<td>' + esc(r.high) + '</td><td class="' + (r.cheap ? 'up' : 'down') + '">' + esc(r.now) + '</td>' +
           '<td class="down">' + esc(r.from) + '</td><td class="' + (String(r.year).charAt(0) === '−' || String(r.year).charAt(0) === '-' ? 'down' : 'up') + '">' + esc(r.year) + '</td></tr>';
       }).join('') + '</table>' +
-      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 고점 대비 낙폭이 크다는 것과 지금이 바닥이라는 것은 다릅니다. 금·은은 금리와 달러(미 10년 4.84%, 실질 2.78%, 달러인덱스 106.03)가, 구리는 LME 재고와 중국 수입 흐름이, 유가는 공급(IEA 2027년 과잉 전망·미국 재고 증가·이란전 완화)이 방향을 정합니다.</div>' +
+      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 고점 대비 낙폭이 크다는 것과 지금이 바닥이라는 것은 다릅니다. 금·은은 금리와 달러(미 10년 4.90%, 실질 2.79%, 달러인덱스 106.58)가, 구리는 LME 재고와 중국 수입 흐름이, 유가는 공급(IEA 2027년 과잉 전망·미국 재고 증가·이란전 완화)이 방향을 정합니다.</div>' +
       '<div class="cmdDrv">' + c.drivers.map(function (d) {
         return '<div class="pat"><div class="en">' + d.emoji + ' ' + esc(d.k) + '<br><b>' + esc(d.v) + '</b></div>' +
           '<div class="ko">' + esc(d.d) + '</div></div>';
