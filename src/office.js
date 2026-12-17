@@ -855,7 +855,7 @@ var TVE = window.TVE || {};
 
     /* ===== 📈 주식 본부 — TRADING DESK ===== */
     rug(2.0, 19.9, 7.2, 2.9, 'rgba(86,112,140,.26)', 'rgba(180,140,80,.35)');
-    boardY(5.9, 9.95, 17.78, 2.35, 4.35, 'KOSDAQ · NASDAQ LIVE', '코스닥 −1.08% · 외인 9일 연속 매도 · 레인보우 −8.05%', '#8FE9C0', true);
+    boardY(5.9, 9.95, 17.78, 2.35, 4.35, 'KOSDAQ · NASDAQ LIVE', '코스닥 +1.49% · 외인 10일 연속 매도 · 원익IPS +8.71%', '#8FE9C0', true);
     warTable(2.2, 20.4, 6.6, [3.4, 5.5, 7.6]);
     prop(2.0, 18.45, function () {
       var s = cam.s;
@@ -942,7 +942,7 @@ var TVE = window.TVE || {};
 
     /* ===== 🏦 채권·외환 데스크 ===== */
     rug(25.3, 10.4, 6.6, 3.0, 'rgba(88,102,148,.24)', 'rgba(180,140,80,.30)');
-    boardY(25.5, 32.5, 7.92, 2.35, 4.35, 'BOND CURVE · FX LIVE', '미10Y 4.90% · 국고10Y 3.573% · 원·달러 1,355.1 · 원·엔 835.8', '#B9C6FF', false);
+    boardY(25.5, 32.5, 7.92, 2.35, 4.35, 'BOND CURVE · FX LIVE', '미10Y 4.93% · 국고10Y 3.65% · 원·달러 1,344.8 · 원·엔 830.5', '#B9C6FF', false);
     warTable(25.6, 11.0, 5.8, [26.6, 28.4, 30.2]);
     prop(32.0, 16.2, function () {
       rect3(31.6, 15.4, 0.9, 1.6, 0, 1.1, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.3)');
@@ -1326,7 +1326,7 @@ var TVE = window.TVE || {};
     /* 대형 지수 보드 — 북벽 (대표실 뒤 / ETF 뒤) */
     wallBoardY(1.6, 8.2, 0.06, 3.5, 5.55, 'KOSPI · KOSDAQ LIVE',
       tickerRows(['KOSPI', 'KOSDAQ', 'USD/KRW'],
-        [['KOSPI', '5,039.69', '+0.59%', true], ['KOSDAQ', '732.52', '−1.08%', false], ['USD/KRW', '1,355.1', '+0.38%', true]]));
+        [['KOSPI', '5,153.66', '+2.26%', true], ['KOSDAQ', '743.46', '+1.49%', true], ['USD/KRW', '1,344.8', '−0.38%', false]]));
     wallBoardY(26.8, 32.6, 0.06, 3.5, 5.55, 'NASDAQ · S&P · DOW',
       tickerRows(['NASDAQ', 'S&P500', 'DOW'],
         [['NASDAQ', '23,448.50', '+1.48%', true], ['S&P500', '6,974.08', '+1.17%', true], ['DOW', '47,916.42', '+0.43%', true]]));
