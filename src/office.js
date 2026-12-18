@@ -855,7 +855,7 @@ var TVE = window.TVE || {};
 
     /* ===== 📈 주식 본부 — TRADING DESK ===== */
     rug(2.0, 19.9, 7.2, 2.9, 'rgba(86,112,140,.26)', 'rgba(180,140,80,.35)');
-    boardY(5.9, 9.95, 17.78, 2.35, 4.35, 'KOSDAQ · NASDAQ LIVE', '코스피 −0.06% · 코스닥 +0.47% · 기관 +4,227억 vs 외인 −2,920억', '#8FE9C0', true);
+    boardY(5.9, 9.95, 17.78, 2.35, 4.35, 'KOSDAQ · NASDAQ LIVE', '12/18 코스피 −0.06% · 간밤 나스닥 +1.92% · SOX +0.14% · 마이크론 −6.22%', '#8FE9C0', true);
     warTable(2.2, 20.4, 6.6, [3.4, 5.5, 7.6]);
     prop(2.0, 18.45, function () {
       var s = cam.s;
@@ -1329,7 +1329,7 @@ var TVE = window.TVE || {};
         [['KOSPI', '5,150.48', '−0.06%', false], ['KOSDAQ', '746.92', '+0.47%', true], ['USD/KRW', '1,338.1', '−0.50%', false]]));
     wallBoardY(26.8, 32.6, 0.06, 3.5, 5.55, 'NASDAQ · S&P · DOW',
       tickerRows(['NASDAQ', 'S&P500', 'DOW'],
-        [['NASDAQ', '24,420.18', '+4.14%', true], ['S&P500', '7,196.60', '+3.19%', true], ['DOW', '48,973.79', '+2.21%', true]]));
+        [['NASDAQ', '24,888.18', '+1.92%', true], ['S&P500', '7,301.33', '+1.46%', true], ['DOW', '49,574.63', '+1.23%', true]]));
     /* CNN 공포·탐욕 게이지 (서쪽 벽) — data.js 의 fearGreed 값을 그대로 읽는다 */
     var fg = (typeof TVS !== 'undefined' && TVS.fearGreed) ? TVS.fearGreed() : {
       score: 50, shown: 50, label: 'Neutral', ratingKo: '중립', previousClose: null,
@@ -1398,10 +1398,10 @@ var TVE = window.TVE || {};
     });
 
     /* 서측 지수 보드 — 자금 흐름 / 실물자산 */
-    wallBoardX(2.6, 7.2, 0.06, 3.5, 5.5, 'SECTOR · 3D',
-      [['IT·소프트웨어', '+3.39%', '+100%', true], ['디스플레이', '+3.17%', '+94%', true], ['음식료·유통', '-2.2%', '-12%', false]]);
+    wallBoardX(2.6, 7.2, 0.06, 3.5, 5.5, 'US SECTOR · 12/18',
+      [['커뮤니케이션', '+2.60%', '1위', true], ['에너지', '+2.32%', '2위', true], ['임의소비재', '+2.0%', '3위', true]]);
     wallBoardX(21.2, 24.6, 0.06, 3.5, 5.5, 'REAL ASSETS',
-      [['문래자이', '19.5억', '0.0%', true], ['샛별한양4-3', '6.3억', '+8.6%', true], ['여의도 시범', '30.2억', '+0.3%', true]]);
+      [['문래자이', '19.5억', '0.0%', true], ['샛별한양4-3', '6.15억', '+2.5%', true], ['광명역써밋', '14.9억', '+0.7%', true]]);
     /* right wall x = 34 : 낮은 글래스 파라펫만 */
     var rp0 = P(FLOOR.w, 0, 0), rp1 = P(FLOOR.w, FLOOR.d, 0), rp2 = P(FLOOR.w, FLOOR.d, 1.05), rp3 = P(FLOOR.w, 0, 1.05);
     poly([rp0, rp1, rp2, rp3], 'rgba(120,180,215,.08)');
