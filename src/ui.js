@@ -147,7 +147,7 @@
     $('dnBody').innerHTML = pend
       ? '대표님, 오늘 <b>' + pend + '건</b>의 결재가 남았습니다.<br>' + esc(b[0].headline)
       : '오늘 ' + b.length + '건 결재를 모두 마쳤습니다. 다섯 본부가 승인 내용대로 실행 중입니다.';
-    $('dnFoot').innerHTML = '💼 한도윤 의장 · ' + TVS.dateLabel();
+    $('dnFoot').innerHTML = '💼 원이 의장 · ' + TVS.dateLabel();
     box.classList.remove('hidden');
   }
   $('dnClose').onclick = function () { $('directorNote').classList.add('hidden'); };
@@ -361,7 +361,7 @@
       '<div class="placeHero"><div class="em">💰</div><div class="tx">' +
       '<div class="k">DIVIDEND ETF DESK · CHAIR + 2 SPECIALISTS</div>' +
       '<div class="a">고배당 ETF 본부 <em>초급 → 중급 → 상급 · 10년 현금흐름 설계</em></div>' +
-      '<div class="b">한도윤 의장 · 소피아 리 · 정세훈 — “10년 안에 직접 투자해 월배당으로 받는 구조”를 단계별로 설계합니다.</div>' +
+      '<div class="b">원이 의장 · 레이 · 리브 — “10년 안에 직접 투자해 월배당으로 받는 구조”를 단계별로 설계합니다.</div>' +
       '</div></div>' +
       '<div class="tierTabs">' + ETF_TIERS.map(function (t) {
         return '<button class="tierTab' + (t.id === e.tier ? ' on' : '') + '" data-tier="' + t.id + '">' +
@@ -386,7 +386,7 @@
           '<div class="y">세후 ' + p.net + '% · 월 약 ' + m + '만 원</div><div class="c">⚠ ' + esc(p.caution) + '</div></button>';
       }).join('') + '</div>' +
       '<div class="chairSay"><img src="' + PORTRAITS['e_chair'] + '" alt="">' +
-      '<div><div class="a">한도윤 의장 · 제안 요지</div><div class="b">10년 뒤 월 150만 원이 목표라면 <b>C안</b>이 세후 기준 가장 빠릅니다. 다만 55세 전 인출 제약이 있어, 여유 자금의 30%는 A안으로 병행하는 것을 권합니다. 결재해 주시면 다음 분기 적립 계획까지 만들어 올리겠습니다.</div></div></div>' +
+      '<div><div class="a">원이 의장 · 제안 요지</div><div class="b">10년 뒤 월 150만 원이 목표라면 <b>C안</b>이 세후 기준 가장 빠릅니다. 다만 55세 전 인출 제약이 있어, 여유 자금의 30%는 A안으로 병행하는 것을 권합니다. 결재해 주시면 다음 분기 적립 계획까지 만들어 올리겠습니다.</div></div></div>' +
       '<div id="planApprove" style="margin-top:10px">' + approvalBlock('etf', ap) + '</div>' +
       '<div class="apprBar" style="margin-top:8px"><button class="btn ghost" style="flex:1" data-go2="stock">📈 주식 본부</button></div>';
 
@@ -505,7 +505,7 @@
       '<div class="placeHero"><div class="em">🏢</div><div class="tx">' +
       '<div class="k">REAL ESTATE DESK · CHAIR + 2 SPECIALISTS</div>' +
       '<div class="a">부동산 본부 <em>시세 → 실질손익 → 타이밍 → 매도/보유</em></div>' +
-      '<div class="b">강민석 의장 · 윤하늘 · 오세라 — 서울·경기 6개 지역 12개 단지를 <b>저평가 진단 + 4단계</b>로 평가해 의장이 대표님께 보고합니다.</div>' +
+      '<div class="b">카리나 의장 · 민주 · 제나 — 서울·경기 6개 지역 12개 단지를 <b>저평가 진단 + 4단계</b>로 평가해 의장이 대표님께 보고합니다.</div>' +
       '</div></div>' +
       valueTopHtml() +
       '<div class="miniH">🗺️ 지역 선택<span class="sp"></span><span class="x" id="regionNote">' + esc((RE_REGIONS.filter(function (r) { return r.id === re.region; })[0] || RE_REGIONS[0]).note) + '</span></div>' +
@@ -602,7 +602,7 @@
       '<div class="pm good"><div class="h">▲ 호재 · 강점</div><ul>' + c.good.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="pm bad"><div class="h">▼ 주의 · 리스크</div><ul>' + c.caution.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div>' +
       '<div class="chairSay"><img src="' + PORTRAITS['r_chair'] + '" alt="">' +
-      '<div><div class="a">강민석 의장 · 보고</div><div class="b">' + esc(c.chair) + '</div></div></div>';
+      '<div><div class="a">카리나 의장 · 보고</div><div class="b">' + esc(c.chair) + '</div></div></div>';
   }
   function bindRegion(pick) {
     shBody.querySelectorAll('[data-region]').forEach(function (el) {
@@ -840,12 +840,12 @@
       }).join('') + '</div>' : '<div class="empty">직원들이 자리로 돌아가는 중입니다…</div>') +
       '<div class="miniH">📊 이 플로어에서 열리는 크로스 토의</div>' +
       '<div class="twoCol" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
-      [['🎩💼', '가치투자 vs 배당', '버핏 · 한도윤 — “배당은 회사가 좋아서 나오는 것”'],
-       ['🚀📊', '성장주 vs 부동산', '캐시 우드 · 윤하늘 — 레버리지와 금리의 대화'],
-       ['🧐🏙️', '역발상 vs 규제', '멍거 · 강민석 — “떨어지는 칼은 잡지 않는다”'],
-       ['🌏🧾🧮', '커피타임 세제 회의', '소피아 · 정세훈 · 오세라 — 이자와 세후 수익'],
+      [['🎩💼', '가치투자 vs 배당', '유진 · 원이 — “배당은 회사가 좋아서 나오는 것”'],
+       ['🚀📊', '성장주 vs 부동산', '장원영 · 민주 — 레버리지와 금리의 대화'],
+       ['🧐🏙️', '역발상 vs 규제', '채원 · 카리나 — “떨어지는 칼은 잡지 않는다”'],
+       ['🌏🧾🧮', '커피타임 세제 회의', '레이 · 리브 · 제나 — 이자와 세후 수익'],
        ['👑', '대표 합류 대화', '이투니 대표가 커피를 들고 다섯 본부에 직접 묻습니다'],
-       ['🪙🛢️', '금 vs 유가', '천석원 · 임채원 — 인플레 헤지와 공급 충격의 줄다리기']].map(function (x) {
+       ['🪙🛢️', '금 vs 유가', '메이 · 홍은채 — 인플레 헤지와 공급 충격의 줄다리기']].map(function (x) {
         return '<div class="pat"><div class="en">' + x[0] + ' ' + x[1] + '</div><div class="ko">' + x[2] + '</div></div>';
       }).join('') + '</div>' +
       '<div class="note" style="margin-top:10px">화면 속 13인은 지금도 계속 걷고, 모이고, 토론합니다. 바닥을 탭하면 대표님이 그 자리로 걸어갑니다.</div>';
@@ -1171,7 +1171,7 @@
       }
     } catch (e) { }
     /* 대표·직원을 화면에 알리기 위한 첫 안내 */
-    setTimeout(function () { pushTalk({ place: '🏛️ 오피스', who: '한도윤 의장', text: '대표님, 리밸런싱 창 3분 남았습니다. 결재 다섯 건 먼저 봐 주세요.' }); }, 1800);
+    setTimeout(function () { pushTalk({ place: '🏛️ 오피스', who: '원이 의장', text: '대표님, 리밸런싱 창 3분 남았습니다. 결재 다섯 건 먼저 봐 주세요.' }); }, 1800);
   }
   /* ---------------- 하단 탭바 실측 동기화 ----------------
      홈 화면(standalone)에서는 홈 인디케이터 안전영역만큼 탭바가 더 높아진다.
