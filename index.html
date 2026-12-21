@@ -667,6 +667,7 @@ input,textarea,select{font-family:inherit;color:inherit}
   .idxGrid{grid-template-columns:1fr 1fr}
 }
 #mQuick{display:none}
+#mQuickMore{display:none}
 .mchip{display:none}
 .mlb{display:none}
 @media (max-width:900px){
@@ -682,8 +683,18 @@ input,textarea,select{font-family:inherit;color:inherit}
   #directorNote{display:none}
   #viewCtl{left:10px;top:10px;gap:5px}
   .vbtn{width:30px;height:30px;font-size:13px;border-radius:9px}
-  #mQuick{display:flex;gap:8px;position:absolute;left:10px;right:10px;bottom:calc(var(--mnav-total) + var(--mnav-gap));overflow-x:auto;padding:2px 2px 8px;z-index:14;scrollbar-width:none}
-  #mQuick::-webkit-scrollbar{display:none}
+  #mQuick{display:flex;gap:8px;position:absolute;left:10px;right:10px;bottom:calc(var(--mnav-total) + var(--mnav-gap));overflow-x:auto;overflow-y:hidden;padding:2px 2px 8px;z-index:14;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 10px;-webkit-user-select:none;user-select:none}
+  #mQuick::-webkit-scrollbar{display:none;height:0}
+  #mQuick::after{content:"";flex:0 0 8px}
+  #mQuick .mqCard{scroll-snap-align:start}
+  #mQuick .mqCard:active{transform:scale(.97)}
+  #mQuickMore{display:none;position:absolute;right:0;bottom:calc(var(--mnav-total) + var(--mnav-gap) + 10px);z-index:16;
+    width:40px;height:44px;align-items:center;justify-content:center;padding:0 0 0 8px;border-radius:14px 0 0 14px;
+    background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.97) 52%);
+    color:#2F6B4A;font-size:22px;font-weight:900;line-height:1;-webkit-tap-highlight-color:transparent}
+  #mQuickMore.on{display:flex}
+  #mQuickMore:active{color:#B07A22}
   .mqCard{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.96);
     border:1px solid rgba(28,36,32,.10);box-shadow:0 6px 18px rgba(20,40,28,.14);font-size:11px;font-weight:800;color:#26332C;backdrop-filter:blur(12px)}
   .mqCard .e{font-size:16px}
@@ -966,9 +977,10 @@ html,body{background:#EDF1F5}
   .simWRow .ctl{flex:0 0 auto;width:100%}
   .miniH{flex-wrap:wrap}
   .miniH .x{margin-left:auto}
-  #mobileTabs{grid-template-columns:repeat(8,1fr);padding-left:4px;padding-right:4px}
-  #mobileTabs .mtab{font-size:8.4px}
+  #mobileTabs{grid-template-columns:repeat(8,minmax(0,1fr));padding-left:2px;padding-right:2px;align-items:stretch;padding-top:4px}
+  #mobileTabs .mtab{justify-content:center;min-height:44px;font-size:8.8px;min-width:0;padding:0}
   #mobileTabs .mtab .i{font-size:16px}
+  #mobileTabs .mtab:active{background:rgba(47,107,74,.08)}
 }
 
 </style>
@@ -1020,6 +1032,7 @@ html,body{background:#EDF1F5}
       <div id="talkLogList"></div>
     </div>
     <div id="mQuick"></div>
+    <button id="mQuickMore" type="button" aria-label="하단 메뉴 더 보기" aria-hidden="true">›</button>
   </main>
 
   <aside id="side">
@@ -7285,9 +7298,30 @@ var TVE = window.TVE || {};
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
   /* ---------------- side panel ---------------- */
+  /* ---------------- side panel ---------------- */
   function statusPill(st) {
     var cls = st === 'approved' ? 'appr' : st === 'hold' ? 'hold' : st === 'revise' ? 'rev' : 'pend';
     return '<span class="st ' + cls + '">' + TVS.statusKo(st) + '</span>';
+  }
+  /* 하단 퀵카드 가로 스크롤 상태 — 오른쪽에 더 있을 때만 '›' 안내를 보인다 */
+  function updateQuickScroll() {
+    var q = $('mQuick'), more = $('mQuickMore');
+    if (!q) return;
+    var max = q.scrollWidth - q.clientWidth;
+    var showMore = max > 12 && q.scrollLeft < max - 6;
+    if (more) {
+      more.classList.toggle('on', showMore);
+      more.setAttribute('aria-hidden', showMore ? 'false' : 'true');
+    }
+    q.classList.toggle('at-start', q.scrollLeft <= 2);
+    q.classList.toggle('at-end', q.scrollLeft >= max - 2);
+  }
+  function nudgeQuick() {
+    var q = $('mQuick');
+    if (!q) return;
+    var step = Math.max(170, Math.min(270, Math.round(q.clientWidth * 0.62)));
+    if (q.scrollBy) q.scrollBy({ left: step, behavior: 'smooth' });
+    else q.scrollLeft += step;
   }
   function renderSide() {
     var pend = TVS.pendingCount(), appr = TVS.approvedCount();
@@ -7330,6 +7364,7 @@ var TVE = window.TVE || {};
     } else badge.classList.remove('on');
 
     if ($('mQuick')) {
+      var qPrev = $('mQuick').scrollLeft;
       $('mQuick').innerHTML =
         '<button class="mqCard rec" data-q="approve"><span class="e">🗂️</span><span>결재함<span class="s">' + (pend ? pend + '건 대기' : '완료') + '</span></span></button>' +
         '<button class="mqCard" data-q="stock"><span class="e">📈</span><span>주식 본부<span class="s">3인 토론</span></span></button>' +
@@ -7349,6 +7384,9 @@ var TVE = window.TVE || {};
           else openRoom(q);
         };
       });
+      if (qPrev > 0) $('mQuick').scrollLeft = qPrev;
+      updateQuickScroll();
+      setTimeout(updateQuickScroll, 0);
     }
     renderDirectorNote();
   }
@@ -8639,6 +8677,11 @@ var TVE = window.TVE || {};
         else openRoom(t);
       };
     });
+    /* 하단 퀵카드 가로 스크롤 안내 */
+    if ($('mQuick')) $('mQuick').addEventListener('scroll', updateQuickScroll, { passive: true });
+    if ($('mQuickMore')) $('mQuickMore').onclick = function () { nudgeQuick(); };
+    window.addEventListener('resize', function () { setTimeout(updateQuickScroll, 60); });
+    window.addEventListener('load', function () { setTimeout(updateQuickScroll, 80); });
     setInterval(tickClock, 20000);
     tickClock();
   }

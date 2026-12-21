@@ -93,9 +93,30 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 
   /* ---------------- side panel ---------------- */
+  /* ---------------- side panel ---------------- */
   function statusPill(st) {
     var cls = st === 'approved' ? 'appr' : st === 'hold' ? 'hold' : st === 'revise' ? 'rev' : 'pend';
     return '<span class="st ' + cls + '">' + TVS.statusKo(st) + '</span>';
+  }
+  /* 하단 퀵카드 가로 스크롤 상태 — 오른쪽에 더 있을 때만 '›' 안내를 보인다 */
+  function updateQuickScroll() {
+    var q = $('mQuick'), more = $('mQuickMore');
+    if (!q) return;
+    var max = q.scrollWidth - q.clientWidth;
+    var showMore = max > 12 && q.scrollLeft < max - 6;
+    if (more) {
+      more.classList.toggle('on', showMore);
+      more.setAttribute('aria-hidden', showMore ? 'false' : 'true');
+    }
+    q.classList.toggle('at-start', q.scrollLeft <= 2);
+    q.classList.toggle('at-end', q.scrollLeft >= max - 2);
+  }
+  function nudgeQuick() {
+    var q = $('mQuick');
+    if (!q) return;
+    var step = Math.max(170, Math.min(270, Math.round(q.clientWidth * 0.62)));
+    if (q.scrollBy) q.scrollBy({ left: step, behavior: 'smooth' });
+    else q.scrollLeft += step;
   }
   function renderSide() {
     var pend = TVS.pendingCount(), appr = TVS.approvedCount();
@@ -138,6 +159,7 @@
     } else badge.classList.remove('on');
 
     if ($('mQuick')) {
+      var qPrev = $('mQuick').scrollLeft;
       $('mQuick').innerHTML =
         '<button class="mqCard rec" data-q="approve"><span class="e">🗂️</span><span>결재함<span class="s">' + (pend ? pend + '건 대기' : '완료') + '</span></span></button>' +
         '<button class="mqCard" data-q="stock"><span class="e">📈</span><span>주식 본부<span class="s">3인 토론</span></span></button>' +
@@ -157,6 +179,9 @@
           else openRoom(q);
         };
       });
+      if (qPrev > 0) $('mQuick').scrollLeft = qPrev;
+      updateQuickScroll();
+      setTimeout(updateQuickScroll, 0);
     }
     renderDirectorNote();
   }
@@ -1447,6 +1472,11 @@
         else openRoom(t);
       };
     });
+    /* 하단 퀵카드 가로 스크롤 안내 */
+    if ($('mQuick')) $('mQuick').addEventListener('scroll', updateQuickScroll, { passive: true });
+    if ($('mQuickMore')) $('mQuickMore').onclick = function () { nudgeQuick(); };
+    window.addEventListener('resize', function () { setTimeout(updateQuickScroll, 60); });
+    window.addEventListener('load', function () { setTimeout(updateQuickScroll, 80); });
     setInterval(tickClock, 20000);
     tickClock();
   }
