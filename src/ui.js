@@ -232,7 +232,7 @@
       '<div class="a">주식 본부 <em>가치 · 리스크 · 성장의 3인 토론</em></div>' +
       '<div class="b">' + people.map(function (p) { return p.name; }).join(' · ') + ' — 오늘의 주제: <b>' + esc(md.debate.topic) + '</b></div>' +
       '</div></div>' +
-      briefCardHtml('📝', '오늘의 장전 브리핑', md.asOfLabel || TVS.dateLabel(), md.tag) +
+      briefCardHtml('📝', '오늘의 마감 브리핑', md.asOfLabel || TVS.dateLabel(), md.tag) +
       '<div class="miniH">📊 오늘의 지수<span class="sp"></span><span class="x">' + esc(briefFirst(md.asOfLabel) || TVS.dateLabel()) + '</span></div>' +
       '<div class="idxGrid">' + md.indices.map(function (x) {
         return '<div class="idx"><div class="k">' + x.k + '</div><div class="v">' + x.v + '</div>' +
@@ -262,7 +262,7 @@
           '<div class="am' + (f.up ? '' : ' down') + '">' + f.amt + '</div></div>' +
           '<div style="font-size:9px;color:#7C8B85;margin:-3px 0 7px 105px">' + esc(f.msg) + '</div>';
       }).join('') +
-      '<div class="miniH">🔎 주도 종목 · 현재가<span class="sp"></span><span class="x">국내 12/18 종가 · 미국 12/18 마감(12/21 08:35 장전 · 09:00 개장)</span></div>' +
+      '<div class="miniH">🔎 주도 종목 · 현재가<span class="sp"></span><span class="x">국내 12/21 종가(15:30) · 미국 12/18 마감</span></div>' +
       '<table class="stkTable"><tr><th>종목</th><th>시장</th><th>현재가</th><th>등락</th></tr>' +
       md.stocks.map(function (s) {
         return '<tr><td><b>' + s.name + '</b><br><span class="cd">' + s.code + ' · ' + s.tag + '</span></td>' +
@@ -293,7 +293,7 @@
     show({
       view: 'stock', cls: 'wide', kicker: 'STOCK DESK · DAILY REPORT',
       title: '📈 주식 본부 · 오늘의 시장 보고',
-      sub: esc(briefFirst(md.asOfLabel) || TVS.dateLabel()) + ' · 뉴욕 마감·장전 시세 · 3인 토론 → 대표 결재',
+      sub: esc(briefFirst(md.asOfLabel) || TVS.dateLabel()) + ' · 뉴욕 마감·한국 장 마감 시세 · 3인 토론 → 대표 결재',
       body: body,
       foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함에서 5건 한 번에 보기</button>' +
         '<button class="btn ghost" data-go="atrium">📊 트레이딩 플로어</button>',
@@ -734,7 +734,7 @@
           '<td>' + r.diff + '</td><td><span class="vbadge ' + (r.cheap ? 'v2' : 'v4') + ' mini">' + (r.cheap ? '싸다' : '비싸다') + '</span></td></tr>';
       }).join('') + '</table>' +
       '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 원·달러는 10년 평균보다 ' + esc(b.fx.usd.pos10) + ', 5년 평균보다는 ' + esc(b.fx.usd.pos5) + '이고, 원·엔은 10년 평균 대비 ' + esc(b.fx.jpy.pos10) + '·5년 평균 대비 ' + esc(b.fx.jpy.pos5) + '입니다. 평균으로 되돌아갈 여지가 큰 쪽은 엔입니다. “달러를 사서 평균만 올라도 버는” 자리는 지금 달러가 아니라 엔입니다.</div>' +
-      '<div class="miniH">📑 채권 상품 — 이자와 듀레이션<span class="sp"></span><span class="x">iShares 12/18 · KRX 12/18 마감 · 12/21 08:35 장전</span></div>' +
+      '<div class="miniH">📑 채권 상품 — 이자와 듀레이션<span class="sp"></span><span class="x">iShares 12/18 · KRX 12/21 마감(15:30) · 12/21 16:00</span></div>' +
       '<table class="stkTable"><tr><th>상품</th><th>시장</th><th>가격</th><th>수익률</th><th>듀레이션</th></tr>' +
       b.products.map(function (p) {
         return '<tr><td><b>' + p.name + '</b><br><span class="cd">' + esc(p.note) + '</span></td>' +
@@ -849,7 +849,7 @@
       '<ul>' + c.report.insights.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<div class="actionBox">🎯 <b>오늘의 액션</b> · ' + esc(c.report.action) + '</div>' +
       '<div class="riskBox"><b>⚠️ 리스크</b><br>' + c.report.risks.map(esc).join('<br>') + '</div></div>' +
-      '<div class="miniH">🧷 원자재 상품 — 국내 상장<span class="sp"></span><span class="x">국내 12/18 종가 · 12/21 09:00 개장</span></div>' +
+      '<div class="miniH">🧷 원자재 상품 — 국내 상장<span class="sp"></span><span class="x">국내 12/21 종가(15:30) · 미국 12/18 마감</span></div>' +
       '<table class="stkTable"><tr><th>상품</th><th>시장</th><th>가격</th><th>비고</th></tr>' +
       c.products.map(function (p) {
         return '<tr><td><b>' + esc(p.name) + '</b></td><td><span class="tag">' + esc(p.mkt) + '</span></td>' +

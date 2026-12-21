@@ -227,7 +227,7 @@ var TVS = (function () {
     return parseFloat(t);
   }
   function simFx() {
-    var usd = 1342.3, jpy = 830.0;
+    var usd = 1332.4, jpy = 822.88;
     try { if (BOND && BOND.fx && BOND.fx.usd && isFinite(+BOND.fx.usd.value)) usd = +BOND.fx.usd.value; } catch (e) { }
     try { if (BOND && BOND.fx && BOND.fx.jpy && isFinite(+BOND.fx.jpy.value)) jpy = +BOND.fx.jpy.value; } catch (e) { }
     return { usd: usd, jpy: jpy };
@@ -555,11 +555,11 @@ var TVS = (function () {
         sub: '서울·경기 12개 단지 국토부 실거래 4단계 평가 완료',
         approval: rp },
       { id: 'bond', emoji: '🏦', name: '채권·외환 데스크',
-        headline: '달러는 4.26% 이자, 엔은 830.0원 2차까지 — 국고10년 3.68% · 12/23 PCE 대기',
-        sub: '미 10년 4.98%(12/18)·2년 4.81%·10−2 17bp · 국고 10년 3.68%·3년 3.55% · 원·달러 1,342.3원(12/21 08:30 역외, 12/19 야간 1,343.50원)·원·엔 830.0원(BOJ 1.50% 오늘 적용) · 달러인덱스 106.44 · 코스피 5,150.48(−0.06%)',
+        headline: '달러는 4.26% 이자, 엔은 822.88원 2차까지 — 국고10년 3.67% · 12/23 PCE 대기',
+        sub: '미 10년 4.98%(12/18)·2년 4.81%·10−2 17bp · 국고 10년 3.67%·3년 3.53%(12/21 마감) · 원·달러 1,332.4원(15:30 마감, −5.7원)·원·엔 822.88원(BOJ 1.50% 적용) · 달러인덱스 106.31 · 코스피 5,290.34(+2.72%)',
         approval: bp },
       { id: 'cmdty', emoji: '🪙', name: '원자재 본부',
-        headline: '금 ' + q(0).last + ' 고점 대비 ' + (lv[0] ? lv[0].from : '') + ' · WTI ' + q(3).last + ' (' + q(3).chg + ') — 금 주간 −1.76%, 은 43.26',
+        headline: '금 ' + q(0).last + ' 고점 대비 ' + (lv[0] ? lv[0].from : '') + ' · WTI ' + q(3).last + ' (' + q(3).chg + ') — 금 주간 −1.76%, 은 42.93',
         sub: '은 ' + q(1).last + ' · 구리 ' + q(2).last + (cd && cd.krx ? ' · 원화 금 ' + cd.krx.gold : ''),
         note: q(0).chg, up: q(0).up, approval: cp }
     ];
