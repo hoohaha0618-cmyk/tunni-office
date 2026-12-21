@@ -125,12 +125,14 @@
         '<button class="mqCard" data-q="re"><span class="e">🏢</span><span>부동산 본부<span class="s">저평가·4단계</span></span></button>' +
         '<button class="mqCard" data-q="bond"><span class="e">🏦</span><span>채권·외환<span class="s">금리·환율</span></span></button>' +
         '<button class="mqCard" data-q="cmdty"><span class="e">🪙</span><span>원자재<span class="s">금·은·구리·WTI</span></span></button>' +
+        '<button class="mqCard" data-q="sim"><span class="e">📊</span><span>모의투자<span class="s">시뮬레이터</span></span></button>' +
         '<button class="mqCard" data-q="atrium"><span class="e">📊</span><span>트레이딩 플로어<span class="s">크로스 토의</span></span></button>' +
         '<button class="mqCard" data-q="lounge"><span class="e">☕</span><span>라운지 · 쉼터<span class="s">13인 휴식 현황</span></span></button>';
       $('mQuick').querySelectorAll('[data-q]').forEach(function (el) {
         el.onclick = function () {
           var q = el.getAttribute('data-q');
           if (q === 'approve') openCEO();
+          else if (q === 'sim') openSim();
           else if (q === 'atrium') openRoom('atrium');
           else openRoom(q);
         };
@@ -1059,6 +1061,283 @@
   }
 
   /* ============================================================
+     📊 모의투자 시뮬레이터 (가상 시장 연동 · 스트레스 테스트)
+     ============================================================ */
+  var simStress = { fx: 0, rate: 0, eq: 0 };
+  function sWon(n) { var v = Math.round(n); return (v > 0 ? '+' : v < 0 ? '−' : '') + money(Math.abs(v)) + '원'; }
+  function sPct(n, d) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(d == null ? 1 : d) + '%'; }
+  function sWonPlain(n) { return money(Math.round(n)) + '원'; }
+  function sEok(n) { var v = Math.abs(n); return v >= 1e8 ? (n / 1e8).toFixed(2) + '억' : money(Math.round(n / 1e4)) + '만'; }
+  function sFxV(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '원'; }
+  function sRateV(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%p'; }
+  function sEqV(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%'; }
+  function simPriceTxt(a) {
+    if (!a) return '';
+    if (a.quote === 'USD') return '$' + (a.price >= 1000 ? money(Math.round(a.price)) : a.price.toFixed(2));
+    if (a.quote === 'JPY') return money(Math.round(a.fxRate * 10) / 10) + '원/¥';
+    if (a.id === 'GOLD' || a.id === 'SILVER') return (a.id === 'SILVER' ? a.price.toFixed(1) : money(Math.round(a.price))) + '원/g';
+    return money(Math.round(a.price)) + '원';
+  }
+  function simUnitTxt(a, u) {
+    if (!u) return '0';
+    if (a.id === 'USD') return money(Math.round(u)) + '$';
+    if (a.id === 'JPY') return money(Math.round(u)) + '×100¥';
+    if (a.id === 'GOLD' || a.id === 'SILVER') return (Math.round(u * 100) / 100).toFixed(2) + 'g';
+    if (a.id === 'BTC') return (Math.round(u * 100000) / 100000).toFixed(5) + 'BTC';
+    if (a.id === 'NASDAQ' || a.id === 'SOX') return (Math.round(u * 100) / 100).toFixed(2) + 'pt';
+    if (a.quote === 'USD') return u.toFixed(2) + '주';
+    return money(Math.round(u)) + '주';
+  }
+  function simSeedHtml(ev) {
+    var p = ev.principal, opts = [[50000000, '5천만 원'], [100000000, '1억 원'], [300000000, '3억 원']];
+    return '<div class="simSeedChips">' + opts.map(function (o) {
+      return '<button class="simSeedBtn' + (p === o[0] ? ' on' : '') + '" data-seed="' + o[0] + '">' + o[1] + '</button>';
+    }).join('') + '</div>' +
+      '<div class="simSeedCustom"><span>직접 입력</span><input id="simSeedIn" type="number" min="1000" max="1000000" step="500" value="' + Math.round(p / 10000) + '"><span class="u">만원</span></div>';
+  }
+  function simPresetsHtml(ev) {
+    return SIM_PRESETS.map(function (p) {
+      var ws = Object.keys(p.weights).map(function (k) {
+        var a = null;
+        for (var i = 0; i < SIM_UNIVERSE.length; i++) if (SIM_UNIVERSE[i].id === k) a = SIM_UNIVERSE[i];
+        return (a ? a.name.replace(/\(.*\)/, '') : k) + ' ' + p.weights[k] + '%';
+      }).join(' · ');
+      return '<button class="simPre' + (ev.preset === p.id ? ' on' : '') + '" data-preset="' + p.id + '">' +
+        '<div class="hd"><span class="e">' + p.emoji + '</span><b>' + esc(p.name) + '</b><i>' + esc(p.sub) + '</i></div>' +
+        '<div class="d">' + esc(p.desc) + '</div><div class="w">' + esc(ws) + '</div></button>';
+    }).join('');
+  }
+  function simSumHtml(ev) {
+    var sum = ev.sumW, ok = sum === 100;
+    return '<div class="simSumRow' + (ok ? '' : ' warn')"><span class="lb">비중 합계</span><b>' + sum + '%</b>' +
+      (ok ? '<span class="ok">✓ 100% — 전액 투자</span>' : '<span class="bad">' + (sum < 100 ? '현금 ' + (100 - sum) + '% 미투자' : '100% 초과 — ' + (sum - 100) + '% 초과') + '</span>') +
+      '<button class="btn sm ghost" id="simAutoBal">100% 자동 보정</button></div>';
+  }
+  function simWListHtml(ev) {
+    var rows = {};
+    ev.rows.forEach(function (r) { rows[r.id] = r; });
+    var html = '';
+    TVS.SIM_GROUPS.forEach(function (g) {
+      var items = SIM_UNIVERSE.filter(function (u) { return u.group === g.id; });
+      if (!items.length) return;
+      html += '<div class="simWGroup"><div class="gh">' + g.emoji + ' ' + esc(g.name) + '</div>';
+      items.forEach(function (u) {
+        var r = rows[u.id], w = r ? r.weight : 0, y = r ? r.yieldPct : 0;
+        html += '<div class="simWRow" data-wrow="' + u.id + '">' +
+          '<div class="nm"><span class="e">' + u.emoji + '</span><div class="tx"><b>' + esc(u.name) + '</b><small>' + esc(u.full) + ' · 배당 ' + y.toFixed(2) + '%' + (r ? ' · ' + simPriceTxt(r.a) : '') + '</small></div></div>' +
+          '<div class="ctl"><input type="range" min="0" max="100" step="1" value="' + w + '" data-wrange="' + u.id + '" aria-label="' + esc(u.name) + ' 비중">' +
+          '<div class="nw"><input type="number" min="0" max="100" step="1" value="' + w + '" data-wnum="' + u.id + '"><span>%</span></div></div></div>';
+      });
+      html += '</div>';
+    });
+    return html;
+  }
+  function simKpiHtml(ev) {
+    var plCls = ev.pl > 0 ? 'up' : ev.pl < 0 ? 'down' : '';
+    return '<div class="simKpi">' +
+      '<div class="c big"><div class="l">총 평가금액</div><div class="v">' + sWonPlain(ev.total) + '</div>' +
+      '<div class="d ' + plCls + '">매입 ' + sWonPlain(ev.principal) + ' 대비 ' + sWon(ev.pl) + ' (' + sPct(ev.plPct, 2) + ')</div></div>' +
+      '<div class="c"><div class="l">기대 연 배당금</div><div class="v">' + sWonPlain(ev.annualDiv) + '</div><div class="d">세전 · 현재 시세·배당률 기준</div></div>' +
+      '<div class="c"><div class="l">월 평균 배당</div><div class="v">' + sWonPlain(ev.monthlyDiv) + '</div><div class="d">연 배당 ÷ 12</div></div>' +
+      '<div class="c"><div class="l">가중 배당률</div><div class="v">' + ev.wYield.toFixed(2) + '<small>%</small></div><div class="d">포트폴리오 평균</div></div>' +
+      '</div>';
+  }
+  function simCcyHtml(ev) {
+    var bar = TVS.SIM_CCY.map(function (c) {
+      var p = ev.ccyPct[c.id] || 0;
+      return p > 0.05 ? '<i style="width:' + p.toFixed(2) + '%;background:' + c.color + '"></i>' : '';
+    }).join('');
+    var leg = TVS.SIM_CCY.map(function (c) {
+      var p = ev.ccyPct[c.id] || 0;
+      return '<div class="lg"><span class="sw" style="background:' + c.color + '"></span><span class="n">' + c.name + '</span><b>' + p.toFixed(1) + '%</b><small>' + sEok(ev.ccyVal[c.id] || 0) + '원</small></div>';
+    }).join('');
+    return '<div class="simCcyBar">' + bar + '</div><div class="simCcyLeg">' + leg + '</div>';
+  }
+  function simStressSlidersHtml() {
+    return '<div class="simStRow"><div class="hd"><span>💱 원/달러 환율 변동</span><b id="stFxV">' + sFxV(simStress.fx) + '</b></div>' +
+      '<input type="range" id="stFx" min="-100" max="100" step="5" value="' + simStress.fx + '">' +
+      '<div class="ends"><span>−100원</span><span>현재</span><span>+100원</span></div></div>' +
+      '<div class="simStRow"><div class="hd"><span>🏦 금리 충격</span><b id="stRateV">' + sRateV(simStress.rate) + '</b></div>' +
+      '<input type="range" id="stRate" min="-1" max="1" step="0.1" value="' + simStress.rate + '">' +
+      '<div class="ends"><span>−1.0%p</span><span>0</span><span>+1.0%p</span></div></div>' +
+      '<div class="simStRow"><div class="hd"><span>📈 주식시장 변동</span><b id="stEqV">' + sEqV(simStress.eq) + '</b></div>' +
+      '<input type="range" id="stEq" min="-20" max="20" step="1" value="' + simStress.eq + '">' +
+      '<div class="ends"><span>−20%</span><span>0</span><span>+20%</span></div></div>' +
+      '<div class="simStReset"><button class="btn sm ghost" id="simStressReset">↺ 충격 초기화</button></div>';
+  }
+  function simStressOutHtml(ev) {
+    var st = ev.st, cls = st.delta > 0 ? 'up' : st.delta < 0 ? 'down' : '';
+    var bufTxt;
+    if (st.riskDelta < 0 && st.defDelta > 0) bufTxt = '위험자산 손실의 <b>' + st.buffer.toFixed(0) + '%</b> 상쇄 — 방어자산이 ' + sWon(st.defDelta) + ' 버텼습니다';
+    else if (st.defDelta > 0) bufTxt = '방어 자산이 <b>' + sWon(st.defDelta) + '</b> 더했습니다';
+    else if (st.defDelta < 0) bufTxt = '방어 자산도 ' + sWon(st.defDelta) + ' — 금리·환율 충격이 컸습니다';
+    else bufTxt = '충격 없는 기준 상태 — 슬라이더를 움직여 보세요';
+    return '<div class="simStOut ' + cls + '">' +
+      '<div class="lbl">충격 후 예상 총 평가금액</div>' +
+      '<div class="row1"><span class="big">' + sWonPlain(st.total) + '</span><span class="chg ' + cls + '">' + sWon(st.delta) + ' (' + sPct(st.pct, 2) + ')</span></div>' +
+      '<div class="sub">' +
+      '<div class="c"><div class="l">충격 전 대비</div><div class="v ' + cls + '">' + sPct(st.pct, 2) + '</div></div>' +
+      '<div class="c"><div class="l">방어 자산 비중</div><div class="v">' + st.defPct.toFixed(1) + '%</div></div>' +
+      '<div class="c"><div class="l">방어 자산 손익</div><div class="v ' + (st.defDelta > 0 ? 'up' : st.defDelta < 0 ? 'down' : '') + '">' + sWon(st.defDelta) + '</div></div>' +
+      '<div class="c"><div class="l">민감도 (금리 1%p↑ · β)</div><div class="v">' + sPct(ev.portRate) + '% · ' + ev.portBeta.toFixed(2) + '</div></div>' +
+      '</div>' +
+      '<div class="simBuf">🛡️ <b>방어 자산(달러·SGOV·금) 완충</b> — ' + bufTxt + '</div>' +
+      '<div class="simBuf why">💱 원·달러 ' + (ev.fx.usd + st.fx).toFixed(1) + '원 (기준 ' + ev.fx.usd + ') · 원·엔 ' + (ev.fx.jpy + st.fx * 0.5).toFixed(1) + '원 (기준 ' + ev.fx.jpy + ') · 배당 ' + sWonPlain(ev.annualDiv) + '은 시세 충격과 별개로 그대로 가정</div>' +
+      '</div>';
+  }
+  function simCmtsHtml(ev) {
+    return TVS.simComments(ev).map(function (c) {
+      var p = c.person;
+      return '<div class="simCmt"><img src="' + (PORTRAITS[p.photo] || '') + '" alt="' + esc(p.name) + '"><div><div class="nm">' + esc(p.name) + ' <small>' + esc(p.role || '') + '</small></div><div class="tx">' + esc(c.text) + '</div></div></div>';
+    }).join('');
+  }
+  function simTableHtml(ev) {
+    var rows = ev.rows.filter(function (r) { return r.weight > 0 || r.value > 0; });
+    if (!rows.length) return '<div class="note">아직 편입한 자산이 없습니다. 위에서 프리셋을 고르거나 슬라이더로 비중을 정하세요.</div>';
+    rows.sort(function (a, b) { return b.value - a.value; });
+    var h = '<div class="simTblWrap"><table class="simTbl"><tr><th>자산</th><th class="rt">비중</th><th class="rt">평가금액</th><th class="rt">연 배당</th></tr>';
+    rows.forEach(function (r) {
+      var a = r.a;
+      h += '<tr><td><div class="an"><span class="e">' + a.emoji + '</span><div><b>' + esc(a.name) + '</b><small>' + simPriceTxt(a) + ' → ' + sWonPlain(a.krwPrice) + ' · ' + simUnitTxt(a, r.units) + '</small></div></div></td>' +
+        '<td class="rt"><b>' + r.weight + '%</b><small>현재 ' + r.curPct.toFixed(1) + '%</small></td>' +
+        '<td class="rt"><b>' + sWonPlain(r.value) + '</b></td>' +
+        '<td class="rt"><b>' + sWonPlain(r.annualDiv) + '</b><small>' + r.yieldPct.toFixed(2) + '%</small></td></tr>';
+    });
+    if (ev.cash > 0) {
+      h += '<tr><td><div class="an"><span class="e">💵</span><div><b>미투자 원화 현금</b><small>비중 합계 ' + ev.sumW + '% — 남은 ' + (100 - ev.sumW) + '%</small></div></div></td>' +
+        '<td class="rt"><b>' + (100 - ev.sumW) + '%</b><small>현재 ' + ev.cashPct.toFixed(1) + '%</small></td>' +
+        '<td class="rt"><b>' + sWonPlain(ev.cash) + '</b></td><td class="rt"><b>0원</b><small>—</small></td></tr>';
+    }
+    h += '</table></div>';
+    return h;
+  }
+  function simShellHtml() {
+    var ev = TVS.simEvaluate(simStress);
+    return '<div class="placeHero"><div class="em">📊</div><div class="tx">' +
+      '<div class="k">VIRTUAL MARKET SIMULATOR · PAPER PORTFOLIO</div>' +
+      '<div class="a">모의투자 시뮬레이터 <em>가상 계좌 · 실제 시세 연동</em></div>' +
+      '<div class="b">오늘자 실제 시세·환율·배당률로 가상 계좌를 평가하고, 환율·금리·주식시장 충격을 즉시 시뮬레이션합니다. · 기준 ' + esc(ev.asOf || TVS.dateLabel()) + '</div>' +
+      '</div></div>' +
+      '<div class="miniH">💵 가상 시드머니<span class="sp"></span><span class="x">기본 1억 원 · 이 기기에만 저장</span></div>' +
+      '<div class="simSeed" id="simSeed"></div>' +
+      '<div class="miniH">🧩 투자 유니버스 · 원클릭 프리셋<span class="sp"></span><span class="x">16개 자산 · 비중 합계 100%</span></div>' +
+      '<div class="simPresets" id="simPresets"></div>' +
+      '<div class="simSum" id="simSum"></div>' +
+      '<div class="simWList" id="simWList"></div>' +
+      '<div class="miniH">📈 실시간 평가 — 오늘 시세 기준<span class="sp"></span><span class="x">' + esc(ev.entryAsOf || ev.asOf || '') + ' 매수</span></div>' +
+      '<div id="simKpi"></div>' +
+      '<div class="miniH">🌍 통화별 노출 비중<span class="sp"></span><span class="x">원화 · 달러 · 엔화 · 실물</span></div>' +
+      '<div id="simCcy"></div>' +
+      '<div class="miniH">⚡ 가상 시장 충격 스트레스 테스트<span class="sp"></span><span class="x">슬라이더 → 즉시 반영</span></div>' +
+      '<div class="simStressBox">' + simStressSlidersHtml() + '<div id="simStressOut"></div></div>' +
+      '<div class="miniH">🤖 AI 본부장 한 줄 코멘트<span class="sp"></span><span class="x">충격 시나리오 반응</span></div>' +
+      '<div id="simCmts"></div>' +
+      '<div class="miniH">📋 보유 자산 · 평가 내역<span class="sp"></span><span class="x">보유 수량 × 오늘 시세</span></div>' +
+      '<div id="simTable"></div>' +
+      '<div class="note" style="margin-top:10px">* 가상 시뮬레이션입니다. 시세·환율·배당률은 data.js의 TICKER · BOND · COMMODITY_DESK · ETF_TIERS에서 실시간으로 읽으며, 매일 08:30 / 16:00 시세 업데이트 뒤에는 저장된 보유 수량이 새 종가·환율로 자동 재평가됩니다. 비중을 바꾸면 그 시점 시세로 새로 매수합니다. 투자 판단 자료가 아닙니다.</div>';
+  }
+  function bindSimWeights() {
+    var list = $('simWList'); if (!list) return;
+    list.querySelectorAll('[data-wrange]').forEach(function (el) {
+      var id = el.getAttribute('data-wrange');
+      el.oninput = function () {
+        var w = Math.max(0, Math.min(100, Math.round(+el.value || 0)));
+        TVS.simSetWeight(id, w);
+        var n = list.querySelector('[data-wnum="' + id + '"]'); if (n && +n.value !== w) n.value = w;
+        refreshSim({ weights: false });
+      };
+    });
+    list.querySelectorAll('[data-wnum]').forEach(function (el) {
+      var id = el.getAttribute('data-wnum');
+      el.onchange = function () {
+        var w = Math.max(0, Math.min(100, Math.round(+el.value || 0)));
+        el.value = w;
+        TVS.simSetWeight(id, w);
+        var r = list.querySelector('[data-wrange="' + id + '"]'); if (r) r.value = w;
+        refreshSim({ weights: false });
+      };
+    });
+  }
+  function bindSimPresets() {
+    var box = $('simPresets'); if (!box) return;
+    box.querySelectorAll('[data-preset]').forEach(function (el) {
+      el.onclick = function () {
+        var id = el.getAttribute('data-preset'), nm = id;
+        for (var i = 0; i < SIM_PRESETS.length; i++) if (SIM_PRESETS[i].id === id) nm = SIM_PRESETS[i].name;
+        TVS.simApplyPreset(id);
+        refreshSim();
+        toast('프리셋 <b>' + esc(nm) + '</b> 적용 — 오늘 시세로 새로 매수했습니다', '📊');
+      };
+    });
+  }
+  function bindSimSeed() {
+    var box = $('simSeed'); if (!box) return;
+    box.querySelectorAll('[data-seed]').forEach(function (el) {
+      el.onclick = function () { TVS.simSetPrincipal(+el.getAttribute('data-seed')); refreshSim(); };
+    });
+    var inp = $('simSeedIn');
+    if (inp) inp.onchange = function () {
+      var man = Math.max(1000, Math.min(1000000, Math.round(+inp.value || 10000)));
+      inp.value = man;
+      TVS.simSetPrincipal(man * 10000);
+      refreshSim();
+    };
+  }
+  function bindSimAutoBal() {
+    var b = $('simAutoBal');
+    if (b) b.onclick = function () { TVS.simAutoBalance(); refreshSim(); toast('비중을 100%로 비례 보정했습니다', '⚖️'); };
+  }
+  function refreshSim(opts) {
+    var ev = TVS.simEvaluate(simStress);
+    if (!opts || opts.weights !== false) { if ($('simWList')) { $('simWList').innerHTML = simWListHtml(ev); bindSimWeights(); } }
+    if ($('simSeed')) { $('simSeed').innerHTML = simSeedHtml(ev); bindSimSeed(); }
+    if ($('simPresets')) { $('simPresets').innerHTML = simPresetsHtml(ev); bindSimPresets(); }
+    if ($('simSum')) { $('simSum').innerHTML = simSumHtml(ev); bindSimAutoBal(); }
+    if ($('simKpi')) $('simKpi').innerHTML = simKpiHtml(ev);
+    if ($('simCcy')) $('simCcy').innerHTML = simCcyHtml(ev);
+    if ($('simStressOut')) $('simStressOut').innerHTML = simStressOutHtml(ev);
+    if ($('simCmts')) $('simCmts').innerHTML = simCmtsHtml(ev);
+    if ($('simTable')) $('simTable').innerHTML = simTableHtml(ev);
+  }
+  function bindSimStress() {
+    var fx = $('stFx'), rt = $('stRate'), eq = $('stEq');
+    function upd() {
+      simStress.fx = fx ? (+fx.value || 0) : 0; simStress.rate = rt ? (+rt.value || 0) : 0; simStress.eq = eq ? (+eq.value || 0) : 0;
+      if ($('stFxV')) $('stFxV').textContent = sFxV(simStress.fx);
+      if ($('stRateV')) $('stRateV').textContent = sRateV(simStress.rate);
+      if ($('stEqV')) $('stEqV').textContent = sEqV(simStress.eq);
+      refreshSim({ weights: false });
+    }
+    [fx, rt, eq].forEach(function (el) { if (el) el.oninput = upd; });
+    var rs = $('simStressReset');
+    if (rs) rs.onclick = function () { if (fx) fx.value = 0; if (rt) rt.value = 0; if (eq) eq.value = 0; upd(); };
+  }
+  function openSim() {
+    simStress = { fx: 0, rate: 0, eq: 0 };
+    var ev = TVS.simEvaluate(simStress);
+    show({
+      view: 'sim', cls: 'wide', kicker: 'VIRTUAL MARKET SIMULATOR · PAPER PORTFOLIO',
+      title: '📊 모의투자 시뮬레이터 · 가상 시장 연동',
+      sub: TVS.dateLabel() + ' · 실제 시세·환율·배당률 자동 반영 · 가상 계좌 ' + sWonPlain(ev.principal) + ' · 스트레스 테스트 즉시 반영',
+      body: simShellHtml(),
+      foot: '<button class="btn green" style="flex:1" id="simRebal">🔄 오늘 시세로 리밸런싱</button>' +
+        '<button class="btn ghost" id="simResetAll">↩️ 기본 설정</button>',
+      after: function () {
+        refreshSim();
+        bindSimStress();
+        if ($('simRebal')) $('simRebal').onclick = function () { TVS.simRebalance(); refreshSim(); toast('보유 수량을 오늘 시세로 다시 매수했습니다', '🔄'); };
+        if ($('simResetAll')) $('simResetAll').onclick = function () {
+          var s = TVS.simState(), d = TVS.simSeed();
+          s.principal = d.principal; s.preset = d.preset; s.weights = d.weights;
+          TVS.simRebalance(d.preset);
+          openSim();
+          toast('기본 설정(1억 · 안정 배당형)으로 되돌렸습니다', '↩️');
+        };
+      }
+    });
+  }
+
+  /* ============================================================
      LIVE TALK FEED
      ============================================================ */
   var talkEntries = [];
@@ -1098,11 +1377,12 @@
     $('approveBadge').onclick = openCEO;
     $('mCeoChip').onclick = openCEO;
     $('ceoCard').onclick = openCEO;
+    if ($('topSimBtn')) $('topSimBtn').onclick = openSim;
     $('briefingCard').onclick = function (ev) { if (!ev.target.closest('[data-desk]')) openCEO(); };
     document.querySelectorAll('#side .qbtn[data-act]').forEach(function (el) {
       el.onclick = function () {
         var a = el.getAttribute('data-act');
-        if (a === 'approve') openCEO(); else openRoom(a);
+        if (a === 'approve') openCEO(); else if (a === 'sim') openSim(); else openRoom(a);
       };
     });
     document.querySelectorAll('.vbtn').forEach(function (el) {
@@ -1129,6 +1409,7 @@
         el.classList.add('on');
         if (t === 'office') { close(); TVE.resetView(); }
         else if (t === 'approve') openCEO();
+        else if (t === 'sim') openSim();
         else openRoom(t);
       };
     });
@@ -1158,8 +1439,9 @@
       }
       var panel = qp.get('panel');
       if (panel === 'commodity' || panel === 'raw') panel = 'cmdty';
-      if (panel && (panel === 'stock' || panel === 'etf' || panel === 're' || panel === 'bond' || panel === 'cmdty' || panel === 'ceo' || panel === 'atrium' || panel === 'lounge')) {
+      if (panel && (panel === 'stock' || panel === 'etf' || panel === 're' || panel === 'bond' || panel === 'cmdty' || panel === 'ceo' || panel === 'atrium' || panel === 'lounge' || panel === 'sim')) {
         setTimeout(function () {
+          if (panel === 'sim') { openSim(); return; }
           openRoom(panel);
           if (qp.get('sec') === 'report') {
             setTimeout(function () {
@@ -1207,6 +1489,6 @@
   window.TUIO = {
     openRoom: openRoom, openStaff: openStaff, openCEO: openCEO, close: close,
     openStock: openStock, openETF: openETF, openRE: openRE, openBond: openBond, openCommodity: openCommodity, openAtrium: openAtrium,
-    openLounge: openLounge
+    openLounge: openLounge, openSim: openSim
   };
 })();

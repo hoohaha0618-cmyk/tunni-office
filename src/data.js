@@ -2004,3 +2004,98 @@ var TICKER = [
   { sym: 'WTI', last: '80.69', chg: '−0.27%', up: false },
   { sym: 'DUBAI', last: '83.71', chg: '+1.18%', up: true }
 ];;
+
+/* ============================================================
+   📊 모의투자 시뮬레이터 (1단계 진화 · Virtual Market Simulator)
+   — 가격·환율·배당률은 시뮬레이터가 열릴 때마다 TICKER · BOND · COMMODITY_DESK ·
+     ETF_TIERS 에서 실시간으로 읽는다(state.js TVS.simAssets). 매일 08:30 / 16:00 시세
+     업데이트로 data.js만 갈아 끼우면 저장된 가상 포트폴리오가 새 종가·환율로 자동 재평가된다.
+   — 아래 price · yieldPct는 원천을 못 읽었을 때의 폴백(2026-12-21 08:35 KST 기준).
+   — rate : 금리 +1.0%p 충격 시 가격 반응(%, 음수=하락)
+   — beta : 주식시장 ±% 충격 반응(β)
+   — fxSens: 원·달러 변동 동행 계수(달러 1.0 · 엔 0.5 · 원화·실물 0)
+   — defense: 방어 자산(달러 현금·SGOV·KRX 금) — 스트레스 테스트 완충 효과 계산에 사용
+   ============================================================ */
+var SIM_UNIVERSE = [
+  /* ---- 💰 고배당 ETF ---- */
+  { id: 'SCHD', name: 'SCHD', full: 'Schwab 미국 배당성장 ETF', group: 'div', emoji: '🇺🇸', ccy: 'USD', quote: 'USD', unit: '$', income: '분기',
+    price: 34.21, yieldPct: 3.27, rate: -1.2, beta: 0.85, fxSens: 1, defense: false,
+    src: { t: 'ticker', sym: 'SCHD', yieldName: 'SCHD' },
+    note: '미국 배당성장 대표 · 12/18 $34.21(+1.54%) · 분배율 3.27%' },
+  { id: 'JEPI', name: 'JEPI', full: 'JPMorgan 미국 S&P500 커버드콜', group: 'div', emoji: '💵', ccy: 'USD', quote: 'USD', unit: '$', income: '월',
+    price: 56.25, yieldPct: 8.73, rate: -0.8, beta: 0.55, fxSens: 1, defense: false,
+    src: { t: 'ticker', sym: 'JEPI', yieldName: 'JEPI' },
+    note: '월배당 커버드콜 · 12/18 $56.25(+1.06%) · 분배율 8.73%' },
+  { id: 'JEPQ', name: 'JEPQ', full: 'JPMorgan 나스닥100 커버드콜', group: 'div', emoji: '⚡', ccy: 'USD', quote: 'USD', unit: '$', income: '월',
+    price: 55.09, yieldPct: 13.95, rate: -1.6, beta: 0.75, fxSens: 1, defense: false,
+    src: { t: 'ticker', sym: 'JEPQ', yieldName: 'JEPQ' },
+    note: '나스닥100 커버드콜 · 12/18 $55.09(+1.01%) · 분배율 13.95% · 원금 침식 주의' },
+  { id: 'TIGER_DJ', name: 'TIGER 미국배당다우존스', full: 'TIGER 미국배당다우존스 · SCHD 국내판', group: 'div', emoji: '🐯', ccy: 'KRW', quote: 'KRW', unit: '원', income: '월',
+    price: 14405, yieldPct: 2.91, rate: -1.2, beta: 0.85, fxSens: 0, defense: false,
+    src: { t: 'ticker', sym: 'TIGER 미국배당', yieldName: 'TIGER 미국배당다우존스' },
+    note: '14,405원(12/18 +1.41%) · 월배당 · 12/29 분배락' },
+  { id: 'KODEX_HD', name: 'KODEX 고배당주', full: 'KODEX 고배당주 · 코스피 고배당', group: 'div', emoji: '🏷️', ccy: 'KRW', quote: 'KRW', unit: '원', income: '월',
+    price: 15150, yieldPct: 4.95, rate: -1.5, beta: 0.9, fxSens: 0, defense: false,
+    src: { t: 'ticker', sym: 'KODEX 고배당', yieldName: 'KODEX 고배당주' },
+    note: '15,150원(12/18 +0.60%) · TTM 분배율 4.95%' },
+  { id: 'MACQ', name: '맥쿼리인프라', full: '맥쿼리한국인프라투융자회사', group: 'div', emoji: '🌉', ccy: 'KRW', quote: 'KRW', unit: '원', income: '반기',
+    price: 9500, yieldPct: 7.52, rate: -5.0, beta: 0.45, fxSens: 0, defense: false,
+    src: { t: 'ticker', sym: '맥쿼리인프라', yieldName: '맥쿼리인프라' },
+    note: '9,500원(12/18 −0.94%) · 배당률 7.52% · 금리 민감 인프라 · 12/29 배당락' },
+  /* ---- 🏦 채권·외환 ---- */
+  { id: 'TLT', name: 'TLT', full: 'iShares 미국 20년+ 국채 ETF', group: 'bond', emoji: '📜', ccy: 'USD', quote: 'USD', unit: '$', income: '월',
+    price: 80.34, yieldPct: 5.19, rate: -16, beta: -0.1, fxSens: 1, defense: false,
+    src: { t: 'bond', sym: 'TLT' },
+    note: '$80.34(12/18 +0.11%) · 듀레이션 ≈16년 · 금리 1%p↑ 시 약 −16%' },
+  { id: 'SGOV', name: 'SGOV', full: 'iShares 미국 0~3개월 T-Bill', group: 'bond', emoji: '🧾', ccy: 'USD', quote: 'USD', unit: '$', income: '월',
+    price: 100.29, yieldPct: 4.26, rate: -0.1, beta: 0, fxSens: 1, defense: true,
+    src: { t: 'bond', sym: 'SGOV' },
+    note: '$100.29(12/18 +0.04%) · 사실상 달러 예금 · 30일 SEC 수익률 4.26%' },
+  { id: 'K10Y', name: 'KIWOOM 국고채10년', full: 'KIWOOM 국고채 10년 ETF', group: 'bond', emoji: '🇰🇷', ccy: 'KRW', quote: 'KRW', unit: '원', income: '—',
+    price: 110840, yieldPct: 3.68, rate: -7.9, beta: -0.05, fxSens: 0, defense: false,
+    src: { t: 'bond', sym: 'KIWOOM 국고채10년' },
+    note: '110,840원(12/18 −0.20%) · 국고 10년 3.68% · 듀레이션 7.9년' },
+  { id: 'USD', name: '달러 현금(USD)', full: '미국 달러 예수금', group: 'bond', emoji: '💲', ccy: 'USD', quote: 'USD', unit: '$', income: '이자',
+    price: 1, yieldPct: 4.26, rate: 0.1, beta: 0, fxSens: 1, defense: true,
+    src: { t: 'fx', key: 'usd' },
+    note: '1달러 = 1,342.3원 · 단기 달러 이자 4.26%(SGOV 기준) 반영' },
+  { id: 'JPY', name: '엔화 현금(JPY)', full: '일본 엔화 예수금 (100엔 기준)', group: 'bond', emoji: '💴', ccy: 'JPY', quote: 'JPY', unit: '¥100', income: '—',
+    price: 100, yieldPct: 0, rate: 0, beta: -0.15, fxSens: 0.5, defense: false,
+    src: { t: 'fx', key: 'jpy' },
+    note: '100엔 = 830.0원 · BOJ 1.50%(12/21 적용) · 예금 이자는 0% 보수 가정' },
+  /* ---- 🪙 원자재·암호화폐 ---- */
+  { id: 'GOLD', name: 'KRX 금 현물', full: 'KRX 금시장 현물 (1g 기준)', group: 'real', emoji: '🥇', ccy: 'REAL', quote: 'KRW', unit: '원/g', income: '—',
+    price: 159270, yieldPct: 0, rate: -1.5, beta: -0.1, fxSens: 0, defense: true,
+    src: { t: 'krx', key: 'gold' },
+    note: '159,270원/g(12/18 −0.46%) · 한 돈 597,263원 · 실물 헤지' },
+  { id: 'SILVER', name: '은 현물', full: '국내 은 현물 (1g 기준)', group: 'real', emoji: '🥈', ccy: 'REAL', quote: 'KRW', unit: '원/g', income: '—',
+    price: 1874.7, yieldPct: 0, rate: -2.0, beta: 0.6, fxSens: 0, defense: false,
+    src: { t: 'krx', key: 'silverG' },
+    note: '1,874.7원/g(12/21 08:33 기준) · 금보다 변동성 큼' },
+  { id: 'BTC', name: '업비트 BTC', full: '비트코인 (업비트 원화 시세)', group: 'real', emoji: '₿', ccy: 'REAL', quote: 'KRW', unit: '원', income: '—',
+    price: 62974000, yieldPct: 0, rate: -2.5, beta: 1.8, fxSens: 0, defense: false,
+    src: { t: 'ticker', sym: 'BTC' },
+    note: '62,974,000원(12/21 08:33 −1.45%) · 고변동성 · 실물(대체) 자산' },
+  /* ---- 📈 성장·지수 (가상 지수 추종 — 시뮬레이터 전용) ---- */
+  { id: 'NASDAQ', name: '나스닥100 추종(가상)', full: 'NASDAQ 지수 연동 가상 바스켓 (1포인트 = $1)', group: 'growth', emoji: '🚀', ccy: 'USD', quote: 'USD', unit: 'pt', income: '—',
+    price: 24888.18, yieldPct: 0, rate: -2.0, beta: 1.15, fxSens: 1, defense: false,
+    src: { t: 'ticker', sym: 'NASDAQ' },
+    note: 'NASDAQ 24,888.18(12/18 +1.92%) · 달러 표시 지수 추종 · 배당 미반영' },
+  { id: 'SOX', name: '반도체(SOX) 추종(가상)', full: 'PHLX 반도체 지수 연동 가상 바스켓 (1포인트 = $1)', group: 'growth', emoji: '💾', ccy: 'USD', quote: 'USD', unit: 'pt', income: '—',
+    price: 10194.41, yieldPct: 0, rate: -2.2, beta: 1.35, fxSens: 1, defense: false,
+    src: { t: 'ticker', sym: 'SOX' },
+    note: 'SOX 10,194.41(12/18 +0.14%) · 달러 표시 지수 추종 · 배당 미반영' }
+];
+
+/* 원클릭 프리셋 — weights 합계는 각각 100 */
+var SIM_PRESETS = [
+  { id: 'stable', name: '안정 배당형', sub: '10년 플랜', emoji: '🌱',
+    desc: 'SCHD 30 · TIGER 미국배당다우존스 25 · SGOV 20 · 맥쿼리인프라 15 · KRX 금 10 — 10년 직접 투자용 배당+단기 달러+금 방어 조합',
+    weights: { SCHD: 30, TIGER_DJ: 25, SGOV: 20, MACQ: 15, GOLD: 10 } },
+  { id: 'chair', name: '의장 추천 A안 반영', sub: 'ETF C안 + 채권 A안 + 원자재 A안', emoji: '💼',
+    desc: 'ETF 의장 추천 C안(연금절세 집중) 35% + 채권 A안(이자 먼저·엔 분할) 35% + 원자재 A안(금·은 인플레 헤지) 30%',
+    weights: { KODEX_HD: 14, SCHD: 12, MACQ: 9, SGOV: 23, K10Y: 10, JPY: 7, USD: 4, GOLD: 15, SILVER: 6 } },
+  { id: 'growth', name: '공격 성장·환헤지형', sub: 'JEPQ · 나스닥/반도체 · 엔화 · BTC · 금', emoji: '🚀',
+    desc: 'JEPQ 25 · 나스닥100 추종 12 · 반도체(SOX) 추종 8 · 엔화 15 · BTC 20 · KRX 금 15 · 달러 현금 5 — 성장+엔화 헤지 공격형',
+    weights: { JEPQ: 25, NASDAQ: 12, SOX: 8, JPY: 15, BTC: 20, GOLD: 15, USD: 5 } }
+];

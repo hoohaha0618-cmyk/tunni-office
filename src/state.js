@@ -27,6 +27,7 @@ var TVS = (function () {
       re: { region: 'all', pick: null },
       stock: { memo: '' },
       ceoMemo: [],
+      sim: simSeed(),
       startedAt: dstr(today())
     };
   }
@@ -49,6 +50,8 @@ var TVS = (function () {
   /* 5번째 본부(원자재) 추가 전에 저장된 상태에도 자리를 만든다 */
   if (!S.approvals.cmdty) S.approvals.cmdty = { date: null, status: 'pending', memo: '', plan: null };
   if (S.plans && S.plans.cmdty === undefined) S.plans.cmdty = null;
+  /* 📊 모의투자 시뮬레이터 상태(가상 계좌·비중·보유 수량) — 기존 저장 상태에도 자리를 만든다 */
+  if (!S.sim || typeof S.sim !== 'object') S.sim = simSeed();
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
@@ -191,6 +194,283 @@ var TVS = (function () {
     return null;
   }
 
+  /* ============================================================
+     📊 모의투자 시뮬레이터 (가상 시장 연동 · Virtual Market Simulator)
+     - 가격·환율·배당률: TICKER · BOND · COMMODITY_DESK · ETF_TIERS에서 매번 실시간으로 읽는다.
+     - 보유 수량(units)을 저장하므로 data.js가 새 시세로 바뀌면 새 종가·환율 기준으로 자동 재평가된다.
+     - 비중·시드머니를 바꾸면 그 시점의 시세로 새로 매수(리밸런싱)한다.
+     ============================================================ */
+  var SIM_GROUPS = [
+    { id: 'div', name: '고배당 ETF', emoji: '💰' },
+    { id: 'bond', name: '채권·외환', emoji: '🏦' },
+    { id: 'real', name: '원자재·암호화폐', emoji: '🪙' },
+    { id: 'growth', name: '성장·지수 (가상 추종)', emoji: '📈' }
+  ];
+  var SIM_CCY = [
+    { id: 'KRW', name: '원화', color: '#2F6B4A' },
+    { id: 'USD', name: '달러', color: '#3E6B8A' },
+    { id: 'JPY', name: '엔화', color: '#D98A2B' },
+    { id: 'REAL', name: '실물', color: '#B98F62' }
+  ];
+  function simSeed() {
+    var w = {};
+    var p = (typeof SIM_PRESETS !== 'undefined' && SIM_PRESETS[0] && SIM_PRESETS[0].weights) ? SIM_PRESETS[0].weights : {};
+    for (var k in p) if (p.hasOwnProperty(k)) w[k] = p[k];
+    return { principal: 100000000, preset: (typeof SIM_PRESETS !== 'undefined' && SIM_PRESETS[0] && SIM_PRESETS[0].id) || 'stable',
+      weights: w, units: {}, entry: {}, cash: 0, entryAsOf: '', since: '' };
+  }
+  function simNum(s) {
+    if (typeof s === 'number') return s;
+    if (s == null) return NaN;
+    var t = String(s).replace(/,/g, '').replace(/−/g, '-').replace(/[^0-9.\-]/g, '');
+    if (t === '' || t === '-' || t === '.') return NaN;
+    return parseFloat(t);
+  }
+  function simFx() {
+    var usd = 1342.3, jpy = 830.0;
+    try { if (BOND && BOND.fx && BOND.fx.usd && isFinite(+BOND.fx.usd.value)) usd = +BOND.fx.usd.value; } catch (e) { }
+    try { if (BOND && BOND.fx && BOND.fx.jpy && isFinite(+BOND.fx.jpy.value)) jpy = +BOND.fx.jpy.value; } catch (e) { }
+    return { usd: usd, jpy: jpy };
+  }
+  function simAsOf() {
+    try { if (typeof BOND !== 'undefined' && BOND.asOf) return BOND.asOf; } catch (e) { }
+    try { if (typeof MARKET_DAYS !== 'undefined' && MARKET_DAYS[0] && MARKET_DAYS[0].asOfLabel) return MARKET_DAYS[0].asOfLabel; } catch (e) { }
+    return '';
+  }
+  function simAssets() {
+    var fx = simFx();
+    var U = (typeof SIM_UNIVERSE !== 'undefined' && SIM_UNIVERSE) ? SIM_UNIVERSE : [];
+    var list = [];
+    for (var i = 0; i < U.length; i++) {
+      var u = U[i], s = u.src || {};
+      var a = {
+        id: u.id, name: u.name, full: u.full || u.name, group: u.group, emoji: u.emoji, ccy: u.ccy, quote: u.quote, unit: u.unit,
+        income: u.income || '—', price: +u.price, yieldPct: +u.yieldPct || 0, rate: +u.rate || 0, beta: +u.beta || 0, fxSens: +u.fxSens || 0,
+        defense: !!u.defense, note: u.note || '', chg: '', up: null, live: false, yieldLive: false
+      };
+      try {
+        if (s.t === 'ticker' && typeof TICKER !== 'undefined') {
+          for (var j = 0; j < TICKER.length; j++) if (TICKER[j].sym === s.sym) {
+            var pv = simNum(TICKER[j].last);
+            if (isFinite(pv) && pv > 0) { a.price = pv; a.chg = TICKER[j].chg || ''; a.up = TICKER[j].up; a.live = true; }
+            break;
+          }
+        } else if (s.t === 'bond' && typeof BOND !== 'undefined' && BOND.products) {
+          for (var k = 0; k < BOND.products.length; k++) if (BOND.products[k].name === s.sym) {
+            var bp = BOND.products[k], bv = simNum(bp.price), by = simNum(bp.yield);
+            if (isFinite(bv) && bv > 0) { a.price = bv; a.live = true; }
+            if (isFinite(by) && by > 0) { a.yieldPct = by; a.yieldLive = true; }
+            break;
+          }
+        } else if (s.t === 'krx' && typeof COMMODITY_DESK !== 'undefined' && COMMODITY_DESK.krx) {
+          var kv = simNum(COMMODITY_DESK.krx[s.key]);
+          if (isFinite(kv) && kv > 0) { a.price = kv; a.live = true; }
+        } else if (s.t === 'fx') {
+          a.live = true;
+        }
+      } catch (e) { }
+      if (s.yieldName && !a.yieldLive && typeof ETF_TIERS !== 'undefined') {
+        for (var ti = 0; ti < ETF_TIERS.length && !a.yieldLive; ti++) {
+          var et = ETF_TIERS[ti].etfs || [];
+          for (var ei = 0; ei < et.length; ei++) if (et[ei].name === s.yieldName) {
+            var yv = simNum(et[ei].rate);
+            if (isFinite(yv) && yv > 0) { a.yieldPct = yv; a.yieldLive = true; break; }
+          }
+        }
+      }
+      a.fxRate = a.quote === 'USD' ? fx.usd : a.quote === 'JPY' ? fx.jpy / 100 : 1;
+      a.krwPrice = a.price * a.fxRate;
+      list.push(a);
+    }
+    return { list: list, fx: fx };
+  }
+  function _simEnsure() {
+    if (!S.sim || typeof S.sim !== 'object') S.sim = simSeed();
+    var s = S.sim, U = (typeof SIM_UNIVERSE !== 'undefined' && SIM_UNIVERSE) ? SIM_UNIVERSE : [];
+    if (!s.weights || typeof s.weights !== 'object') s.weights = simSeed().weights;
+    if (!s.units || typeof s.units !== 'object') s.units = {};
+    if (!s.entry || typeof s.entry !== 'object') s.entry = {};
+    s.principal = Math.max(10000000, Math.min(10000000000, Math.round(+s.principal || 100000000)));
+    for (var i = 0; i < U.length; i++) {
+      var id = U[i].id;
+      if (s.weights[id] === undefined) s.weights[id] = 0;
+      s.weights[id] = Math.max(0, Math.min(100, Math.round(+s.weights[id] || 0)));
+    }
+    return s;
+  }
+  function simState() {
+    var s = _simEnsure();
+    if (!s.since) simRebalance();
+    return s;
+  }
+  function simWeightsSum() {
+    var s = _simEnsure(), U = (typeof SIM_UNIVERSE !== 'undefined' && SIM_UNIVERSE) ? SIM_UNIVERSE : [];
+    var n = 0;
+    for (var i = 0; i < U.length; i++) n += (+s.weights[U[i].id] || 0);
+    return n;
+  }
+  /* 현재 시세로 보유 수량을 새로 매수(리밸런싱) — 시세가 바뀌면 보유 수량은 그대로 두고 평가만 달라진다 */
+  function simRebalance(presetId) {
+    var s = _simEnsure();
+    var A = simAssets(), list = A.list;
+    var units = {}, entry = {}, sumW = 0;
+    for (var i = 0; i < list.length; i++) sumW += (+s.weights[list[i].id] || 0);
+    for (var k = 0; k < list.length; k++) {
+      var a = list[k], w = +s.weights[a.id] || 0;
+      units[a.id] = (w > 0 && a.krwPrice > 0) ? (s.principal * w / 100) / a.krwPrice : 0;
+      entry[a.id] = a.krwPrice;
+    }
+    s.units = units; s.entry = entry;
+    s.cash = s.principal * Math.max(0, 100 - sumW) / 100;
+    s.entryAsOf = simAsOf();
+    if (presetId !== undefined) s.preset = presetId;
+    s.since = dstr(today());
+    save();
+    return s;
+  }
+  function simSetPrincipal(v) {
+    var s = _simEnsure();
+    v = Math.round(+v || 100000000);
+    s.principal = Math.max(10000000, Math.min(10000000000, v));
+    return simRebalance();
+  }
+  function simSetWeight(id, v) {
+    var s = _simEnsure();
+    s.weights[id] = Math.max(0, Math.min(100, Math.round(+v || 0)));
+    s.preset = 'custom';
+    return simRebalance('custom');
+  }
+  function simApplyPreset(id) {
+    var s = _simEnsure(), U = SIM_UNIVERSE, p = null;
+    for (var i = 0; i < SIM_PRESETS.length; i++) if (SIM_PRESETS[i].id === id) p = SIM_PRESETS[i];
+    if (!p) return s;
+    for (var j = 0; j < U.length; j++) s.weights[U[j].id] = +p.weights[U[j].id] || 0;
+    return simRebalance(p.id);
+  }
+  /* 비중 합계를 비례 축소해 정확히 100%로 보정(최대잔여법) */
+  function simAutoBalance() {
+    var s = _simEnsure(), U = (typeof SIM_UNIVERSE !== 'undefined' && SIM_UNIVERSE) ? SIM_UNIVERSE : [], sum = 0, i;
+    for (i = 0; i < U.length; i++) sum += (+s.weights[U[i].id] || 0);
+    if (sum <= 0) return simApplyPreset(SIM_PRESETS[0].id);
+    var raw = [], floorSum = 0;
+    for (i = 0; i < U.length; i++) {
+      var id = U[i].id, r = (+s.weights[id] || 0) * 100 / sum, f = Math.floor(r + 1e-9);
+      raw.push({ id: id, f: f, frac: r - f });
+      floorSum += f;
+    }
+    if (floorSum < 100) {
+      raw.sort(function (a, b) { return b.frac - a.frac; });
+      for (i = 0; i < 100 - floorSum && i < raw.length; i++) raw[i].f += 1;
+    }
+    for (i = 0; i < raw.length; i++) s.weights[raw[i].id] = raw[i].f;
+    return simRebalance('custom');
+  }
+  /* 평가 + 스트레스 시뮬레이션 — stress {fx:원, rate:%p, eq:%} */
+  function simEvaluate(stress) {
+    var s = simState(), A = simAssets(), list = A.list, fx = A.fx;
+    var st = stress || {};
+    var dFx = +st.fx || 0, dRate = +st.rate || 0, dEq = +st.eq || 0;
+    var usd0 = fx.usd, jpy0 = fx.jpy;
+    var rows = [], total = 0, annual = 0, defVal = 0, sumW = 0, portRate = 0, portBeta = 0;
+    var ccyVal = { KRW: 0, USD: 0, JPY: 0, REAL: 0 };
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i], w = +s.weights[a.id] || 0;
+      sumW += w;
+      var units = +s.units[a.id] || 0;
+      var value = units * a.krwPrice;
+      var fxR = 0;
+      if (a.quote === 'USD') fxR = usd0 ? dFx / usd0 : 0;
+      else if (a.quote === 'JPY') fxR = jpy0 ? (dFx * a.fxSens) / jpy0 : 0;
+      var localR = (a.rate * dRate + a.beta * dEq) / 100;
+      var totalR = (1 + localR) * (1 + fxR) - 1;
+      var shocked = value * (1 + totalR);
+      var div = value * a.yieldPct / 100;
+      rows.push({ a: a, id: a.id, weight: w, units: units, value: value, shocked: shocked, delta: shocked - value,
+        ret: totalR, fxR: fxR, localR: localR, yieldPct: a.yieldPct, annualDiv: div, curPct: 0 });
+      total += value; annual += div;
+      if (a.defense) defVal += value;
+      ccyVal[a.ccy] = (ccyVal[a.ccy] || 0) + value;
+    }
+    var cash = +s.cash || 0;
+    total += cash;
+    var shockedTotal = cash, defShocked = 0, riskDelta = 0, usdVal = 0, usdDelta = 0, usdFxDelta = 0, highBetaVal = 0, growthVal = 0, infraVal = 0, macqYield = 0;
+    for (var j = 0; j < rows.length; j++) {
+      var r = rows[j];
+      r.curPct = total > 0 ? r.value / total * 100 : 0;
+      shockedTotal += r.shocked;
+      if (r.a.defense) defShocked += r.shocked; else riskDelta += r.delta;
+      if (r.a.quote === 'USD') { usdVal += r.value; usdDelta += r.delta; usdFxDelta += r.value * r.fxR; }
+      if (r.a.group === 'growth' || r.id === 'BTC' || r.id === 'JEPQ') highBetaVal += r.value;
+      if (r.a.beta >= 0.7) growthVal += r.value;
+      if (r.id === 'MACQ') { infraVal += r.value; macqYield = r.a.yieldPct; }
+      portRate += r.curPct * r.a.rate / 100;
+      portBeta += r.curPct * r.a.beta / 100;
+    }
+    var defDelta = defShocked - defVal;
+    var delta = shockedTotal - total;
+    var pct = total > 0 ? delta / total * 100 : 0;
+    var ccyPct = {};
+    for (var ck in ccyVal) ccyPct[ck] = total > 0 ? ccyVal[ck] / total * 100 : 0;
+    var wYield = total > 0 ? annual / total * 100 : 0;
+    return {
+      principal: s.principal, sumW: sumW, cash: cash, cashPct: total > 0 ? cash / total * 100 : 0, total: total,
+      annualDiv: annual, monthlyDiv: annual / 12, wYield: wYield,
+      pl: total - s.principal, plPct: s.principal > 0 ? (total - s.principal) / s.principal * 100 : 0,
+      rows: rows, ccyVal: ccyVal, ccyPct: ccyPct, defenseVal: defVal, defensePct: total > 0 ? defVal / total * 100 : 0,
+      highBetaPct: total > 0 ? highBetaVal / total * 100 : 0, growthPct: total > 0 ? growthVal / total * 100 : 0,
+      infraPct: total > 0 ? infraVal / total * 100 : 0, usdPct: total > 0 ? usdVal / total * 100 : 0,
+      portRate: portRate, portBeta: portBeta, macqYield: macqYield, fx: fx, asOf: simAsOf(), entryAsOf: s.entryAsOf, since: s.since,
+      preset: s.preset, weights: s.weights,
+      st: { fx: dFx, rate: dRate, eq: dEq, total: shockedTotal, delta: delta, pct: pct, defVal: defVal, defShocked: defShocked,
+        defDelta: defDelta, defPct: total > 0 ? defVal / total * 100 : 0, riskDelta: riskDelta, usdVal: usdVal, usdDelta: usdDelta, usdFxDelta: usdFxDelta,
+        buffer: (riskDelta < 0 && defDelta > 0) ? Math.min(999, defDelta / (-riskDelta) * 100) : 0 }
+    };
+  }
+  /* AI 본부장(장원영·안유진·카리나·민주) 한 줄 코멘트 — 충격 슬라이더에 즉시 반응 */
+  function simComments(ev) {
+    var st = ev.st, i;
+    function staffOf(id) { for (i = 0; i < STAFF.length; i++) if (STAFF[i].id === id) return STAFF[i]; return { id: id, name: id, role: '', photo: '' }; }
+    function sg(n, d) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(d == null ? 1 : d); }
+    function ws(n) {
+      var v = Math.abs(n);
+      if (v >= 100000000) return (n < 0 ? '−' : n > 0 ? '+' : '') + (v / 100000000).toFixed(2) + '억원';
+      return (n < 0 ? '−' : n > 0 ? '+' : '') + money(Math.round(v / 10000)) + '만원';
+    }
+    var newUsd = ev.fx.usd + st.fx;
+    var wood;
+    if (st.eq <= -8) {
+      wood = ev.highBetaPct >= 1
+        ? '주식 ' + sg(st.eq, 0) + '% 충격 — 고베타(나스닥·반도체·BTC) 비중 ' + ev.highBetaPct.toFixed(1) + '%가 먼저 흔들립니다. 포트폴리오 ' + sg(st.pct) + '%.'
+        : '주식 ' + sg(st.eq, 0) + '% 충격이지만 고베타 비중이 ' + ev.highBetaPct.toFixed(1) + '%뿐이라 포트폴리오 손실은 ' + sg(st.pct) + '%로 제한됩니다.';
+    } else if (st.eq >= 8) {
+      wood = ev.highBetaPct >= 1
+        ? '주식 ' + sg(st.eq, 0) + '% 반등이면 고베타가 먼저 튑니다. 다만 추격보다 3분할 원칙, 포트폴리오 ' + sg(st.pct) + '%.'
+        : '주식 ' + sg(st.eq, 0) + '% 반등이면 이 포트폴리오는 ' + sg(st.pct) + '%로 따라갑니다. 추격보다 분할로 받으세요.';
+    } else if (st.fx >= 30) wood = '환율 ' + sg(st.fx, 0) + '원 상승은 나스닥·반도체(달러 추종 ' + ev.highBetaPct.toFixed(1) + '%)에 환차익으로 먼저 반영됩니다.';
+    else if (st.fx <= -30) wood = '환율 ' + sg(st.fx, 0) + '원 하락이면 달러 추종 성장 자산이 환차손부터 봅니다. 수급은 09:00 수출 잠정치 확인 뒤 판단하세요.';
+    else wood = '지금 충격 범위는 성장 자산 비중 ' + ev.highBetaPct.toFixed(1) + '%·포트폴리오 베타 ' + ev.portBeta.toFixed(2) + '로 계획 안입니다. 오늘 수급은 09:00 반도체 수출이 첫 변수입니다.';
+    var buffett;
+    if (st.pct <= -5) buffett = '평가손익 ' + sg(st.pct) + '%지만 가중 배당률 ' + ev.wYield.toFixed(2) + '%·연 배당 ' + ws(ev.annualDiv) + '는 그대로 들어옵니다. 가격이 아니라 배당을 보세요.';
+    else if (st.pct >= 5) buffett = '충격만으로 ' + sg(st.pct) + '%라면 가치보다 빨리 오른 자리입니다. 배당률 ' + ev.wYield.toFixed(2) + '%가 유지되는 자산인지부터 확인하세요.';
+    else buffett = '충격 손익 ' + sg(st.pct) + '%는 배당률 ' + ev.wYield.toFixed(2) + '%·방어자산 ' + ev.defensePct.toFixed(1) + '%가 받쳐 주는 계획 범위 안입니다.';
+    var rchair;
+    if (st.rate >= 0.3) rchair = '금리 +' + st.rate.toFixed(1) + '%p면 맥쿼리인프라(비중 ' + ev.infraPct.toFixed(1) + '%)가 약 ' + sg(-5 * st.rate) + '%, 장기채(TLT)는 더 눌립니다. 금리 민감도 ' + sg(ev.portRate) + '%를 확인하세요.';
+    else if (st.rate <= -0.3) rchair = '금리 ' + sg(st.rate) + '%p면 인프라·장기채가 수익원으로 바뀝니다. TLT·맥쿼리인프라(비중 ' + ev.infraPct.toFixed(1) + '%)에 순풍입니다.';
+    else rchair = '금리 충격 0이면 맥쿼리인프라 배당 ' + ev.macqYield.toFixed(2) + '%(비중 ' + ev.infraPct.toFixed(1) + '%)가 그대로 현금흐름. 금리 ±0.3%p까지는 계획 범위입니다.';
+    var ranalyst;
+    var fxDelta = st.usdFxDelta;
+    if (st.fx >= 20) ranalyst = '원·달러 ' + sg(st.fx, 0) + '원(→' + newUsd.toFixed(1) + '원)이면 달러 자산 ' + ev.usdPct.toFixed(1) + '%가 환차익 ' + ws(fxDelta) + '입니다.';
+    else if (st.fx <= -20) ranalyst = '원·달러 ' + sg(st.fx, 0) + '원(→' + newUsd.toFixed(1) + '원)이면 달러 자산 ' + ev.usdPct.toFixed(1) + '%에 환차손 ' + ws(fxDelta) + '. 달러·SGOV가 완충선입니다.';
+    else if (st.fx === 0) ranalyst = '원·달러 0원 충격 — ' + ev.fx.usd + '원 기준 달러 자산 ' + ev.usdPct.toFixed(1) + '%는 그대로입니다. 환율 슬라이더를 올리면 환차익·환차손이 바로 계산됩니다.';
+    else ranalyst = '원·달러 ' + sg(st.fx, 0) + '원(→' + newUsd.toFixed(1) + '원)은 달러 자산 ' + ev.usdPct.toFixed(1) + '%에 환영향 ' + ws(fxDelta) + '입니다.';
+    return [
+      { id: 'wood', person: staffOf('wood'), text: wood },
+      { id: 'buffett', person: staffOf('buffett'), text: buffett },
+      { id: 'rchair', person: staffOf('rchair'), text: rchair },
+      { id: 'ranalyst', person: staffOf('ranalyst'), text: ranalyst }
+    ];
+  }
+
   /* ---------------- real estate ---------------- */
   function complexById(id) {
     for (var i = 0; i < RE_COMPLEXES.length; i++) if (RE_COMPLEXES[i].id === id) return RE_COMPLEXES[i];
@@ -302,6 +582,10 @@ var TVS = (function () {
     setPlan: setPlan, approvePlan: approvePlan, planById: planById,
     complexById: complexById, reList: reList, setRe: setRe,
     briefing: briefing, money: money, ceoMemoAdd: ceoMemoAdd,
-    fgTone: fgTone, fearGreed: fgData
+    fgTone: fgTone, fearGreed: fgData,
+    simState: simState, simSeed: simSeed, simAssets: simAssets, simWeightsSum: simWeightsSum,
+    simRebalance: simRebalance, simSetPrincipal: simSetPrincipal, simSetWeight: simSetWeight,
+    simApplyPreset: simApplyPreset, simAutoBalance: simAutoBalance, simEvaluate: simEvaluate,
+    simComments: simComments, SIM_GROUPS: SIM_GROUPS, SIM_CCY: SIM_CCY
   };
 })();
