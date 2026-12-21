@@ -637,6 +637,9 @@ input,textarea,select{font-family:inherit;color:inherit}
 .approveItem .sp{flex:1}
 .approveItem .hl{font-size:11.4px;font-weight:800;line-height:1.5;margin-top:7px;color:#26332C}
 .approveItem .sub{font-size:10.2px;color:var(--muted);margin-top:3px;line-height:1.45}
+.approveItem .subBullets{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.approveItem .subBullets li{position:relative;padding-left:10px;font-size:10.4px;line-height:1.5;color:var(--ink2);font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.approveItem .subBullets li:before{content:"";position:absolute;left:1px;top:6px;width:4px;height:4px;border-radius:50%;background:var(--green2);opacity:.6}
 .approveItem .memo{font-size:10.4px;color:#5A4A32;background:#FBF4E7;border-radius:8px;padding:6px 8px;margin-top:7px}
 .approveItem .memo b{color:#8A5A1C}
 .approveItem .acts{display:flex;gap:6px;margin-top:9px}
@@ -8145,6 +8148,14 @@ var TVE = window.TVE || {};
   /* ============================================================
      👑 대표실 — 결재함
      ============================================================ */
+  /* 결재 카드의 긴 요약문(‘ / ’ 구간 구분)은 불릿으로 나춰 읽기 쉽게 */
+  function subHtml(s) {
+    var parts = briefParts(s);
+    if (parts.length > 2 && String(s).length > 220) {
+      return '<ul class="subBullets">' + parts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
+    }
+    return esc(s);
+  }
   function openCEO() {
     var b = TVS.briefing();
     var pend = TVS.pendingCount(), appr = TVS.approvedCount();
@@ -8174,7 +8185,7 @@ var TVE = window.TVE || {};
             '<button class="btn ghost" data-open="' + x.id + '" style="margin-left:auto">보고서 ›</button></div>';
         return '<div class="approveItem" data-desk="' + x.id + '"><div class="hd"><span class="em">' + x.emoji + '</span><span class="nm">' + x.name + '</span>' +
           '<span class="sp"></span>' + statusPill(ap.status) + '</div>' +
-          '<div class="hl">' + esc(x.headline) + '</div><div class="sub">' + esc(x.sub) + '</div>' +
+          '<div class="hl">' + esc(x.headline) + '</div><div class="sub">' + subHtml(x.sub) + '</div>' +
           (ap.status === 'approved' && plan ? '<div class="sub"><b>승인 ' + plan + '안</b> · ' + esc((TVS.planInfo(x.id, plan) || {}).name || '') + '</div>' : '') +
           pickHtml + memoHtml + acts + '</div>';
       }).join('') +

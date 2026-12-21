@@ -956,6 +956,14 @@
   /* ============================================================
      👑 대표실 — 결재함
      ============================================================ */
+  /* 결재 카드의 긴 요약문(‘ / ’ 구간 구분)은 불릿으로 나춰 읽기 쉽게 */
+  function subHtml(s) {
+    var parts = briefParts(s);
+    if (parts.length > 2 && String(s).length > 220) {
+      return '<ul class="subBullets">' + parts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
+    }
+    return esc(s);
+  }
   function openCEO() {
     var b = TVS.briefing();
     var pend = TVS.pendingCount(), appr = TVS.approvedCount();
@@ -985,7 +993,7 @@
             '<button class="btn ghost" data-open="' + x.id + '" style="margin-left:auto">보고서 ›</button></div>';
         return '<div class="approveItem" data-desk="' + x.id + '"><div class="hd"><span class="em">' + x.emoji + '</span><span class="nm">' + x.name + '</span>' +
           '<span class="sp"></span>' + statusPill(ap.status) + '</div>' +
-          '<div class="hl">' + esc(x.headline) + '</div><div class="sub">' + esc(x.sub) + '</div>' +
+          '<div class="hl">' + esc(x.headline) + '</div><div class="sub">' + subHtml(x.sub) + '</div>' +
           (ap.status === 'approved' && plan ? '<div class="sub"><b>승인 ' + plan + '안</b> · ' + esc((TVS.planInfo(x.id, plan) || {}).name || '') + '</div>' : '') +
           pickHtml + memoHtml + acts + '</div>';
       }).join('') +
