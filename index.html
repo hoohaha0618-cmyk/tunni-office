@@ -8276,7 +8276,7 @@ var TVE = window.TVE || {};
   }
   function simSumHtml(ev) {
     var sum = ev.sumW, ok = sum === 100;
-    return '<div class="simSumRow' + (ok ? '' : ' warn')"><span class="lb">비중 합계</span><b>' + sum + '%</b>' +
+    return '<div class="simSumRow' + (ok ? '' : ' warn') + '"><span class="lb">비중 합계</span><b>' + sum + '%</b>' +
       (ok ? '<span class="ok">✓ 100% — 전액 투자</span>' : '<span class="bad">' + (sum < 100 ? '현금 ' + (100 - sum) + '% 미투자' : '100% 초과 — ' + (sum - 100) + '% 초과') + '</span>') +
       '<button class="btn sm ghost" id="simAutoBal">100% 자동 보정</button></div>';
   }
