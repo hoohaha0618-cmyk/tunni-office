@@ -13,6 +13,24 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* 시트 헤더 부제·기준줄은 첫 구간만 짧게 쓰고, 자세한 문장은 본문 카드로 내린다 */
+  function briefFirst(s) {
+    s = String(s || '');
+    var i = s.indexOf(' · ');
+    return i > 0 ? s.slice(0, i) : s;
+  }
+  function briefParts(s) {
+    return String(s || '').split(/\s+\/\s+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  function briefCardHtml(icon, title, asOf, tag) {
+    var parts = briefParts(tag);
+    var meta = String(asOf || '');
+    return '<div class="briefNote">' +
+      '<div class="bh">' + icon + ' ' + esc(title) + '<span class="sp"></span><span class="x">' + esc(briefFirst(meta)) + '</span></div>' +
+      (meta ? '<div class="meta">' + esc(meta) + '</div>' : '') +
+      (parts.length > 1 ? '<ul>' + parts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
+      '</div>';
+  }
   function money(n) { return TVS.money(n); }
   function vTone(badge) {
     return badge === '적극 저평가' ? 'v1' : badge === '저평가' ? 'v2' : badge === '적정' ? 'v3' : badge === '고평가' ? 'v4' : 'v5';
@@ -49,13 +67,15 @@
     shKicker.textContent = o.kicker || 'TUNNI OFFICE';
     shTitle.innerHTML = o.title || '';
     shSub.innerHTML = o.sub || '';
-    shSub.style.display = o.sub ? 'block' : 'none';
+    shSub.title = o.sub ? String(o.sub).replace(/<[^>]*>/g, '') : '';
+    shSub.style.display = o.sub ? '' : 'none';
     shBody.className = 'sh-body' + (o.bodyClass ? ' ' + o.bodyClass : '');
     shBody.innerHTML = o.body || '';
     shBody.scrollTop = 0;
     if (window.TVV) TVV.attach(shBody);   /* 모든 지시·메모 입력창에 🎤 부착 */
     if (o.foot) { shFoot.style.display = 'flex'; shFoot.innerHTML = o.foot; }
     else { shFoot.style.display = 'none'; shFoot.innerHTML = ''; }
+    if (typeof syncSheetViewport === 'function') syncSheetViewport();
     sheetRoot.classList.add('on');
     document.body.style.overflow = 'hidden';
     if (o.after) setTimeout(o.after, 20);
@@ -187,7 +207,8 @@
       '<div class="a">주식 본부 <em>가치 · 리스크 · 성장의 3인 토론</em></div>' +
       '<div class="b">' + people.map(function (p) { return p.name; }).join(' · ') + ' — 오늘의 주제: <b>' + esc(md.debate.topic) + '</b></div>' +
       '</div></div>' +
-      '<div class="miniH">📊 오늘의 지수<span class="sp"></span><span class="x">' + esc(md.asOfLabel || TVS.dateLabel()) + '</span></div>' +
+      briefCardHtml('📝', '오늘의 장전 브리핑', md.asOfLabel || TVS.dateLabel(), md.tag) +
+      '<div class="miniH">📊 오늘의 지수<span class="sp"></span><span class="x">' + esc(briefFirst(md.asOfLabel) || TVS.dateLabel()) + '</span></div>' +
       '<div class="idxGrid">' + md.indices.map(function (x) {
         return '<div class="idx"><div class="k">' + x.k + '</div><div class="v">' + x.v + '</div>' +
           '<div class="c ' + (x.up ? 'up' : 'down') + '">' + x.chg + '</div><div class="n">' + esc(x.note) + '</div></div>';
@@ -247,7 +268,7 @@
     show({
       view: 'stock', cls: 'wide', kicker: 'STOCK DESK · DAILY REPORT',
       title: '📈 주식 본부 · 오늘의 시장 보고',
-      sub: esc(md.asOfLabel || TVS.dateLabel()) + ' · ' + esc(md.tag) + ' · 3인 토론 → 대표 결재',
+      sub: esc(briefFirst(md.asOfLabel) || TVS.dateLabel()) + ' · 뉴욕 마감·장전 시세 · 3인 토론 → 대표 결재',
       body: body,
       foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함에서 5건 한 번에 보기</button>' +
         '<button class="btn ghost" data-go="atrium">📊 트레이딩 플로어</button>',
@@ -672,7 +693,8 @@
       '<div class="a">채권·외환 데스크 <em>금리로 이자, 환율로 가격차</em></div>' +
       '<div class="b">' + people.map(function (p) { return p.name; }).join(' · ') + ' — 미·한·일 금리와 원·달러·원·엔을 함께 보고 “지금 사도 되는 자리인지”를 숫자로 답합니다.</div>' +
       '</div></div>' +
-      '<div class="miniH">📈 오늘의 금리<span class="sp"></span><span class="x">' + esc(b.asOfLabel) + '</span></div>' +
+      briefCardHtml('🏦', '오늘의 금리·환율 기준', b.asOfLabel) +
+      '<div class="miniH">📈 오늘의 금리<span class="sp"></span><span class="x">' + esc(briefFirst(b.asOfLabel)) + '</span></div>' +
       '<div class="bondRates">' + b.rates.map(function (r) {
         return '<div class="bondRate"><div class="k">' + r.k + '</div><div class="v">' + r.v + '</div>' +
           '<div class="c ' + (r.up ? 'up' : 'down') + '">' + r.chg + '</div><div class="n">' + esc(r.note) + '</div></div>';
@@ -718,7 +740,7 @@
     show({
       view: 'bond', cls: 'wide', kicker: 'BOND & FX DESK · RATES & CURRENCY',
       title: '🏦 채권·외환 데스크 · 금리·환율 전략',
-      sub: esc(b.asOfLabel) + ' · 금리 → 이자, 환율 → 평균 회귀 · 2인 토론 → 대표 결재',
+      sub: esc(briefFirst(b.asOfLabel)) + ' · 금리 → 이자, 환율 → 평균 회귀 · 2인 토론 → 대표 결재',
       body: body,
       foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함</button>' +
         '<button class="btn ghost" data-go="re">🏢 부동산</button>' +
@@ -746,7 +768,8 @@
       '<div class="b">' + people.map(function (p) { return p.name; }).join(' · ') +
       ' — 국제 시세와 원화 환산, 2026년 고점 대비 위치를 함께 놓고 “지금 담아도 버틸 비중”을 정합니다.</div>' +
       '</div></div>' +
-      '<div class="miniH">🌐 오늘의 국제 시세<span class="sp"></span><span class="x">' + esc(c.asOfLabel) + '</span></div>' +
+      briefCardHtml('🪙', '오늘의 국제 시세 기준', c.asOfLabel) +
+      '<div class="miniH">🌐 오늘의 국제 시세<span class="sp"></span><span class="x">' + esc(briefFirst(c.asOfLabel)) + '</span></div>' +
       '<div class="cmdGrid">' + c.markets.map(function (m) {
         return '<div class="cmdCard ' + (m.up ? 'u' : 'd') + '">' +
           '<div class="k">' + m.emoji + ' ' + esc(m.sym || '') + '</div>' +
@@ -813,7 +836,7 @@
     show({
       view: 'cmdty', cls: 'wide', kicker: 'COMMODITY DESK · GOLD · SILVER · COPPER · WTI',
       title: '🪙 원자재 본부 · 금·은·구리·유가 전략',
-      sub: esc(c.asOfLabel) + ' · 2인 토론 → A·B·C안 → 대표 결재',
+      sub: esc(briefFirst(c.asOfLabel)) + ' · 2인 토론 → A·B·C안 → 대표 결재',
       body: body,
       foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함</button>' +
         '<button class="btn ghost" data-go="bond">🏦 채권·외환</button>' +
@@ -1471,15 +1494,29 @@
       document.documentElement.style.setProperty('--mnav-total', px);
     }
   }
-  function queueNavHeight() {
-    if (window.requestAnimationFrame) requestAnimationFrame(syncNavHeight);
-    else setTimeout(syncNavHeight, 60);
+  /* iOS 인앱 브라우저의 상단·하단 바는 innerHeight/visualViewport 높이에서 빠진다.
+     그 값을 --vvh/--vvtop로 넣어 시트 루트(#sheetRoot)가 실제로 보이는 영역에 딱 맞게 한다. */
+  function syncSheetViewport() {
+    var root = document.documentElement;
+    var vv = window.visualViewport;
+    var h = (vv && vv.height) ? vv.height : window.innerHeight;
+    if (!h) return;
+    var px = Math.round(h) + 'px';
+    var ty = Math.round(vv && vv.offsetTop ? Math.max(0, vv.offsetTop) : 0) + 'px';
+    if (root.style.getPropertyValue('--vvh') !== px) root.style.setProperty('--vvh', px);
+    if (root.style.getPropertyValue('--vvtop') !== ty) root.style.setProperty('--vvtop', ty);
   }
+  function queueNavHeight() {
+    var run = function () { syncNavHeight(); syncSheetViewport(); };
+    if (window.requestAnimationFrame) requestAnimationFrame(run);
+    else setTimeout(run, 60);
+  }
+  syncSheetViewport();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', queueNavHeight);
   else queueNavHeight();
   window.addEventListener('resize', queueNavHeight);
   window.addEventListener('load', queueNavHeight);
-  window.addEventListener('orientationchange', function () { setTimeout(syncNavHeight, 250); });
+  window.addEventListener('orientationchange', function () { setTimeout(function () { syncNavHeight(); syncSheetViewport(); }, 250); });
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', queueNavHeight);
     window.visualViewport.addEventListener('scroll', queueNavHeight);

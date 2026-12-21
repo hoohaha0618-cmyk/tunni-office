@@ -219,7 +219,9 @@ input,textarea,select{font-family:inherit;color:inherit}
 .mtab.on{color:var(--green);background:#EDF6EF}
 
 /* ================= sheet ================= */
-#sheetRoot{position:fixed;inset:0;z-index:60;display:none}
+/* #sheetRoot는 항상 보이는 영역(visualViewport = --vvh/--vvtop)에 딱 맞춘다.
+   iOS 인앱 브라우저(상단 글래스 바가 콘텐츠 위를 덮는 경우)에서도 시트 상단 헤더가 바 뒤로 숨지 않게 한다. */
+#sheetRoot{position:fixed;left:0;right:0;top:0;height:100%;top:var(--vvtop,0px);height:var(--vvh,100dvh);z-index:60;display:none}
 #sheetRoot.on{display:block}
 #scrim{position:absolute;inset:0;background:rgba(18,28,22,.44);backdrop-filter:blur(3px);animation:fade .22s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -230,15 +232,16 @@ input,textarea,select{font-family:inherit;color:inherit}
 #sheet.wide{width:min(940px,calc(100vw - 48px))}
 #sheet.narrow{width:min(560px,calc(100vw - 48px))}
 .sh-head{flex:0 0 auto;display:flex;align-items:flex-start;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--line);
-  background:linear-gradient(180deg,#FFFFFF,#F8FBF7);position:relative}
+  background:linear-gradient(180deg,#FFFFFF,#F8FBF7);position:relative;z-index:2}
 .sh-head .tt{min-width:0;flex:1}
 .sh-kicker{font-size:9.5px;font-weight:900;letter-spacing:.14em;color:var(--green2);text-transform:uppercase}
 .sh-title{font-size:20px;font-weight:900;letter-spacing:-.02em;margin-top:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sh-sub{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+/* 부제가 아무리 길어도 헤더를 삼키지 않도록 항상 2줄까지만 보여 준다 */
+.sh-sub{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 .sh-close{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);
   font-size:14px;color:var(--muted);flex:0 0 auto}
 .sh-close:hover{background:#F0F8F2;color:var(--ink)}
-.sh-body{overflow-y:auto;padding:18px 20px 22px;flex:1 1 auto;min-height:0}
+.sh-body{overflow-y:auto;padding:18px 20px 22px;flex:1 1 auto;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .sh-body::-webkit-scrollbar{width:10px}
 .sh-body::-webkit-scrollbar-thumb{background:rgba(70,95,80,.2);border-radius:8px;border:3px solid transparent;background-clip:content-box}
 .sh-foot{flex:0 0 auto;padding:12px 20px;border-top:1px solid var(--line);background:#FBFDFA;display:flex;gap:8px;align-items:center}
@@ -283,6 +286,15 @@ input,textarea,select{font-family:inherit;color:inherit}
 .miniH .x{font-size:9.5px;color:var(--muted);font-weight:700}
 .note{font-size:10px;color:var(--muted);line-height:1.5}
 .divider{height:1px;background:var(--line);margin:14px 0}
+/* 긴 장전 브리핑 문장을 한 덩어리로 쏟지 않고 문단·불릿으로 나눠 보여 주는 카드 */
+.briefNote{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px}
+.briefNote .bh{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:900;letter-spacing:.05em;color:var(--green2)}
+.briefNote .bh .sp{flex:1}
+.briefNote .bh .x{font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:0;white-space:nowrap}
+.briefNote .meta{font-size:10.6px;line-height:1.6;color:var(--ink2);font-weight:700;margin-top:6px;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.briefNote ul{margin:9px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.briefNote li{position:relative;padding-left:11px;font-size:11.3px;line-height:1.55;color:#33423B;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+.briefNote li:before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--green2);opacity:.65}
 
 /* staff hero */
 .staffHero{display:flex;gap:14px;align-items:center}
@@ -691,12 +703,17 @@ input,textarea,select{font-family:inherit;color:inherit}
   #talkLogList{max-height:130px}
   #approveBadge{top:8px;font-size:11px;padding:7px 11px 7px 10px;gap:7px;max-width:calc(100vw - 20px)}
   #approveBadge .tx{overflow:hidden;text-overflow:ellipsis}
-  #sheet{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:92vh;border-radius:22px 22px 0 0;
+  /* 모든 시트(wide/narrow 포함)가 모바일에서는 화면 폭에 꽉 차게. #sheet.wide 특이성이 이기지 않도록 함께 지정한다 */
+  #sheet,#sheet.wide,#sheet.narrow{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-width:100%;
+    max-height:calc(100% - 124px);border-radius:22px 22px 0 0;
     animation:up .3s cubic-bezier(.2,.9,.2,1)}
   @keyframes up{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
-  .sh-body{padding:15px 15px calc(26px + var(--mnav-safe,0px))}
-  .sh-head{padding:15px 16px 12px}
+  .sh-body{padding:14px 15px calc(24px + var(--mnav-safe,0px))}
+  .sh-head{padding:14px 16px 11px}
   .sh-title{font-size:17px}
+  .sh-sub{font-size:11px}
+  .sh-foot{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));gap:6px}
+  .sh-foot .btn{min-width:0;padding-left:10px;padding-right:10px}
   .planGrid{grid-template-columns:1fr}
   .simGrid{grid-template-columns:1fr 1fr}
   .idxGrid{grid-template-columns:1fr 1fr}
@@ -716,7 +733,6 @@ input,textarea,select{font-family:inherit;color:inherit}
   .rulerT th:nth-child(2),.rulerT td:nth-child(2){display:none}
   .rulerT th,.rulerT td{padding:6px 6px;font-size:9.4px}
   .staffHero img{width:70px;height:70px;border-radius:18px}
-  .sh-foot{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
   .toast{bottom:calc(var(--mnav-total) + 14px)}
   .briefSummary{grid-template-columns:repeat(3,1fr)}
 }
@@ -7186,6 +7202,24 @@ var TVE = window.TVE || {};
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* 시트 헤더 부제·기준줄은 첫 구간만 짧게 쓰고, 자세한 문장은 본문 카드로 내린다 */
+  function briefFirst(s) {
+    s = String(s || '');
+    var i = s.indexOf(' · ');
+    return i > 0 ? s.slice(0, i) : s;
+  }
+  function briefParts(s) {
+    return String(s || '').split(/\s+\/\s+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  function briefCardHtml(icon, title, asOf, tag) {
+    var parts = briefParts(tag);
+    var meta = String(asOf || '');
+    return '<div class="briefNote">' +
+      '<div class="bh">' + icon + ' ' + esc(title) + '<span class="sp"></span><span class="x">' + esc(briefFirst(meta)) + '</span></div>' +
+      (meta ? '<div class="meta">' + esc(meta) + '</div>' : '') +
+      (parts.length > 1 ? '<ul>' + parts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
+      '</div>';
+  }
   function money(n) { return TVS.money(n); }
   function vTone(badge) {
     return badge === '적극 저평가' ? 'v1' : badge === '저평가' ? 'v2' : badge === '적정' ? 'v3' : badge === '고평가' ? 'v4' : 'v5';
@@ -7222,13 +7256,15 @@ var TVE = window.TVE || {};
     shKicker.textContent = o.kicker || 'TUNNI OFFICE';
     shTitle.innerHTML = o.title || '';
     shSub.innerHTML = o.sub || '';
-    shSub.style.display = o.sub ? 'block' : 'none';
+    shSub.title = o.sub ? String(o.sub).replace(/<[^>]*>/g, '') : '';
+    shSub.style.display = o.sub ? '' : 'none';
     shBody.className = 'sh-body' + (o.bodyClass ? ' ' + o.bodyClass : '');
     shBody.innerHTML = o.body || '';
     shBody.scrollTop = 0;
     if (window.TVV) TVV.attach(shBody);   /* 모든 지시·메모 입력창에 🎤 부착 */
     if (o.foot) { shFoot.style.display = 'flex'; shFoot.innerHTML = o.foot; }
     else { shFoot.style.display = 'none'; shFoot.innerHTML = ''; }
+    if (typeof syncSheetViewport === 'function') syncSheetViewport();
     sheetRoot.classList.add('on');
     document.body.style.overflow = 'hidden';
     if (o.after) setTimeout(o.after, 20);
@@ -7360,7 +7396,8 @@ var TVE = window.TVE || {};
       '<div class="a">주식 본부 <em>가치 · 리스크 · 성장의 3인 토론</em></div>' +
       '<div class="b">' + people.map(function (p) { return p.name; }).join(' · ') + ' — 오늘의 주제: <b>' + esc(md.debate.topic) + '</b></div>' +
       '</div></div>' +
-      '<div class="miniH">📊 오늘의 지수<span class="sp"></span><span class="x">' + esc(md.asOfLabel || TVS.dateLabel()) + '</span></div>' +
+      briefCardHtml('📝', '오늘의 장전 브리핑', md.asOfLabel || TVS.dateLabel(), md.tag) +
+      '<div class="miniH">📊 오늘의 지수<span class="sp"></span><span class="x">' + esc(briefFirst(md.asOfLabel) || TVS.dateLabel()) + '</span></div>' +
       '<div class="idxGrid">' + md.indices.map(function (x) {
         return '<div class="idx"><div class="k">' + x.k + '</div><div class="v">' + x.v + '</div>' +
           '<div class="c ' + (x.up ? 'up' : 'down') + '">' + x.chg + '</div><div class="n">' + esc(x.note) + '</div></div>';
@@ -7420,7 +7457,7 @@ var TVE = window.TVE || {};
     show({
       view: 'stock', cls: 'wide', kicker: 'STOCK DESK · DAILY REPORT',
       title: '📈 주식 본부 · 오늘의 시장 보고',
-      sub: esc(md.asOfLabel || TVS.dateLabel()) + ' · ' + esc(md.tag) + ' · 3인 토론 → 대표 결재',
+      sub: esc(briefFirst(md.asOfLabel) || TVS.dateLabel()) + ' · 뉴욕 마감·장전 시세 · 3인 토론 → 대표 결재',
       body: body,
       foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함에서 5건 한 번에 보기</button>' +
         '<button class="btn ghost" data-go="atrium">📊 트레이딩 플로어</button>',
@@ -7845,7 +7882,8 @@ var TVE = window.TVE || {};
       '<div class="a">채권·외환 데스크 <em>금리로 이자, 환율로 가격차</em></div>' +
       '<div class="b">' + people.map(function (p) { return p.name; }).join(' · ') + ' — 미·한·일 금리와 원·달러·원·엔을 함께 보고 “지금 사도 되는 자리인지”를 숫자로 답합니다.</div>' +
       '</div></div>' +
-      '<div class="miniH">📈 오늘의 금리<span class="sp"></span><span class="x">' + esc(b.asOfLabel) + '</span></div>' +
+      briefCardHtml('🏦', '오늘의 금리·환율 기준', b.asOfLabel) +
+      '<div class="miniH">📈 오늘의 금리<span class="sp"></span><span class="x">' + esc(briefFirst(b.asOfLabel)) + '</span></div>' +
       '<div class="bondRates">' + b.rates.map(function (r) {
         return '<div class="bondRate"><div class="k">' + r.k + '</div><div class="v">' + r.v + '</div>' +
           '<div class="c ' + (r.up ? 'up' : 'down') + '">' + r.chg + '</div><div class="n">' + esc(r.note) + '</div></div>';
@@ -7891,7 +7929,7 @@ var TVE = window.TVE || {};
     show({
       view: 'bond', cls: 'wide', kicker: 'BOND & FX DESK · RATES & CURRENCY',
       title: '🏦 채권·외환 데스크 · 금리·환율 전략',
-      sub: esc(b.asOfLabel) + ' · 금리 → 이자, 환율 → 평균 회귀 · 2인 토론 → 대표 결재',
+      sub: esc(briefFirst(b.asOfLabel)) + ' · 금리 → 이자, 환율 → 평균 회귀 · 2인 토론 → 대표 결재',
       body: body,
       foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함</button>' +
         '<button class="btn ghost" data-go="re">🏢 부동산</button>' +
@@ -7919,7 +7957,8 @@ var TVE = window.TVE || {};
       '<div class="b">' + people.map(function (p) { return p.name; }).join(' · ') +
       ' — 국제 시세와 원화 환산, 2026년 고점 대비 위치를 함께 놓고 “지금 담아도 버틸 비중”을 정합니다.</div>' +
       '</div></div>' +
-      '<div class="miniH">🌐 오늘의 국제 시세<span class="sp"></span><span class="x">' + esc(c.asOfLabel) + '</span></div>' +
+      briefCardHtml('🪙', '오늘의 국제 시세 기준', c.asOfLabel) +
+      '<div class="miniH">🌐 오늘의 국제 시세<span class="sp"></span><span class="x">' + esc(briefFirst(c.asOfLabel)) + '</span></div>' +
       '<div class="cmdGrid">' + c.markets.map(function (m) {
         return '<div class="cmdCard ' + (m.up ? 'u' : 'd') + '">' +
           '<div class="k">' + m.emoji + ' ' + esc(m.sym || '') + '</div>' +
@@ -7986,7 +8025,7 @@ var TVE = window.TVE || {};
     show({
       view: 'cmdty', cls: 'wide', kicker: 'COMMODITY DESK · GOLD · SILVER · COPPER · WTI',
       title: '🪙 원자재 본부 · 금·은·구리·유가 전략',
-      sub: esc(c.asOfLabel) + ' · 2인 토론 → A·B·C안 → 대표 결재',
+      sub: esc(briefFirst(c.asOfLabel)) + ' · 2인 토론 → A·B·C안 → 대표 결재',
       body: body,
       foot: '<button class="btn green" style="flex:1" data-go="approve">🗂️ 결재함</button>' +
         '<button class="btn ghost" data-go="bond">🏦 채권·외환</button>' +
@@ -8644,15 +8683,29 @@ var TVE = window.TVE || {};
       document.documentElement.style.setProperty('--mnav-total', px);
     }
   }
-  function queueNavHeight() {
-    if (window.requestAnimationFrame) requestAnimationFrame(syncNavHeight);
-    else setTimeout(syncNavHeight, 60);
+  /* iOS 인앱 브라우저의 상단·하단 바는 innerHeight/visualViewport 높이에서 빠진다.
+     그 값을 --vvh/--vvtop로 넣어 시트 루트(#sheetRoot)가 실제로 보이는 영역에 딱 맞게 한다. */
+  function syncSheetViewport() {
+    var root = document.documentElement;
+    var vv = window.visualViewport;
+    var h = (vv && vv.height) ? vv.height : window.innerHeight;
+    if (!h) return;
+    var px = Math.round(h) + 'px';
+    var ty = Math.round(vv && vv.offsetTop ? Math.max(0, vv.offsetTop) : 0) + 'px';
+    if (root.style.getPropertyValue('--vvh') !== px) root.style.setProperty('--vvh', px);
+    if (root.style.getPropertyValue('--vvtop') !== ty) root.style.setProperty('--vvtop', ty);
   }
+  function queueNavHeight() {
+    var run = function () { syncNavHeight(); syncSheetViewport(); };
+    if (window.requestAnimationFrame) requestAnimationFrame(run);
+    else setTimeout(run, 60);
+  }
+  syncSheetViewport();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', queueNavHeight);
   else queueNavHeight();
   window.addEventListener('resize', queueNavHeight);
   window.addEventListener('load', queueNavHeight);
-  window.addEventListener('orientationchange', function () { setTimeout(syncNavHeight, 250); });
+  window.addEventListener('orientationchange', function () { setTimeout(function () { syncNavHeight(); syncSheetViewport(); }, 250); });
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', queueNavHeight);
     window.visualViewport.addEventListener('scroll', queueNavHeight);
