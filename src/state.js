@@ -227,7 +227,7 @@ var TVS = (function () {
     return parseFloat(t);
   }
   function simFx() {
-    var usd = 1332.4, jpy = 822.88;
+    var usd = 1334.5, jpy = 825.4;
     try { if (BOND && BOND.fx && BOND.fx.usd && isFinite(+BOND.fx.usd.value)) usd = +BOND.fx.usd.value; } catch (e) { }
     try { if (BOND && BOND.fx && BOND.fx.jpy && isFinite(+BOND.fx.jpy.value)) jpy = +BOND.fx.jpy.value; } catch (e) { }
     return { usd: usd, jpy: jpy };
@@ -452,7 +452,7 @@ var TVS = (function () {
     else if (st.fx <= -30) wood = ev.highBetaPct >= 1
         ? '환율 ' + sg(st.fx, 0) + '원 하락이면 달러 추종 성장 자산이 환차손부터 봅니다. 수급은 12/23 11월 PCE와 12/22 회담 확인 뒤 판단하세요.'
         : '환율 ' + sg(st.fx, 0) + '원 하락이면 달러 자산 ' + ev.usdPct.toFixed(1) + '%가 환차손부터 봅니다. 성장 자산 비중은 ' + ev.highBetaPct.toFixed(1) + '%입니다.';
-    else wood = '지금 충격 범위는 성장 자산 비중 ' + ev.highBetaPct.toFixed(1) + '%·포트폴리오 베타 ' + ev.portBeta.toFixed(2) + '로 계획 안입니다. 오늘 수급은 기관 +1조2,962억·외국인 12거래일 연속 순매도였고, 12/23 11월 PCE가 다음 변수입니다.';
+    else wood = '지금 충격 범위는 성장 자산 비중 ' + ev.highBetaPct.toFixed(1) + '%·포트폴리오 베타 ' + ev.portBeta.toFixed(2) + '로 계획 안입니다. 12/21 수급은 기관 +1조2,962억·외국인 12거래일 연속 순매도였고, 12/22 장전 야간선물 −0.98%·미 하원 수출통제법 통과로 약세 출발이 예상됩니다. 12/23 11월 PCE가 다음 변수입니다.';
     var buffett;
     if (st.pct <= -5) buffett = '평가손익 ' + sg(st.pct) + '%지만 가중 배당률 ' + ev.wYield.toFixed(2) + '%·연 배당 ' + money(Math.round(ev.annualDiv / 10000)) + '만원은 그대로 들어옵니다. 가격이 아니라 배당을 보세요.';
     else if (st.pct >= 5) buffett = '충격만으로 ' + sg(st.pct) + '%라면 가치보다 빨리 오른 자리입니다. 배당률 ' + ev.wYield.toFixed(2) + '%가 유지되는 자산인지부터 확인하세요.';
@@ -555,11 +555,11 @@ var TVS = (function () {
         sub: '서울·경기 12개 단지 국토부 실거래 4단계 평가 완료',
         approval: rp },
       { id: 'bond', emoji: '🏦', name: '채권·외환 데스크',
-        headline: '달러는 4.26% 이자, 엔은 822.88원 2차까지 — 국고10년 3.67% · 12/23 PCE 대기',
-        sub: '미 10년 4.98%(12/18)·2년 4.81%·10−2 17bp · 국고 10년 3.67%·3년 3.53%(12/21 마감) · 원·달러 1,332.4원(15:30 마감, −5.7원)·원·엔 822.88원(BOJ 1.50% 적용) · 달러인덱스 106.31 · 코스피 5,290.34(+2.72%)',
+        headline: '달러는 4.26% 이자, 엔은 825.4원 2차까지 — 미 10년 5.02%·국고10년 3.67% · 12/23 PCE 대기',
+        sub: '미 10년 5.02%(+4bp)·2년 4.86%·10−2 16bp(12/21 마감) · 국고 10년 3.67%·3년 3.53%(12/21 마감) · 원·달러 1,334.5원(08:35, NDF 1M 1,332.1원)·원·엔 825.4원(BOJ 1.50% 적용) · 달러인덱스 106.148 · 코스피 5,290.34(+2.72%)',
         approval: bp },
       { id: 'cmdty', emoji: '🪙', name: '원자재 본부',
-        headline: '금 ' + q(0).last + ' 고점 대비 ' + (lv[0] ? lv[0].from : '') + ' · WTI ' + q(3).last + ' (' + q(3).chg + ') — 금 주간 −1.76%, 은 42.93',
+        headline: '금 ' + q(0).last + ' 고점 대비 ' + (lv[0] ? lv[0].from : '') + ' · WTI ' + q(3).last + ' (' + q(3).chg + ') — 금 3주 만의 최저, 은 42.31',
         sub: '은 ' + q(1).last + ' · 구리 ' + q(2).last + (cd && cd.krx ? ' · 원화 금 ' + cd.krx.gold : ''),
         note: q(0).chg, up: q(0).up, approval: cp }
     ];
