@@ -945,6 +945,8 @@ html,body{background:#EDF1F5}
   .simWRow{flex-direction:column;align-items:stretch;gap:4px}
   .simWRow .nm{flex:0 0 auto}
   .simWRow .ctl{flex:0 0 auto;width:100%}
+  .miniH{flex-wrap:wrap}
+  .miniH .x{margin-left:auto}
   #mobileTabs{grid-template-columns:repeat(8,1fr);padding-left:4px;padding-right:4px}
   #mobileTabs .mtab{font-size:8.4px}
   #mobileTabs .mtab .i{font-size:16px}
@@ -3619,7 +3621,7 @@ var TVS = (function () {
     else if (st.fx <= -30) wood = '환율 ' + sg(st.fx, 0) + '원 하락이면 달러 추종 성장 자산이 환차손부터 봅니다. 수급은 09:00 수출 잠정치 확인 뒤 판단하세요.';
     else wood = '지금 충격 범위는 성장 자산 비중 ' + ev.highBetaPct.toFixed(1) + '%·포트폴리오 베타 ' + ev.portBeta.toFixed(2) + '로 계획 안입니다. 오늘 수급은 09:00 반도체 수출이 첫 변수입니다.';
     var buffett;
-    if (st.pct <= -5) buffett = '평가손익 ' + sg(st.pct) + '%지만 가중 배당률 ' + ev.wYield.toFixed(2) + '%·연 배당 ' + ws(ev.annualDiv) + '는 그대로 들어옵니다. 가격이 아니라 배당을 보세요.';
+    if (st.pct <= -5) buffett = '평가손익 ' + sg(st.pct) + '%지만 가중 배당률 ' + ev.wYield.toFixed(2) + '%·연 배당 ' + money(Math.round(ev.annualDiv / 10000)) + '만원은 그대로 들어옵니다. 가격이 아니라 배당을 보세요.';
     else if (st.pct >= 5) buffett = '충격만으로 ' + sg(st.pct) + '%라면 가치보다 빨리 오른 자리입니다. 배당률 ' + ev.wYield.toFixed(2) + '%가 유지되는 자산인지부터 확인하세요.';
     else buffett = '충격 손익 ' + sg(st.pct) + '%는 배당률 ' + ev.wYield.toFixed(2) + '%·방어자산 ' + ev.defensePct.toFixed(1) + '%가 받쳐 주는 계획 범위 안입니다.';
     var rchair;
@@ -8384,7 +8386,7 @@ var TVE = window.TVE || {};
   function simShellHtml() {
     var ev = TVS.simEvaluate(simStress);
     return '<div class="placeHero"><div class="em">📊</div><div class="tx">' +
-      '<div class="k">PAPER PORTFOLIO · 16 ASSETS · 3 PRESETS · STRESS TEST</div>' +
+      '<div class="k">PAPER PORTFOLIO · 16 ASSETS · 3 PRESETS</div>' +
       '<div class="a">가상 계좌 평가 <em>오늘 실제 시세·환율·배당률 연동</em></div>' +
       '<div class="b">가상 계좌를 오늘자 실제 시세로 평가하고, 환율·금리·주식시장 충격을 즉시 시뮬레이션합니다. · 기준 ' + esc(ev.asOf || TVS.dateLabel()) + '</div>' +
       '</div></div>' +
@@ -8486,9 +8488,9 @@ var TVE = window.TVE || {};
     simStress = { fx: 0, rate: 0, eq: 0 };
     var ev = TVS.simEvaluate(simStress);
     show({
-      view: 'sim', cls: 'wide', kicker: 'VIRTUAL MARKET SIMULATOR · PAPER PORTFOLIO',
-      title: '📊 모의투자 시뮬레이터 · 가상 시장 연동',
-      sub: TVS.dateLabel() + ' · 실제 시세·환율·배당률 자동 반영 · 가상 계좌 ' + sWonPlain(ev.principal) + ' · 스트레스 테스트 즉시 반영',
+      view: 'sim', cls: 'wide', kicker: 'VIRTUAL MARKET SIMULATOR',
+      title: '📊 모의투자 시뮬레이터',
+      sub: '가상 시장 연동 · ' + TVS.dateLabel() + ' · 실제 시세·환율·배당률 자동 반영 · 가상 계좌 ' + sWonPlain(ev.principal) + ' · 스트레스 테스트 즉시 반영',
       body: simShellHtml(),
       foot: '<button class="btn green" style="flex:1" id="simRebal">🔄 오늘 시세로 리밸런싱</button>' +
         '<button class="btn ghost" id="simResetAll">↩️ 기본 설정</button>',

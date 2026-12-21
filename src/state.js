@@ -450,7 +450,7 @@ var TVS = (function () {
     else if (st.fx <= -30) wood = '환율 ' + sg(st.fx, 0) + '원 하락이면 달러 추종 성장 자산이 환차손부터 봅니다. 수급은 09:00 수출 잠정치 확인 뒤 판단하세요.';
     else wood = '지금 충격 범위는 성장 자산 비중 ' + ev.highBetaPct.toFixed(1) + '%·포트폴리오 베타 ' + ev.portBeta.toFixed(2) + '로 계획 안입니다. 오늘 수급은 09:00 반도체 수출이 첫 변수입니다.';
     var buffett;
-    if (st.pct <= -5) buffett = '평가손익 ' + sg(st.pct) + '%지만 가중 배당률 ' + ev.wYield.toFixed(2) + '%·연 배당 ' + ws(ev.annualDiv) + '는 그대로 들어옵니다. 가격이 아니라 배당을 보세요.';
+    if (st.pct <= -5) buffett = '평가손익 ' + sg(st.pct) + '%지만 가중 배당률 ' + ev.wYield.toFixed(2) + '%·연 배당 ' + money(Math.round(ev.annualDiv / 10000)) + '만원은 그대로 들어옵니다. 가격이 아니라 배당을 보세요.';
     else if (st.pct >= 5) buffett = '충격만으로 ' + sg(st.pct) + '%라면 가치보다 빨리 오른 자리입니다. 배당률 ' + ev.wYield.toFixed(2) + '%가 유지되는 자산인지부터 확인하세요.';
     else buffett = '충격 손익 ' + sg(st.pct) + '%는 배당률 ' + ev.wYield.toFixed(2) + '%·방어자산 ' + ev.defensePct.toFixed(1) + '%가 받쳐 주는 계획 범위 안입니다.';
     var rchair;

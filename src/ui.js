@@ -1217,7 +1217,7 @@
   function simShellHtml() {
     var ev = TVS.simEvaluate(simStress);
     return '<div class="placeHero"><div class="em">📊</div><div class="tx">' +
-      '<div class="k">PAPER PORTFOLIO · 16 ASSETS · 3 PRESETS · STRESS TEST</div>' +
+      '<div class="k">PAPER PORTFOLIO · 16 ASSETS · 3 PRESETS</div>' +
       '<div class="a">가상 계좌 평가 <em>오늘 실제 시세·환율·배당률 연동</em></div>' +
       '<div class="b">가상 계좌를 오늘자 실제 시세로 평가하고, 환율·금리·주식시장 충격을 즉시 시뮬레이션합니다. · 기준 ' + esc(ev.asOf || TVS.dateLabel()) + '</div>' +
       '</div></div>' +
@@ -1319,9 +1319,9 @@
     simStress = { fx: 0, rate: 0, eq: 0 };
     var ev = TVS.simEvaluate(simStress);
     show({
-      view: 'sim', cls: 'wide', kicker: 'VIRTUAL MARKET SIMULATOR · PAPER PORTFOLIO',
-      title: '📊 모의투자 시뮬레이터 · 가상 시장 연동',
-      sub: TVS.dateLabel() + ' · 실제 시세·환율·배당률 자동 반영 · 가상 계좌 ' + sWonPlain(ev.principal) + ' · 스트레스 테스트 즉시 반영',
+      view: 'sim', cls: 'wide', kicker: 'VIRTUAL MARKET SIMULATOR',
+      title: '📊 모의투자 시뮬레이터',
+      sub: '가상 시장 연동 · ' + TVS.dateLabel() + ' · 실제 시세·환율·배당률 자동 반영 · 가상 계좌 ' + sWonPlain(ev.principal) + ' · 스트레스 테스트 즉시 반영',
       body: simShellHtml(),
       foot: '<button class="btn green" style="flex:1" id="simRebal">🔄 오늘 시세로 리밸런싱</button>' +
         '<button class="btn ghost" id="simResetAll">↩️ 기본 설정</button>',
