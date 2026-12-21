@@ -450,9 +450,9 @@ var TVS = (function () {
         ? '환율 ' + sg(st.fx, 0) + '원 상승은 나스닥·반도체(달러 추종 ' + ev.highBetaPct.toFixed(1) + '%)에 환차익으로 먼저 반영됩니다.'
         : '환율 ' + sg(st.fx, 0) + '원 상승 — 성장 자산 비중은 ' + ev.highBetaPct.toFixed(1) + '%로 낮고, 달러 자산 ' + ev.usdPct.toFixed(1) + '%가 환차익을 대신 받습니다.';
     else if (st.fx <= -30) wood = ev.highBetaPct >= 1
-        ? '환율 ' + sg(st.fx, 0) + '원 하락이면 달러 추종 성장 자산이 환차손부터 봅니다. 수급은 09:00 수출 잠정치 확인 뒤 판단하세요.'
+        ? '환율 ' + sg(st.fx, 0) + '원 하락이면 달러 추종 성장 자산이 환차손부터 봅니다. 수급은 12/23 11월 PCE와 12/22 회담 확인 뒤 판단하세요.'
         : '환율 ' + sg(st.fx, 0) + '원 하락이면 달러 자산 ' + ev.usdPct.toFixed(1) + '%가 환차손부터 봅니다. 성장 자산 비중은 ' + ev.highBetaPct.toFixed(1) + '%입니다.';
-    else wood = '지금 충격 범위는 성장 자산 비중 ' + ev.highBetaPct.toFixed(1) + '%·포트폴리오 베타 ' + ev.portBeta.toFixed(2) + '로 계획 안입니다. 오늘 수급은 09:00 반도체 수출이 첫 변수입니다.';
+    else wood = '지금 충격 범위는 성장 자산 비중 ' + ev.highBetaPct.toFixed(1) + '%·포트폴리오 베타 ' + ev.portBeta.toFixed(2) + '로 계획 안입니다. 오늘 수급은 기관 +1조2,962억·외국인 12거래일 연속 순매도였고, 12/23 11월 PCE가 다음 변수입니다.';
     var buffett;
     if (st.pct <= -5) buffett = '평가손익 ' + sg(st.pct) + '%지만 가중 배당률 ' + ev.wYield.toFixed(2) + '%·연 배당 ' + money(Math.round(ev.annualDiv / 10000)) + '만원은 그대로 들어옵니다. 가격이 아니라 배당을 보세요.';
     else if (st.pct >= 5) buffett = '충격만으로 ' + sg(st.pct) + '%라면 가치보다 빨리 오른 자리입니다. 배당률 ' + ev.wYield.toFixed(2) + '%가 유지되는 자산인지부터 확인하세요.';
