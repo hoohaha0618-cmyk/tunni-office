@@ -1074,7 +1074,7 @@
   function simPriceTxt(a) {
     if (!a) return '';
     if (a.quote === 'USD') return '$' + (a.price >= 1000 ? money(Math.round(a.price)) : a.price.toFixed(2));
-    if (a.quote === 'JPY') return money(Math.round(a.fxRate * 10) / 10) + '원/¥';
+    if (a.quote === 'JPY') return money(Math.round(a.krwPrice)) + '원/100¥';
     if (a.id === 'GOLD' || a.id === 'SILVER') return (a.id === 'SILVER' ? a.price.toFixed(1) : money(Math.round(a.price))) + '원/g';
     return money(Math.round(a.price)) + '원';
   }
@@ -1168,7 +1168,10 @@
   function simStressOutHtml(ev) {
     var st = ev.st, cls = st.delta > 0 ? 'up' : st.delta < 0 ? 'down' : '';
     var bufTxt;
-    if (st.riskDelta < 0 && st.defDelta > 0) bufTxt = '위험자산 손실의 <b>' + st.buffer.toFixed(0) + '%</b> 상쇄 — 방어자산이 ' + sWon(st.defDelta) + ' 버텼습니다';
+    if (st.riskDelta < 0 && st.defDelta > 0) {
+      if (st.buffer >= 100) bufTxt = '위험자산 손실 ' + sWon(st.riskDelta) + '를 모두 상쇄하고도 ' + sWon(st.delta) + ' 남았습니다';
+      else bufTxt = '위험자산 손실의 <b>' + st.buffer.toFixed(0) + '%</b> 상쇄 — 방어자산이 ' + sWon(st.defDelta) + ' 버텼습니다';
+    }
     else if (st.defDelta > 0) bufTxt = '방어 자산이 <b>' + sWon(st.defDelta) + '</b> 더했습니다';
     else if (st.defDelta < 0) bufTxt = '방어 자산도 ' + sWon(st.defDelta) + ' — 금리·환율 충격이 컸습니다';
     else bufTxt = '충격 없는 기준 상태 — 슬라이더를 움직여 보세요';
@@ -1179,7 +1182,7 @@
       '<div class="c"><div class="l">충격 전 대비</div><div class="v ' + cls + '">' + sPct(st.pct, 2) + '</div></div>' +
       '<div class="c"><div class="l">방어 자산 비중</div><div class="v">' + st.defPct.toFixed(1) + '%</div></div>' +
       '<div class="c"><div class="l">방어 자산 손익</div><div class="v ' + (st.defDelta > 0 ? 'up' : st.defDelta < 0 ? 'down' : '') + '">' + sWon(st.defDelta) + '</div></div>' +
-      '<div class="c"><div class="l">민감도 (금리 1%p↑ · β)</div><div class="v">' + sPct(ev.portRate) + '% · ' + ev.portBeta.toFixed(2) + '</div></div>' +
+      '<div class="c"><div class="l">민감도 (금리 1%p↑ · β)</div><div class="v">' + sPct(ev.portRate) + ' · ' + ev.portBeta.toFixed(2) + '</div></div>' +
       '</div>' +
       '<div class="simBuf">🛡️ <b>방어 자산(달러·SGOV·금) 완충</b> — ' + bufTxt + '</div>' +
       '<div class="simBuf why">💱 원·달러 ' + (ev.fx.usd + st.fx).toFixed(1) + '원 (기준 ' + ev.fx.usd + ') · 원·엔 ' + (ev.fx.jpy + st.fx * 0.5).toFixed(1) + '원 (기준 ' + ev.fx.jpy + ') · 배당 ' + sWonPlain(ev.annualDiv) + '은 시세 충격과 별개로 그대로 가정</div>' +
@@ -1198,7 +1201,7 @@
     var h = '<div class="simTblWrap"><table class="simTbl"><tr><th>자산</th><th class="rt">비중</th><th class="rt">평가금액</th><th class="rt">연 배당</th></tr>';
     rows.forEach(function (r) {
       var a = r.a;
-      h += '<tr><td><div class="an"><span class="e">' + a.emoji + '</span><div><b>' + esc(a.name) + '</b><small>' + simPriceTxt(a) + ' → ' + sWonPlain(a.krwPrice) + ' · ' + simUnitTxt(a, r.units) + '</small></div></div></td>' +
+      h += '<tr><td><div class="an"><span class="e">' + a.emoji + '</span><div><b>' + esc(a.name) + '</b><small>' + (a.quote === 'JPY' ? sWonPlain(a.krwPrice) + ' / 100¥' : simPriceTxt(a) + ' → ' + sWonPlain(a.krwPrice)) + ' · ' + simUnitTxt(a, r.units) + '</small></div></div></td>' +
         '<td class="rt"><b>' + r.weight + '%</b><small>현재 ' + r.curPct.toFixed(1) + '%</small></td>' +
         '<td class="rt"><b>' + sWonPlain(r.value) + '</b></td>' +
         '<td class="rt"><b>' + sWonPlain(r.annualDiv) + '</b><small>' + r.yieldPct.toFixed(2) + '%</small></td></tr>';
@@ -1214,9 +1217,9 @@
   function simShellHtml() {
     var ev = TVS.simEvaluate(simStress);
     return '<div class="placeHero"><div class="em">📊</div><div class="tx">' +
-      '<div class="k">VIRTUAL MARKET SIMULATOR · PAPER PORTFOLIO</div>' +
-      '<div class="a">모의투자 시뮬레이터 <em>가상 계좌 · 실제 시세 연동</em></div>' +
-      '<div class="b">오늘자 실제 시세·환율·배당률로 가상 계좌를 평가하고, 환율·금리·주식시장 충격을 즉시 시뮬레이션합니다. · 기준 ' + esc(ev.asOf || TVS.dateLabel()) + '</div>' +
+      '<div class="k">PAPER PORTFOLIO · 16 ASSETS · 3 PRESETS · STRESS TEST</div>' +
+      '<div class="a">가상 계좌 평가 <em>오늘 실제 시세·환율·배당률 연동</em></div>' +
+      '<div class="b">가상 계좌를 오늘자 실제 시세로 평가하고, 환율·금리·주식시장 충격을 즉시 시뮬레이션합니다. · 기준 ' + esc(ev.asOf || TVS.dateLabel()) + '</div>' +
       '</div></div>' +
       '<div class="miniH">💵 가상 시드머니<span class="sp"></span><span class="x">기본 1억 원 · 이 기기에만 저장</span></div>' +
       '<div class="simSeed" id="simSeed"></div>' +
