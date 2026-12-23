@@ -227,7 +227,7 @@ var TVS = (function () {
     return parseFloat(t);
   }
   function simFx() {
-    var usd = 1338.9, jpy = 831.71;
+    var usd = 1337.1, jpy = 826.2;
     try { if (BOND && BOND.fx && BOND.fx.usd && isFinite(+BOND.fx.usd.value)) usd = +BOND.fx.usd.value; } catch (e) { }
     try { if (BOND && BOND.fx && BOND.fx.jpy && isFinite(+BOND.fx.jpy.value)) jpy = +BOND.fx.jpy.value; } catch (e) { }
     return { usd: usd, jpy: jpy };
@@ -450,9 +450,9 @@ var TVS = (function () {
         ? '환율 ' + sg(st.fx, 0) + '원 상승은 나스닥·반도체(달러 추종 ' + ev.highBetaPct.toFixed(1) + '%)에 환차익으로 먼저 반영됩니다.'
         : '환율 ' + sg(st.fx, 0) + '원 상승 — 성장 자산 비중은 ' + ev.highBetaPct.toFixed(1) + '%로 낮고, 달러 자산 ' + ev.usdPct.toFixed(1) + '%가 환차익을 대신 받습니다.';
     else if (st.fx <= -30) wood = ev.highBetaPct >= 1
-        ? '환율 ' + sg(st.fx, 0) + '원 하락이면 달러 추종 성장 자산이 환차손부터 봅니다. 수급은 오늘 22:30 11월 PCE와 11:00 한은 금융안정보고서 확인 뒤 판단하세요.'
+        ? '환율 ' + sg(st.fx, 0) + '원 하락이면 달러 추종 성장 자산이 환차손부터 봅니다. 수급은 5,312.77(12/23 고가) 돌파와 외국인 이틀째 현물 순매수 확인 뒤 판단하세요.'
         : '환율 ' + sg(st.fx, 0) + '원 하락이면 달러 자산 ' + ev.usdPct.toFixed(1) + '%가 환차손부터 봅니다. 성장 자산 비중은 ' + ev.highBetaPct.toFixed(1) + '%입니다.';
-    else wood = '지금 충격 범위는 성장 자산 비중 ' + ev.highBetaPct.toFixed(1) + '%·포트폴리오 베타 ' + ev.portBeta.toFixed(2) + '로 계획 안입니다. 12/23 수급은 기관 +1조122억(미래대응기금)·외국인 +2,146억(14거래일 만에 순매수 전환)·개인 −1조2,288억이었고, 코스피 +0.97%·삼성전자 +1.06%·SK하이닉스 −0.42%로 마감했습니다. 오늘 22:30 11월 PCE가 다음 변수입니다.';
+    else wood = '지금 충격 범위는 성장 자산 비중 ' + ev.highBetaPct.toFixed(1) + '%·포트폴리오 베타 ' + ev.portBeta.toFixed(2) + '로 계획 안입니다. 12/23 뉴욕은 다우 +0.65%·나스닥 +1.14%·SOX +1.75%로 반등했고 12/24 06:00 야간선물 802.70(+1.58%)·NXT 삼성전자 184,300(+1.94%)·SK하이닉스 1,201,000(+2.04%)입니다. 외국인 순매수(+2,146억)는 NXT 편중이라 이틀째 현물 매수를 확인한 뒤 움직입니다.';
     var buffett;
     if (st.pct <= -5) buffett = '평가손익 ' + sg(st.pct) + '%지만 가중 배당률 ' + ev.wYield.toFixed(2) + '%·연 배당 ' + money(Math.round(ev.annualDiv / 10000)) + '만원은 그대로 들어옵니다. 가격이 아니라 배당을 보세요.';
     else if (st.pct >= 5) buffett = '충격만으로 ' + sg(st.pct) + '%라면 가치보다 빨리 오른 자리입니다. 배당률 ' + ev.wYield.toFixed(2) + '%가 유지되는 자산인지부터 확인하세요.';
@@ -555,11 +555,11 @@ var TVS = (function () {
         sub: '서울·경기 12개 단지 국토부 실거래 4단계 평가 완료',
         approval: rp },
       { id: 'bond', emoji: '🏦', name: '채권·외환 데스크',
-        headline: '달러는 4.26% 이자, 엔은 831.7원 2차까지 — 미 10년 5.01%·국고10년 3.68% · 오늘 22:30 PCE 대기',
-        sub: '미 10년 5.01%(−0.2bp)·2년 4.84%·10−2 16.8bp(12/22 뉴욕, 12/23 아시아 5.02%) · 국고 10년 3.68%·3년 3.48%(12/23 마감) · 원·달러 1,338.9원(15:30, −0.4원)·원·엔 831.71원(BOJ 1.50% 적용) · 달러인덱스 106.314 · 코스피 5,173.41(−2.21%)',
+        headline: '달러는 4.26% 이자, 엔은 826.2원 2차까지 — 미 10년 5.02%·국고10년 3.68% · 근원 PCE 3.4%·1월 인상 85%',
+        sub: '미 10년 5.02%(+1.3bp)·2년 4.86%(+1.6bp)·10−2 16.3bp(12/23 뉴욕) · 국고 10년 3.68%·3년 3.48%(12/23 마감) · 원·달러 1,337.1원(08:30, −1.8원)·원·엔 826.2원(BOJ 1.50% 적용) · 달러인덱스 106.42 · 코스피 5,223.44(+0.97%)',
         approval: bp },
       { id: 'cmdty', emoji: '🪙', name: '원자재 본부',
-        headline: '금 ' + q(0).last + ' 고점 대비 ' + (lv[0] ? lv[0].from : '') + ' · WTI ' + q(3).last + ' (' + q(3).chg + ') — 금 3,592달러·은 41.15',
+        headline: '금 ' + q(0).last + ' 고점 대비 ' + (lv[0] ? lv[0].from : '') + ' · WTI ' + q(3).last + ' (' + q(3).chg + ') — 금 3,619달러·은 41.81',
         sub: '은 ' + q(1).last + ' · 구리 ' + q(2).last + (cd && cd.krx ? ' · 원화 금 ' + cd.krx.gold : ''),
         note: q(0).chg, up: q(0).up, approval: cp }
     ];
