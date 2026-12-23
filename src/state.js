@@ -227,7 +227,7 @@ var TVS = (function () {
     return parseFloat(t);
   }
   function simFx() {
-    var usd = 1336.8, jpy = 827.5;
+    var usd = 1338.9, jpy = 831.71;
     try { if (BOND && BOND.fx && BOND.fx.usd && isFinite(+BOND.fx.usd.value)) usd = +BOND.fx.usd.value; } catch (e) { }
     try { if (BOND && BOND.fx && BOND.fx.jpy && isFinite(+BOND.fx.jpy.value)) jpy = +BOND.fx.jpy.value; } catch (e) { }
     return { usd: usd, jpy: jpy };
@@ -452,7 +452,7 @@ var TVS = (function () {
     else if (st.fx <= -30) wood = ev.highBetaPct >= 1
         ? '환율 ' + sg(st.fx, 0) + '원 하락이면 달러 추종 성장 자산이 환차손부터 봅니다. 수급은 오늘 22:30 11월 PCE와 11:00 한은 금융안정보고서 확인 뒤 판단하세요.'
         : '환율 ' + sg(st.fx, 0) + '원 하락이면 달러 자산 ' + ev.usdPct.toFixed(1) + '%가 환차손부터 봅니다. 성장 자산 비중은 ' + ev.highBetaPct.toFixed(1) + '%입니다.';
-    else wood = '지금 충격 범위는 성장 자산 비중 ' + ev.highBetaPct.toFixed(1) + '%·포트폴리오 베타 ' + ev.portBeta.toFixed(2) + '로 계획 안입니다. 12/22 수급은 외국인 −1조1,359억(13거래일 연속 순매도)·개인 +1조45억이었고, 코스피 −2.21%·삼성전자 −3.61%·SK하이닉스 −5.21%로 마감했습니다. 간밤 뉴욕은 SOX −4.57%·엔비디아 −4.60%로 약세 마감했고, 12/23 야간선물 784.05(−0.18%)·오늘 22:30 11월 PCE가 다음 변수입니다.';
+    else wood = '지금 충격 범위는 성장 자산 비중 ' + ev.highBetaPct.toFixed(1) + '%·포트폴리오 베타 ' + ev.portBeta.toFixed(2) + '로 계획 안입니다. 12/23 수급은 기관 +1조122억(미래대응기금)·외국인 +2,146억(14거래일 만에 순매수 전환)·개인 −1조2,288억이었고, 코스피 +0.97%·삼성전자 +1.06%·SK하이닉스 −0.42%로 마감했습니다. 오늘 22:30 11월 PCE가 다음 변수입니다.';
     var buffett;
     if (st.pct <= -5) buffett = '평가손익 ' + sg(st.pct) + '%지만 가중 배당률 ' + ev.wYield.toFixed(2) + '%·연 배당 ' + money(Math.round(ev.annualDiv / 10000)) + '만원은 그대로 들어옵니다. 가격이 아니라 배당을 보세요.';
     else if (st.pct >= 5) buffett = '충격만으로 ' + sg(st.pct) + '%라면 가치보다 빨리 오른 자리입니다. 배당률 ' + ev.wYield.toFixed(2) + '%가 유지되는 자산인지부터 확인하세요.';
@@ -555,11 +555,11 @@ var TVS = (function () {
         sub: '서울·경기 12개 단지 국토부 실거래 4단계 평가 완료',
         approval: rp },
       { id: 'bond', emoji: '🏦', name: '채권·외환 데스크',
-        headline: '달러는 4.26% 이자, 엔은 827.5원 2차까지 — 미 10년 5.01%·국고10년 3.65% · 오늘 22:30 PCE 대기',
-        sub: '미 10년 5.01%(−0.2bp)·2년 4.84%·10−2 16.8bp(12/22 마감) · 국고 10년 3.65%·3년 3.49%(12/22 마감) · 원·달러 1,336.8원(08:27, NDF 1M 1,336.4원)·원·엔 827.5원(BOJ 1.50% 적용) · 달러인덱스 106.134 · 코스피 5,173.41(−2.21%)',
+        headline: '달러는 4.26% 이자, 엔은 831.7원 2차까지 — 미 10년 5.01%·국고10년 3.68% · 오늘 22:30 PCE 대기',
+        sub: '미 10년 5.01%(−0.2bp)·2년 4.84%·10−2 16.8bp(12/22 뉴욕, 12/23 아시아 5.02%) · 국고 10년 3.68%·3년 3.48%(12/23 마감) · 원·달러 1,338.9원(15:30, −0.4원)·원·엔 831.71원(BOJ 1.50% 적용) · 달러인덱스 106.314 · 코스피 5,173.41(−2.21%)',
         approval: bp },
       { id: 'cmdty', emoji: '🪙', name: '원자재 본부',
-        headline: '금 ' + q(0).last + ' 고점 대비 ' + (lv[0] ? lv[0].from : '') + ' · WTI ' + q(3).last + ' (' + q(3).chg + ') — 금 3,607달러·은 41.81',
+        headline: '금 ' + q(0).last + ' 고점 대비 ' + (lv[0] ? lv[0].from : '') + ' · WTI ' + q(3).last + ' (' + q(3).chg + ') — 금 3,592달러·은 41.15',
         sub: '은 ' + q(1).last + ' · 구리 ' + q(2).last + (cd && cd.krx ? ' · 원화 금 ' + cd.krx.gold : ''),
         note: q(0).chg, up: q(0).up, approval: cp }
     ];
