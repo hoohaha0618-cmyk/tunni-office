@@ -262,7 +262,7 @@
           '<div class="am' + (f.up ? '' : ' down') + '">' + f.amt + '</div></div>' +
           '<div style="font-size:9px;color:#7C8B85;margin:-3px 0 7px 105px">' + esc(f.msg) + '</div>';
       }).join('') +
-      '<div class="miniH">🔎 주도 종목 · 현재가<span class="sp"></span><span class="x">국내 12/24 종가(15:30) · 미국 12/23 마감 · 12/24 16:00 마감</span></div>' +
+      '<div class="miniH">🔎 주도 종목 · 현재가<span class="sp"></span><span class="x">국내 12/24 종가(15:30) · 미국 12/24 조기폐장 마감 · 12/25 휴장</span></div>' +
       '<table class="stkTable"><tr><th>종목</th><th>시장</th><th>현재가</th><th>등락</th></tr>' +
       md.stocks.map(function (s) {
         return '<tr><td><b>' + s.name + '</b><br><span class="cd">' + s.code + ' · ' + s.tag + '</span></td>' +
@@ -734,7 +734,7 @@
           '<td>' + r.diff + '</td><td><span class="vbadge ' + (r.cheap ? 'v2' : 'v4') + ' mini">' + (r.cheap ? '싸다' : '비싸다') + '</span></td></tr>';
       }).join('') + '</table>' +
       '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 원·달러는 10년 평균보다 ' + esc(b.fx.usd.pos10) + ', 5년 평균보다는 ' + esc(b.fx.usd.pos5) + '이고, 원·엔은 10년 평균 대비 ' + esc(b.fx.jpy.pos10) + '·5년 평균 대비 ' + esc(b.fx.jpy.pos5) + '입니다. 평균으로 되돌아갈 여지가 큰 쪽은 엔입니다. “달러를 사서 평균만 올라도 버는” 자리는 지금 달러가 아니라 엔입니다.</div>' +
-      '<div class="miniH">📑 채권 상품 — 이자와 듀레이션<span class="sp"></span><span class="x">iShares 12/23 · KRX 12/24 마감(15:30) · 12/24 16:00 마감</span></div>' +
+      '<div class="miniH">📑 채권 상품 — 이자와 듀레이션<span class="sp"></span><span class="x">iShares 12/24 · KRX 12/24 마감(15:30) · 12/25 휴장</span></div>' +
       '<table class="stkTable"><tr><th>상품</th><th>시장</th><th>가격</th><th>수익률</th><th>듀레이션</th></tr>' +
       b.products.map(function (p) {
         return '<tr><td><b>' + p.name + '</b><br><span class="cd">' + esc(p.note) + '</span></td>' +
@@ -823,7 +823,7 @@
           '<td>' + esc(r.high) + '</td><td class="' + (r.cheap ? 'up' : 'down') + '">' + esc(r.now) + '</td>' +
           '<td class="down">' + esc(r.from) + '</td><td class="' + (String(r.year).charAt(0) === '−' || String(r.year).charAt(0) === '-' ? 'down' : 'up') + '">' + esc(r.year) + '</td></tr>';
       }).join('') + '</table>' +
-      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 고점 대비 낙폭이 크다는 것과 지금이 바닥이라는 것은 다릅니다. 금·은은 금리와 달러(미 10년 5.02%, 실질 2.84%, 달러인덱스 106.26)가, 구리는 LME 재고(349,800t·12,000달러 회복)와 중국 수입 흐름이, 유가는 공급(트럼프 호르무즈 통항 정상화 발언·러·우 크리스마스 휴전·EIA 원유 재고 +82.8만 배럴·정제유 +166만·후티의 사우디 아람코 시설 공격 지속·12/24 美 조기폐장)이 방향을 정합니다.</div>' +
+      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 고점 대비 낙폭이 크다는 것과 지금이 바닥이라는 것은 다릅니다. 금·은은 금리와 달러(미 10년 5.031%, 실질 2.84%, 달러인덱스 106.06)가, 구리는 LME 재고(349,800t·11,899.50달러)와 중국 수입 흐름이, 유가는 공급(트럼프 대이란 즉각 조치 부인·러·우 크리스마스 휴전·EIA 원유 재고 +82.8만 배럴·UKMTO 오만 유조선 2척 피격·12/25 휴장)이 방향을 정합니다.</div>' +
       '<div class="cmdDrv">' + c.drivers.map(function (d) {
         return '<div class="pat"><div class="en">' + d.emoji + ' ' + esc(d.k) + '<br><b>' + esc(d.v) + '</b></div>' +
           '<div class="ko">' + esc(d.d) + '</div></div>';
@@ -849,7 +849,7 @@
       '<ul>' + c.report.insights.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<div class="actionBox">🎯 <b>오늘의 액션</b> · ' + esc(c.report.action) + '</div>' +
       '<div class="riskBox"><b>⚠️ 리스크</b><br>' + c.report.risks.map(esc).join('<br>') + '</div></div>' +
-      '<div class="miniH">🧷 원자재 상품 — 국내 상장<span class="sp"></span><span class="x">국내 12/24 종가(15:30) · 미국 12/23 마감 · 12/24 16:00 마감</span></div>' +
+      '<div class="miniH">🧷 원자재 상품 — 국내 상장<span class="sp"></span><span class="x">국내 12/24 종가(15:30) · 미국 12/24 조기폐장 마감 · 12/25 휴장</span></div>' +
       '<table class="stkTable"><tr><th>상품</th><th>시장</th><th>가격</th><th>비고</th></tr>' +
       c.products.map(function (p) {
         return '<tr><td><b>' + esc(p.name) + '</b></td><td><span class="tag">' + esc(p.mkt) + '</span></td>' +
