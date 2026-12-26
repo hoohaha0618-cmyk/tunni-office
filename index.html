@@ -569,6 +569,57 @@ input,textarea,select{font-family:inherit;color:inherit}
 .valRows .l{font-size:8.8px;font-weight:900;color:var(--muted)}
 .valRows .v{font-size:10px;font-weight:800;color:var(--ink);line-height:1.35}
 
+/* ===== 🗺️ 지역 히트맵 (바둑판 지도) ===== */
+.heatCard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 14px 12px;margin-top:10px;box-shadow:0 8px 26px rgba(24,40,50,.07)}
+.heatHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.heatTt{min-width:0;flex:1 1 240px}
+.heatKick{font-size:9.4px;font-weight:900;letter-spacing:.1em;color:#3E6B8A}
+.heatTitle{font-size:20px;font-weight:900;letter-spacing:-.03em;line-height:1.22;margin-top:4px;color:#16232B}
+.heatTitle em{font-style:normal;color:#C2553C}
+.heatSub{font-size:10.4px;color:#5B6B73;margin-top:5px;line-height:1.5;word-break:keep-all}
+.heatToggle{display:inline-flex;background:#EEF3F6;border:1px solid rgba(21,45,57,.10);border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}
+.heatToggle button{font-size:10.2px;font-weight:900;padding:7px 11px;border-radius:999px;color:#54666F;white-space:nowrap;transition:background .15s,color .15s}
+.heatToggle button:hover{color:#162D3B}
+.heatToggle button.on{background:#162D3B;color:#F2F8FA;box-shadow:0 3px 8px rgba(16,40,56,.28)}
+.heatGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:80px;gap:6px;max-width:640px;margin:14px auto 0}
+.hmTile{position:relative;border-radius:10px;padding:4px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;cursor:pointer;border:1.5px solid transparent;transition:transform .12s,box-shadow .12s;overflow:hidden;min-width:0}
+.hmTile .hn{font-size:10.6px;font-weight:800;line-height:1.12;letter-spacing:-.02em;opacity:.94;word-break:keep-all;max-width:100%}
+.hmTile .hv{font-size:20px;font-weight:900;line-height:1.02;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hmTile .hs{font-size:9.2px;font-weight:800;line-height:1.1;opacity:.9;white-space:nowrap}
+.hmTile.k0{background:#DDE8EA;color:#183541}
+.hmTile.k1{background:#AFC8D0;color:#12303C}
+.hmTile.k2{background:#6A99A3;color:#0B2530}
+.hmTile.k3{background:#36626F;color:#F4FAFC}
+.hmTile.k4{background:#162D3B;color:#F4FAFC}
+.hmTile:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(16,40,56,.22)}
+.hmTile.on{z-index:2;box-shadow:0 0 0 2.5px #F0B45C,0 0 0 4px rgba(240,180,92,.35),0 8px 18px rgba(16,40,56,.28);transform:translateY(-1px)}
+.hmTile.on:after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#F0B45C;box-shadow:0 0 0 2px rgba(240,180,92,.3)}
+.heatFoot{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;margin-top:12px;flex-wrap:wrap}
+.hleg{flex:0 0 auto;min-width:150px}
+.hlegT{font-size:9.4px;font-weight:900;color:#2A3D47;letter-spacing:.02em}
+.hlegT i{font-style:normal;font-weight:800;color:#7C8C94;margin-left:3px}
+.hlegI{display:flex;align-items:center;gap:6px;font-size:9.8px;font-weight:700;color:#3E525C;margin-top:4px;line-height:1.2}
+.hlegI i{width:12px;height:12px;border-radius:3px;flex:0 0 auto}
+.hlegI i.k0{background:#DDE8EA}.hlegI i.k1{background:#AFC8D0}.hlegI i.k2{background:#6A99A3}.hlegI i.k3{background:#36626F}.hlegI i.k4{background:#162D3B}
+.hsum{flex:1 1 280px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hsumI{min-width:0}
+.hsumI span{display:block;font-size:9.6px;font-weight:900;color:#C2553C;letter-spacing:.01em}
+.hsumI b{display:block;font-size:11.6px;font-weight:900;color:#16232B;margin-top:1px;line-height:1.25}
+.hsumI i{display:block;font-style:normal;font-size:9.6px;font-weight:700;color:#5B6B73;margin-top:1px;line-height:1.3}
+.hnote{font-size:8.8px;line-height:1.55;color:#8A989F;margin-top:11px;border-top:1px solid var(--line);padding-top:8px;word-break:keep-all}
+.hmDetail{margin-top:8px;background:#fff;border:1px solid rgba(21,45,57,.12);border-left:4px solid #36626F;border-radius:14px;padding:11px 12px}
+.hmdEmpty{font-size:10.4px;color:var(--muted);text-align:center;padding:10px 0}
+.hmdTop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hmdNm{font-size:13px;font-weight:900;line-height:1.25}
+.hmdNm span{display:block;font-size:9.6px;font-weight:700;color:var(--muted);margin-top:2px}
+.hmdCells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.hmdCells div{background:#F4F7F8;border:1px solid rgba(21,45,57,.08);border-radius:9px;padding:6px 7px;min-width:0}
+.hmdCells i{display:block;font-style:normal;font-size:8.4px;font-weight:900;color:#7C8C94;letter-spacing:.03em}
+.hmdCells b{display:block;font-size:10.4px;font-weight:900;color:#16232B;margin-top:2px;line-height:1.3;word-break:keep-all}
+.hmdLine{font-size:10.4px;line-height:1.55;color:var(--ink2);margin-top:8px;word-break:keep-all}
+.hmdLine b{color:#16232B}
+.hmdMore{font-size:9.4px;font-weight:800;color:#3E6B8A;margin-top:6px}
+
 /* ===== 채권·외환 데스크 ===== */
 .bondRates{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
 .bondRate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px}
@@ -749,6 +800,24 @@ input,textarea,select{font-family:inherit;color:inherit}
   .staffHero img{width:70px;height:70px;border-radius:18px}
   .toast{bottom:calc(var(--mnav-total) + 14px)}
   .briefSummary{grid-template-columns:repeat(3,1fr)}
+  /* 🗺️ 지역 히트맵 모바일 */
+  .heatCard{padding:12px 10px 10px;border-radius:16px}
+  .heatTitle{font-size:17px}
+  .heatSub{font-size:9.8px}
+  .heatToggle button{font-size:9.6px;padding:6px 9px}
+  .heatGrid{grid-auto-rows:58px;gap:4px;max-width:none;margin-top:10px}
+  .hmTile{border-radius:8px;padding:3px 2px}
+  .hmTile .hn{font-size:8.4px}
+  .hmTile .hv{font-size:15px}
+  .hmTile .hs{font-size:7.6px}
+  .heatFoot{gap:10px}
+  .hsum{flex:1 1 100%;grid-template-columns:1fr;gap:6px}
+  .hsumI{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .hsumI span{flex:0 0 auto}
+  .hsumI b{flex:0 0 auto;margin-top:0}
+  .hsumI i{margin-top:0}
+  .hmdCells{grid-template-columns:1fr 1fr}
+  .hnote{font-size:8.4px}
 }
 @media (max-width:420px){
   .sh-title{font-size:16px}
@@ -3651,7 +3720,7 @@ var TVS = (function () {
       history: [],
       etf: { tier: 'mid', principal: 30000, target: 150, plan: null, planApproved: null },
       plans: { stock: null, etf: null, re: null, bond: null, cmdty: null },
-      re: { region: 'all', pick: null },
+      re: { region: 'all', pick: null, heat: 'score' },
       stock: { memo: '' },
       ceoMemo: [],
       sim: simSeed(),
@@ -3670,6 +3739,8 @@ var TVS = (function () {
   if (!S.etf) S.etf = seed().etf;
   if (!S.plans) S.plans = { stock: null, etf: (S.etf && S.etf.plan) || null, re: null, bond: null, cmdty: null };
   if (!S.re) S.re = seed().re;
+  /* 🗺️ 지역 히트맵 보기 전환값 — 없으면 기본 '저평가 점수' */
+  if (S.re.heat !== 'pps' && S.re.heat !== 'score') S.re.heat = 'score';
   if (!S.history) S.history = [];
   /* 4번째 데스크(채권·외환) 추가 전에 저장된 상태에도 자리를 만든다 */
   if (!S.approvals.bond) S.approvals.bond = { date: null, status: 'pending', memo: '', plan: null };
@@ -8177,6 +8248,7 @@ var TVE = window.TVE || {};
     var pick = re.pick ? TVS.complexById(re.pick) : null;
     if (pick && re.region !== 'all' && pick.region !== re.region) pick = null;
     if (!pick && list.length) pick = list[0];
+    if (pick && TVS.S.re.pick !== pick.id) TVS.setRe({ pick: pick.id });
     var ap = TVS.approvalOf('re');
     var body =
       '<div class="placeHero"><div class="em">🏢</div><div class="tx">' +
@@ -8184,6 +8256,8 @@ var TVE = window.TVE || {};
       '<div class="a">부동산 본부 <em>시세 → 실질손익 → 타이밍 → 매도/보유</em></div>' +
       '<div class="b">카리나 의장 · 민주 · 제나 — 서울·경기 6개 지역 12개 단지를 <b>저평가 진단 + 4단계</b>로 평가해 의장이 대표님께 보고합니다.</div>' +
       '</div></div>' +
+      '<div class="heatCard" id="heatCard">' + heatInnerHtml() + '</div>' +
+      '<div class="hmDetail" id="hmDetail">' + hmDetailHtml() + '</div>' +
       valueTopHtml() +
       '<div class="miniH">🗺️ 지역 선택<span class="sp"></span><span class="x" id="regionNote">' + esc((RE_REGIONS.filter(function (r) { return r.id === re.region; })[0] || RE_REGIONS[0]).note) + '</span></div>' +
       '<div class="regionChips">' + RE_REGIONS.map(function (r) {
@@ -8202,10 +8276,177 @@ var TVE = window.TVE || {};
         '<button class="btn ghost" data-go="etf">💰 ETF 본부</button>',
       after: function () {
         bindRegion(pick);
+        bindHeat();
         bindTopCx();
         bindApproval('re');
         bindFoot();
       }
+    });
+  }
+  /* ============================================================
+     🗺️ 지역 히트맵 (바둑판 지도) — 부동산 본부
+     · 모든 숫자는 data.js의 RE_COMPLEXES · RE_VALUE에서 그대로 읽는다
+     · 위치: 5열 × 4행 단순화 지도 (위=서울 → 아래=수원, 왼쪽=광명·안양 → 오른쪽=분당)
+     ============================================================ */
+  var RE_HEAT_POS = {
+    mullae: [2, 1], yeouido: [3, 1],
+    cheolsan: [1, 2], summit: [2, 2], weberfield: [3, 2], gwacheonjai: [4, 2], seohyun: [5, 2],
+    saetbyeol: [2, 3], mokryun: [3, 3], jeongdeun: [5, 3],
+    hwaseo: [3, 4], gwanggyo: [4, 4]
+  };
+  var RE_HEAT_SHORT = {
+    mullae: '문래자이', yeouido: '여의도 시범', cheolsan: '철산 자이', summit: '광명 써밋',
+    weberfield: '과천 위버필드', gwacheonjai: '과천자이', seohyun: '서현 시범삼성',
+    saetbyeol: '범계 샛별', mokryun: '평촌 목련5', jeongdeun: '정든 2단지',
+    hwaseo: '화서 푸르지오', gwanggyo: '광교 힐스'
+  };
+  function hmMinus(s) { return String(s == null ? '' : s).replace(/[−–—]/g, '-'); }
+  function hmComma(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  /* 소수 첫째 자리까지만 — 15.0% → 15%, 45.8% 그대로 */
+  function hmAbs(v) { return String(Math.round(Math.abs(v) * 10) / 10); }
+  function hmPct(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + hmAbs(v) + '%'; }
+  function heatMode() { var m = TVS.S && TVS.S.re ? TVS.S.re.heat : null; return m === 'pps' ? 'pps' : 'score'; }
+  function heatRows() {
+    return RE_COMPLEXES.map(function (c) {
+      var v = c.value || {};
+      var area = parseFloat(String(c.area).replace(/[^0-9.]/g, '')) || 0;
+      var pps = area ? Math.round(c.price * 10000 / area) : 0;
+      var gapS = hmMinus(v.gap);
+      var gm = gapS.match(/\(([\d,]+)만\/㎡\)/);
+      if (gm) pps = parseInt(gm[1].replace(/,/g, ''), 10);
+      var gp = gapS.match(/([+-]?[\d.]+)%/);
+      var gapPct = gp ? parseFloat(gp[1]) : 0;
+      var upS = hmMinus(v.upside);
+      var up = upS.match(/([+-]?[\d.]+)%/);
+      var upPct = up ? parseFloat(up[1]) : 0;
+      var hiS = hmMinus(c.high);
+      var hiIsHigh = hiS.indexOf('신고가') >= 0;
+      var hm = hiS.match(/-?[\d.]+/);
+      var hiPct = hiIsHigh ? 0 : (hm ? parseFloat(hm[0]) : 0);
+      return {
+        c: c, v: v, id: c.id, name: RE_HEAT_SHORT[c.id] || c.name,
+        score: Number(v.score) || 0, pps: pps, gapPct: gapPct, upPct: upPct,
+        hiPct: hiPct, hiIsHigh: hiIsHigh, pos: RE_HEAT_POS[c.id] || null
+      };
+    }).filter(function (r) { return !!r.pos; });
+  }
+  function heatStep(r, mode) {
+    if (mode === 'pps') return r.pps >= 3000 ? 4 : r.pps >= 2500 ? 3 : r.pps >= 2000 ? 2 : r.pps >= 1700 ? 1 : 0;
+    return r.score >= 70 ? 4 : r.score >= 60 ? 3 : r.score >= 45 ? 2 : r.score >= 30 ? 1 : 0;
+  }
+  function heatTileSub(r, mode) {
+    if (mode === 'pps') return r.hiIsHigh ? '▲ 신고가' : '▼ ' + hmAbs(r.hiPct) + '%';
+    return '여력 ' + (r.upPct >= 0 ? '+' : '−') + hmAbs(r.upPct) + '%';
+  }
+  function heatTileLabel(r, mode) {
+    if (mode === 'pps') return r.c.name + ' 전용㎡당 ' + hmComma(r.pps) + '만 원 · ' + (r.hiIsHigh ? '신고가' : '전고점 대비 ' + hmPct(r.hiPct));
+    return r.c.name + ' 저평가 점수 ' + r.score + '점 · ' + r.v.badge + ' · 상승여력 ' + hmPct(r.upPct);
+  }
+  function heatInnerHtml() {
+    var mode = heatMode();
+    var rows = heatRows();
+    if (!rows.length) return '';
+    var byScore = rows.slice().sort(function (a, b) { return b.score - a.score; });
+    var byPps = rows.slice().sort(function (a, b) { return b.pps - a.pps; });
+    var byHi = rows.slice().sort(function (a, b) { return a.hiPct - b.hiPct; });
+    var pMax = byPps[0], pMin = byPps[byPps.length - 1];
+    var sMax = byScore[0], sMin = byScore[byScore.length - 1];
+    var hMax = byHi[0];
+    var ratio = pMin.pps ? (pMax.pps / pMin.pps) : 0;
+    var pick = TVS.S.re.pick;
+    var title = mode === 'pps'
+      ? '같은 수도권인데 ㎡당 값 <em>' + ratio.toFixed(1) + '배</em> 차이'
+      : '같은 수도권인데 저평가 점수 <em>' + (sMax.score - sMin.score) + '점</em> 차이';
+    var sub = mode === 'pps'
+      ? '추적 단지 ' + rows.length + '곳 · 전용면적 ㎡당 시세 ' + hmComma(pMin.pps) + '~' + hmComma(pMax.pps) + '만 원 · ▼는 전고점 대비 %'
+      : '추적 단지 ' + rows.length + '곳 · 저평가 점수 0~100(높을수록 ㎡당 싸고 전고점 조정이 큼) · 여력은 추가 상승 여력';
+    var tiles = rows.map(function (r) {
+      var k = heatStep(r, mode);
+      var val = mode === 'pps' ? hmComma(r.pps) : String(r.score);
+      var lab = heatTileLabel(r, mode);
+      return '<button type="button" class="hmTile k' + k + (pick === r.id ? ' on' : '') + '" data-hm="' + r.id + '" style="grid-column:' + r.pos[0] + ';grid-row:' + r.pos[1] + '" title="' + esc(lab) + '" aria-label="' + esc(lab) + '">' +
+        '<span class="hn">' + esc(r.name) + '</span><b class="hv">' + val + '</b><span class="hs">' + esc(heatTileSub(r, mode)) + '</span></button>';
+    }).join('');
+    var leg = mode === 'pps'
+      ? [['k0', '1,700만 미만'], ['k1', '1,700~1,999만'], ['k2', '2,000~2,499만'], ['k3', '2,500~2,999만'], ['k4', '3,000만 이상']]
+      : [['k0', '29 이하 · 과열'], ['k1', '30~44 · 고평가'], ['k2', '45~59 · 적정'], ['k3', '60~69 · 저평가'], ['k4', '70~100 · 적극 검토']];
+    var legHtml = leg.map(function (x) { return '<div class="hlegI"><i class="' + x[0] + '"></i><span>' + x[1] + '</span></div>'; }).join('');
+    var sum = mode === 'pps'
+      ? '<div class="hsumI"><span>최고 ㎡당</span><b>' + esc(pMax.c.name) + '</b><i>' + hmComma(pMax.pps) + '만/㎡ · 비교군 ' + hmPct(pMax.gapPct) + '</i></div>' +
+        '<div class="hsumI"><span>최저 ㎡당</span><b>' + esc(pMin.c.name) + '</b><i>' + hmComma(pMin.pps) + '만/㎡ · 비교군 ' + hmPct(pMin.gapPct) + '</i></div>' +
+        '<div class="hsumI"><span>전고점 최대 조정</span><b>' + esc(hMax.c.name) + '</b><i>' + (hMax.hiIsHigh ? '신고가' : hmPct(hMax.hiPct)) + ' · ' + hMax.c.price + '억</i></div>'
+      : '<div class="hsumI"><span>최고 저평가</span><b>' + esc(sMax.c.name) + '</b><i>' + sMax.score + '점 · 상승여력 ' + hmPct(sMax.upPct) + '</i></div>' +
+        '<div class="hsumI"><span>최저 점수 · ' + esc(sMin.v.badge) + '</span><b>' + esc(sMin.c.name) + '</b><i>' + sMin.score + '점 · 비교군 ' + hmPct(sMin.gapPct) + '</i></div>' +
+        '<div class="hsumI"><span>전고점 최대 조정</span><b>' + esc(hMax.c.name) + '</b><i>' + (hMax.hiIsHigh ? '신고가' : hmPct(hMax.hiPct)) + ' · ' + hMax.c.price + '억</i></div>';
+    return '<div class="heatHead"><div class="heatTt">' +
+        '<div class="heatKick">🗺️ 지역 히트맵 · 바둑판 지도</div>' +
+        '<div class="heatTitle">' + title + '</div>' +
+        '<div class="heatSub">' + esc(sub) + '</div>' +
+      '</div>' +
+      '<div class="heatToggle" role="tablist" aria-label="히트맵 보기">' +
+        '<button type="button" data-hm-mode="score" class="' + (mode === 'score' ? 'on' : '') + '" aria-selected="' + (mode === 'score') + '">저평가 점수</button>' +
+        '<button type="button" data-hm-mode="pps" class="' + (mode === 'pps' ? 'on' : '') + '" aria-selected="' + (mode === 'pps') + '">㎡당 시세</button>' +
+      '</div></div>' +
+      '<div class="heatGrid">' + tiles + '</div>' +
+      '<div class="heatFoot">' +
+        '<div class="hleg"><div class="hlegT">' + (mode === 'pps' ? '전용㎡당 가격 <i>만원/㎡</i>' : '저평가 점수 <i>0~100</i>') + '</div>' + legHtml + '</div>' +
+        '<div class="hsum">' + sum + '</div>' +
+      '</div>' +
+      '<div class="hnote">자료: 투니 오피스 부동산 본부 · 국토부 실거래(계약 2026.09~12) · ' + rows.length + '개 단지 주력 평형 기준 · ㎡당 시세 = 매매가 ÷ 전용면적 · 저평가 점수는 비교군 10개 단지 ㎡당 평균(2,613만/㎡) 대비 갭과 전고점 조정을 반영 · 위치는 단순화한 바둑판 지도입니다.</div>';
+  }
+  function hmDetailHtml() {
+    var pick = TVS.S.re.pick, r = null;
+    heatRows().forEach(function (x) { if (x.id === pick) r = x; });
+    if (!r) return '<div class="hmdEmpty">타일을 누르면 그 단지의 저평가 진단이 여기에 열립니다.</div>';
+    var v = r.v, c = r.c;
+    return '<div class="hmdTop"><div class="hmdNm">' + esc(c.name) + '<span>' + esc(c.dong) + ' · ' + esc(c.area) + ' · ' + c.price + '억</span></div>' +
+      '<span class="vbadge ' + vTone(v.badge) + '">저평가 ' + r.score + ' · ' + esc(v.badge) + '</span></div>' +
+      '<div class="hmdCells">' +
+        '<div><i>전용㎡당</i><b>' + hmComma(r.pps) + '만/㎡</b></div>' +
+        '<div><i>비교군 대비</i><b>' + hmPct(r.gapPct) + '</b></div>' +
+        '<div><i>전고점 대비</i><b>' + (r.hiIsHigh ? '신고가 (0%)' : hmPct(r.hiPct)) + '</b></div>' +
+        '<div><i>매수 판단</i><b>' + esc(v.buy) + '</b></div>' +
+      '</div>' +
+      '<div class="hmdLine"><b>' + esc(v.upside) + '</b> · ' + esc(v.line) + '</div>' +
+      '<div class="hmdMore">↓ 아래 4단계 진단(시세 · 실질손익 · 타이밍 · 매도/보유)도 이 단지로 바뀌었습니다.</div>';
+  }
+  function refreshHeatSel() {
+    var card = $('heatCard'); if (!card) return;
+    var pick = TVS.S.re.pick;
+    card.querySelectorAll('[data-hm]').forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-hm') === pick); });
+    var d = $('hmDetail'); if (d) d.innerHTML = hmDetailHtml();
+  }
+  function reheatAll() {
+    var card = $('heatCard'); if (!card) return;
+    card.innerHTML = heatInnerHtml();
+    bindHeat();
+    refreshHeatSel();
+  }
+  function bindHeat() {
+    var card = $('heatCard'); if (!card) return;
+    card.querySelectorAll('[data-hm-mode]').forEach(function (b) {
+      b.onclick = function () {
+        var m = b.getAttribute('data-hm-mode');
+        if (heatMode() === m) return;
+        TVS.setRe({ heat: m });
+        reheatAll();
+      };
+    });
+    card.querySelectorAll('[data-hm]').forEach(function (el) {
+      el.onclick = function () {
+        var c = TVS.complexById(el.getAttribute('data-hm'));
+        if (!c) return;
+        TVS.setRe({ pick: c.id, region: 'all' });
+        shBody.querySelectorAll('[data-region]').forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-region') === 'all'); });
+        var ra = RE_REGIONS.filter(function (r) { return r.id === 'all'; })[0];
+        var noteEl = $('regionNote'); if (noteEl && ra) noteEl.textContent = ra.note;
+        if ($('cxList')) $('cxList').innerHTML = cxListHtml(TVS.reList(), c);
+        if ($('cxDetail')) $('cxDetail').innerHTML = cxDetailHtml(c);
+        bindCx();
+        refreshHeatSel();
+        var d = $('hmDetail');
+        if (d && d.scrollIntoView) { try { d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { } }
+      };
     });
   }
   function valueTopHtml() {
@@ -8296,6 +8537,7 @@ var TVE = window.TVE || {};
         $('cxList').innerHTML = cxListHtml(list, p2);
         $('cxDetail').innerHTML = p2 ? cxDetailHtml(p2) : '<div class="empty">단지가 없습니다</div>';
         bindCx();
+        refreshHeatSel();
       };
     });
     bindCx();
@@ -8310,6 +8552,7 @@ var TVE = window.TVE || {};
         shBody.querySelectorAll('[data-cx]').forEach(function (x) { x.classList.remove('on'); });
         el.classList.add('on');
         $('cxDetail').innerHTML = cxDetailHtml(c);
+        refreshHeatSel();
       };
     });
   }

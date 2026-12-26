@@ -24,7 +24,7 @@ var TVS = (function () {
       history: [],
       etf: { tier: 'mid', principal: 30000, target: 150, plan: null, planApproved: null },
       plans: { stock: null, etf: null, re: null, bond: null, cmdty: null },
-      re: { region: 'all', pick: null },
+      re: { region: 'all', pick: null, heat: 'score' },
       stock: { memo: '' },
       ceoMemo: [],
       sim: simSeed(),
@@ -43,6 +43,8 @@ var TVS = (function () {
   if (!S.etf) S.etf = seed().etf;
   if (!S.plans) S.plans = { stock: null, etf: (S.etf && S.etf.plan) || null, re: null, bond: null, cmdty: null };
   if (!S.re) S.re = seed().re;
+  /* 🗺️ 지역 히트맵 보기 전환값 — 없으면 기본 '저평가 점수' */
+  if (S.re.heat !== 'pps' && S.re.heat !== 'score') S.re.heat = 'score';
   if (!S.history) S.history = [];
   /* 4번째 데스크(채권·외환) 추가 전에 저장된 상태에도 자리를 만든다 */
   if (!S.approvals.bond) S.approvals.bond = { date: null, status: 'pending', memo: '', plan: null };
