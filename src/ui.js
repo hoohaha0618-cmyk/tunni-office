@@ -642,10 +642,11 @@
     if (mode === 'pps') return r.c.name + ' 전용㎡당 ' + hmComma(r.pps) + '만 원 · ' + (r.hiIsHigh ? '신고가' : '전고점 대비 ' + hmPct(r.hiPct));
     return r.c.name + ' 저평가 점수 ' + r.score + '점 · ' + r.v.badge + ' · 상승여력 ' + hmPct(r.upPct);
   }
-  function heatInnerHtml() {
+  /* 히트맵 한 벌의 값 — HTML 카드와 PNG가 이 모델 하나를 같이 읽는다 */
+  function heatModel() {
     var mode = heatMode();
     var rows = heatRows();
-    if (!rows.length) return '';
+    if (!rows.length) return null;
     var byScore = rows.slice().sort(function (a, b) { return b.score - a.score; });
     var byPps = rows.slice().sort(function (a, b) { return b.pps - a.pps; });
     var byHi = rows.slice().sort(function (a, b) { return a.hiPct - b.hiPct; });
@@ -663,36 +664,292 @@
     var tiles = rows.map(function (r) {
       var k = heatStep(r, mode);
       var val = mode === 'pps' ? hmComma(r.pps) : String(r.score);
-      var lab = heatTileLabel(r, mode);
-      return '<button type="button" class="hmTile k' + k + (pick === r.id ? ' on' : '') + '" data-hm="' + r.id + '" style="grid-column:' + r.pos[0] + ';grid-row:' + r.pos[1] + '" title="' + esc(lab) + '" aria-label="' + esc(lab) + '">' +
-        '<span class="hn">' + esc(r.name) + '</span><b class="hv">' + val + '</b><span class="hs">' + esc(heatTileSub(r, mode)) + '</span></button>';
-    }).join('');
+      return { id: r.id, name: r.name, k: k, val: val, sub: heatTileSub(r, mode), pos: r.pos, on: pick === r.id, label: heatTileLabel(r, mode) };
+    });
     var leg = mode === 'pps'
       ? [['k0', '1,700만 미만'], ['k1', '1,700~1,999만'], ['k2', '2,000~2,499만'], ['k3', '2,500~2,999만'], ['k4', '3,000만 이상']]
       : [['k0', '29 이하 · 과열'], ['k1', '30~44 · 고평가'], ['k2', '45~59 · 적정'], ['k3', '60~69 · 저평가'], ['k4', '70~100 · 적극 검토']];
-    var legHtml = leg.map(function (x) { return '<div class="hlegI"><i class="' + x[0] + '"></i><span>' + x[1] + '</span></div>'; }).join('');
     var sum = mode === 'pps'
-      ? '<div class="hsumI"><span>최고 ㎡당</span><b>' + esc(pMax.c.name) + '</b><i>' + hmComma(pMax.pps) + '만/㎡ · 비교군 ' + hmPct(pMax.gapPct) + '</i></div>' +
-        '<div class="hsumI"><span>최저 ㎡당</span><b>' + esc(pMin.c.name) + '</b><i>' + hmComma(pMin.pps) + '만/㎡ · 비교군 ' + hmPct(pMin.gapPct) + '</i></div>' +
-        '<div class="hsumI"><span>전고점 최대 조정</span><b>' + esc(hMax.c.name) + '</b><i>' + (hMax.hiIsHigh ? '신고가' : hmPct(hMax.hiPct)) + ' · ' + hMax.c.price + '억</i></div>'
-      : '<div class="hsumI"><span>최고 저평가</span><b>' + esc(sMax.c.name) + '</b><i>' + sMax.score + '점 · 상승여력 ' + hmPct(sMax.upPct) + '</i></div>' +
-        '<div class="hsumI"><span>최저 점수 · ' + esc(sMin.v.badge) + '</span><b>' + esc(sMin.c.name) + '</b><i>' + sMin.score + '점 · 비교군 ' + hmPct(sMin.gapPct) + '</i></div>' +
-        '<div class="hsumI"><span>전고점 최대 조정</span><b>' + esc(hMax.c.name) + '</b><i>' + (hMax.hiIsHigh ? '신고가' : hmPct(hMax.hiPct)) + ' · ' + hMax.c.price + '억</i></div>';
+      ? [{ label: '최고 ㎡당', name: pMax.c.name, sub: hmComma(pMax.pps) + '만/㎡ · 비교군 ' + hmPct(pMax.gapPct) },
+         { label: '최저 ㎡당', name: pMin.c.name, sub: hmComma(pMin.pps) + '만/㎡ · 비교군 ' + hmPct(pMin.gapPct) },
+         { label: '전고점 최대 조정', name: hMax.c.name, sub: (hMax.hiIsHigh ? '신고가' : hmPct(hMax.hiPct)) + ' · ' + hMax.c.price + '억' }]
+      : [{ label: '최고 저평가', name: sMax.c.name, sub: sMax.score + '점 · 상승여력 ' + hmPct(sMax.upPct) },
+         { label: '최저 점수 · ' + sMin.v.badge, name: sMin.c.name, sub: sMin.score + '점 · 비교군 ' + hmPct(sMin.gapPct) },
+         { label: '전고점 최대 조정', name: hMax.c.name, sub: (hMax.hiIsHigh ? '신고가' : hmPct(hMax.hiPct)) + ' · ' + hMax.c.price + '억' }];
+    var note = '자료: 투니 오피스 부동산 본부 · 국토부 실거래(계약 2026.09~12) · ' + rows.length + '개 단지 주력 평형 기준 · ㎡당 시세 = 매매가 ÷ 전용면적 · 저평가 점수는 비교군 10개 단지 ㎡당 평균(2,613만/㎡) 대비 갭과 전고점 조정을 반영 · 위치는 단순화한 바둑판 지도입니다.';
+    return {
+      mode: mode, rows: rows, title: title, sub: sub, tiles: tiles, leg: leg, sum: sum, note: note,
+      legTitle: mode === 'pps' ? '전용㎡당 가격' : '저평가 점수', legUnit: mode === 'pps' ? '만원/㎡' : '0~100'
+    };
+  }
+  function heatInnerHtml() {
+    var M = heatModel();
+    if (!M) return '';
+    var tiles = M.tiles.map(function (t) {
+      return '<button type="button" class="hmTile k' + t.k + (t.on ? ' on' : '') + '" data-hm="' + t.id + '" style="grid-column:' + t.pos[0] + ';grid-row:' + t.pos[1] + '" title="' + esc(t.label) + '" aria-label="' + esc(t.label) + '">' +
+        '<span class="hn">' + esc(t.name) + '</span><b class="hv">' + t.val + '</b><span class="hs">' + esc(t.sub) + '</span></button>';
+    }).join('');
+    var legHtml = M.leg.map(function (x) { return '<div class="hlegI"><i class="' + x[0] + '"></i><span>' + esc(x[1]) + '</span></div>'; }).join('');
+    var sum = M.sum.map(function (x) { return '<div class="hsumI"><span>' + esc(x.label) + '</span><b>' + esc(x.name) + '</b><i>' + esc(x.sub) + '</i></div>'; }).join('');
     return '<div class="heatHead"><div class="heatTt">' +
         '<div class="heatKick">🗺️ 지역 히트맵 · 바둑판 지도</div>' +
-        '<div class="heatTitle">' + title + '</div>' +
-        '<div class="heatSub">' + esc(sub) + '</div>' +
+        '<div class="heatTitle">' + M.title + '</div>' +
+        '<div class="heatSub">' + esc(M.sub) + '</div>' +
       '</div>' +
-      '<div class="heatToggle" role="tablist" aria-label="히트맵 보기">' +
-        '<button type="button" data-hm-mode="score" class="' + (mode === 'score' ? 'on' : '') + '" aria-selected="' + (mode === 'score') + '">저평가 점수</button>' +
-        '<button type="button" data-hm-mode="pps" class="' + (mode === 'pps' ? 'on' : '') + '" aria-selected="' + (mode === 'pps') + '">㎡당 시세</button>' +
+      '<div class="heatTools">' +
+        '<div class="heatToggle" role="tablist" aria-label="히트맵 보기">' +
+          '<button type="button" data-hm-mode="score" class="' + (M.mode === 'score' ? 'on' : '') + '" aria-selected="' + (M.mode === 'score') + '">저평가 점수</button>' +
+          '<button type="button" data-hm-mode="pps" class="' + (M.mode === 'pps' ? 'on' : '') + '" aria-selected="' + (M.mode === 'pps') + '">㎡당 시세</button>' +
+        '</div>' +
+        '<button type="button" class="heatSave" data-hm-save="1" aria-label="히트맵 이미지 저장 (PNG)"><span class="pi">🖼️</span>이미지 저장 (PNG)</button>' +
       '</div></div>' +
       '<div class="heatGrid">' + tiles + '</div>' +
       '<div class="heatFoot">' +
-        '<div class="hleg"><div class="hlegT">' + (mode === 'pps' ? '전용㎡당 가격 <i>만원/㎡</i>' : '저평가 점수 <i>0~100</i>') + '</div>' + legHtml + '</div>' +
+        '<div class="hleg"><div class="hlegT">' + esc(M.legTitle) + ' <i>' + esc(M.legUnit) + '</i></div>' + legHtml + '</div>' +
         '<div class="hsum">' + sum + '</div>' +
       '</div>' +
-      '<div class="hnote">자료: 투니 오피스 부동산 본부 · 국토부 실거래(계약 2026.09~12) · ' + rows.length + '개 단지 주력 평형 기준 · ㎡당 시세 = 매매가 ÷ 전용면적 · 저평가 점수는 비교군 10개 단지 ㎡당 평균(2,613만/㎡) 대비 갭과 전고점 조정을 반영 · 위치는 단순화한 바둑판 지도입니다.</div>';
+      '<div class="hnote">' + esc(M.note) + '</div>';
+  }
+  /* ---------- 🖼️ 히트맵 이미지 저장 (PNG · Canvas 2D · 2× 해상도) ----------
+     · 외부 라이브러리(html2canvas 등) 없음 · 이미지·외부 글꼴을 읽지 않아 캔버스 오염(CORS taint) 없음
+     · 지금 보고 있는 보기(저평가 점수 / ㎡당 시세)를 그대로 그린다 — 색·글자색·이름·숫자·아래 줄·범례·요약·출처 모두 heatModel()에서 */
+  var HEAT_COL = {
+    k0: { bg: '#DDE8EA', fg: '#183541' }, k1: { bg: '#AFC8D0', fg: '#12303C' },
+    k2: { bg: '#6A99A3', fg: '#0B2530' }, k3: { bg: '#36626F', fg: '#F4FAFC' },
+    k4: { bg: '#162D3B', fg: '#F4FAFC' }
+  };
+  var HEAT_PNG_FONT = '"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  function hmFont(w, sz) { return w + ' ' + sz + 'px ' + HEAT_PNG_FONT; }
+  function hmRR(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function hmFitFont(c, text, w, sz, maxW, minSz) {
+    var s = sz;
+    while (s > minSz) {
+      c.font = hmFont(w, s);
+      if (c.measureText(String(text)).width <= maxW) break;
+      s -= 0.5;
+    }
+    return s;
+  }
+  function hmWrapLines(c, text, maxW) {
+    var words = String(text || '').split(/\s+/).filter(Boolean);
+    var lines = [], line = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (line && c.measureText(test).width > maxW) { lines.push(line); line = words[i]; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+  function hmTitleSegs(html) {
+    var m = String(html || '').match(/^([\s\S]*?)<em>([\s\S]*?)<\/em>([\s\S]*)$/);
+    if (!m) return [{ t: String(html || '').replace(/<[^>]*>/g, '') }];
+    return [{ t: m[1] }, { t: m[2], em: true }, { t: m[3] }];
+  }
+  function heatPngPlan(mc, W) {
+    var M = heatModel(); if (!M) return null;
+    var MG = 20, P = 24, cardW = W - MG * 2, cx = MG + P, cw = cardW - P * 2;
+    var y = MG + P, pl = { M: M, W: W, MG: MG, P: P, cardW: cardW, cx: cx, cw: cw };
+    pl.kickY = y + 11; y += 22;
+    pl.titleY = y + 23; y += 36;
+    mc.font = hmFont(500, 13);
+    pl.subLines = hmWrapLines(mc, M.sub, cw);
+    pl.subY0 = y + 13; y += 4 + pl.subLines.length * 18;
+    pl.gridW = 660; pl.gap = 8; pl.colW = (pl.gridW - pl.gap * 4) / 5; pl.rowH = 86;
+    pl.gx = MG + (cardW - pl.gridW) / 2;
+    pl.gridTop = y + 14; y = pl.gridTop + pl.rowH * 4 + pl.gap * 3;
+    pl.footTop = y + 24;
+    pl.footH = 14 + M.leg.length * 17;
+    y = pl.footTop + pl.footH;
+    pl.dividerY = y + 16;
+    mc.font = hmFont(500, 10.5);
+    pl.noteLines = hmWrapLines(mc, M.note, cw);
+    pl.noteTop = pl.dividerY + 12;
+    var noteBottom = pl.noteTop + pl.noteLines.length * 16;
+    pl.markY = noteBottom + 22;
+    pl.cardBottom = pl.markY + 16;
+    pl.H = Math.ceil(pl.cardBottom + MG);
+    return pl;
+  }
+  function heatPngDraw(c, pl) {
+    var M = pl.M, W = pl.W, MG = pl.MG, cardW = pl.cardW, cx = pl.cx, cw = pl.cw, H = pl.H;
+    var i, x0, y0, cy, tx, mx;
+    /* 바탕 — 옅은 초록 회색 그라디언트 위에 흰 카드 */
+    var bg = c.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#F7FAF7'); bg.addColorStop(1, '#E8EFEA');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    c.save();
+    c.shadowColor = 'rgba(24,40,50,.16)'; c.shadowBlur = 18; c.shadowOffsetY = 6;
+    c.fillStyle = '#FFFFFF'; hmRR(c, MG, MG, cardW, pl.cardBottom - MG, 20); c.fill();
+    c.restore();
+    c.strokeStyle = 'rgba(28,36,32,.10)'; c.lineWidth = 1;
+    hmRR(c, MG + 0.5, MG + 0.5, cardW - 1, pl.cardBottom - MG - 1, 20); c.stroke();
+
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+    /* 머리 — 킥커 · 제목(강조 숫자는 주황) · 부제 */
+    c.font = hmFont(700, 11.5); c.fillStyle = '#3E6B8A';
+    c.fillText('🗺️ 지역 히트맵 · 바둑판 지도', cx, pl.kickY);
+    c.font = hmFont(800, 27);
+    tx = cx;
+    var segs = hmTitleSegs(M.title);
+    for (i = 0; i < segs.length; i++) {
+      c.fillStyle = segs[i].em ? '#C2553C' : '#16232B';
+      c.fillText(segs[i].t, tx, pl.titleY);
+      tx += c.measureText(segs[i].t).width;
+    }
+    /* 보기 전환 — 지금 보고 있는 보기를 알약으로 표시(누를 수 있는 버튼이 아닌 표시) */
+    var opts = [['score', '저평가 점수'], ['pps', '㎡당 시세']];
+    c.font = hmFont(700, 11.5);
+    var segW = [], tw = 0;
+    for (i = 0; i < opts.length; i++) { segW.push(c.measureText(opts[i][1]).width + 24); tw += segW[i]; }
+    var pillW = tw + 8 + 2, pillH = 28, pillX = cx + cw - pillW, pillY = MG + 22;
+    hmRR(c, pillX, pillY, pillW, pillH, 14); c.fillStyle = '#EEF3F6'; c.fill();
+    c.strokeStyle = 'rgba(21,45,57,.10)'; c.lineWidth = 1; hmRR(c, pillX + 0.5, pillY + 0.5, pillW - 1, pillH - 1, 13.5); c.stroke();
+    var px = pillX + 3;
+    for (i = 0; i < opts.length; i++) {
+      var onOpt = opts[i][0] === M.mode;
+      if (onOpt) { hmRR(c, px, pillY + 3, segW[i], 22, 11); c.fillStyle = '#162D3B'; c.fill(); }
+      c.fillStyle = onOpt ? '#F2F8FA' : '#54666F';
+      c.textAlign = 'center';
+      c.fillText(opts[i][1], px + segW[i] / 2, pillY + 18.5);
+      px += segW[i] + 2;
+    }
+    c.textAlign = 'left';
+    c.font = hmFont(500, 13); c.fillStyle = '#5B6B73';
+    for (i = 0; i < pl.subLines.length; i++) c.fillText(pl.subLines[i], cx, pl.subY0 + i * 18);
+
+    /* 12개 타일 — 5열×4행 바둑판 · 색·글자색·이름·숫자·아래 줄 모두 화면과 같은 값 */
+    c.textAlign = 'center';
+    for (i = 0; i < M.tiles.length; i++) {
+      var t = M.tiles[i], col = HEAT_COL['k' + t.k];
+      x0 = pl.gx + (t.pos[0] - 1) * (pl.colW + pl.gap);
+      y0 = pl.gridTop + (t.pos[1] - 1) * (pl.rowH + pl.gap);
+      if (t.on) {
+        hmRR(c, x0 - 4, y0 - 4, pl.colW + 8, pl.rowH + 8, 15.5);
+        c.strokeStyle = 'rgba(240,180,92,.35)'; c.lineWidth = 3.5; c.stroke();
+      }
+      hmRR(c, x0, y0, pl.colW, pl.rowH, 12); c.fillStyle = col.bg; c.fill();
+      if (t.on) {
+        hmRR(c, x0 - 1.25, y0 - 1.25, pl.colW + 2.5, pl.rowH + 2.5, 13.25);
+        c.strokeStyle = '#F0B45C'; c.lineWidth = 2.5; c.stroke();
+        c.beginPath(); c.arc(x0 + pl.colW - 12, y0 + 12, 3, 0, Math.PI * 2); c.fillStyle = '#F0B45C'; c.fill();
+      }
+      mx = x0 + pl.colW / 2; cy = y0 + pl.rowH / 2;
+      c.fillStyle = col.fg;
+      c.font = hmFont(600, hmFitFont(c, t.name, 600, 14, pl.colW - 12, 9.5));
+      c.globalAlpha = 0.92; c.fillText(t.name, mx, cy - 25); c.globalAlpha = 1;
+      c.font = hmFont(800, hmFitFont(c, t.val, 800, 32, pl.colW - 10, 17));
+      c.fillText(t.val, mx, cy + 7);
+      c.font = hmFont(600, hmFitFont(c, t.sub, 600, 12, pl.colW - 10, 8.5));
+      c.globalAlpha = 0.86; c.fillText(t.sub, mx, cy + 28); c.globalAlpha = 1;
+    }
+    c.textAlign = 'left';
+
+    /* 아래 — 왼쪽 5단계 범례 · 오른쪽 3줄 요약 */
+    c.font = hmFont(700, 11); c.fillStyle = '#2A3D47';
+    c.fillText(M.legTitle, cx, pl.footTop + 11);
+    var ltW = c.measureText(M.legTitle).width;
+    c.font = hmFont(500, 10.5); c.fillStyle = '#7C8C94';
+    c.fillText(M.legUnit, cx + ltW + 4, pl.footTop + 11);
+    for (i = 0; i < M.leg.length; i++) {
+      var ly = pl.footTop + 18 + i * 17;
+      hmRR(c, cx, ly, 12, 12, 3); c.fillStyle = HEAT_COL[M.leg[i][0]].bg; c.fill();
+      c.font = hmFont(600, 11); c.fillStyle = '#3E525C';
+      c.fillText(M.leg[i][1], cx + 18, ly + 10);
+    }
+    var sx = cx + 178, sw = cw - 178, sg = 12, scw = (sw - sg * 2) / 3;
+    for (i = 0; i < M.sum.length; i++) {
+      var it = M.sum[i], kx = sx + i * (scw + sg);
+      c.font = hmFont(700, hmFitFont(c, it.label, 700, 11, scw, 8.5)); c.fillStyle = '#C2553C';
+      c.fillText(it.label, kx, pl.footTop + 11);
+      c.font = hmFont(700, hmFitFont(c, it.name, 700, 14, scw, 9.5)); c.fillStyle = '#16232B';
+      c.fillText(it.name, kx, pl.footTop + 31);
+      c.font = hmFont(500, hmFitFont(c, it.sub, 500, 11, scw, 8.5)); c.fillStyle = '#5B6B73';
+      c.fillText(it.sub, kx, pl.footTop + 48);
+    }
+
+    /* 출처 주석 + 오른쪽 끝 워터마크 */
+    c.strokeStyle = 'rgba(28,36,32,.10)'; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(cx, pl.dividerY + 0.5); c.lineTo(cx + cw, pl.dividerY + 0.5); c.stroke();
+    c.font = hmFont(500, 10.5); c.fillStyle = '#8A989F';
+    for (i = 0; i < pl.noteLines.length; i++) c.fillText(pl.noteLines[i], cx, pl.noteTop + 11 + i * 16);
+    var rx = cx + cw, wm2 = '로켓 오피스', wm1 = 'Made by ';
+    c.textAlign = 'right';
+    c.font = hmFont(700, 11); var w2 = c.measureText(wm2).width;
+    c.fillStyle = 'rgba(22,45,59,.52)'; c.fillText(wm2, rx, pl.markY);
+    c.font = hmFont(500, 11); c.fillStyle = 'rgba(22,45,59,.36)'; c.fillText(wm1, rx - w2, pl.markY);
+    c.textAlign = 'left';
+  }
+  function heatPngFilename(mode) { return mode === 'pps' ? 'tunni-office-heatmap-sqm.png' : 'tunni-office-heatmap-score.png'; }
+  function heatBuildPng() {
+    var W = 780, S = 2;
+    var probe = document.createElement('canvas').getContext('2d');
+    var pl = heatPngPlan(probe, W);
+    if (!pl) return null;
+    var cv = document.createElement('canvas');
+    cv.width = Math.round(W * S); cv.height = Math.round(pl.H * S);
+    var c = cv.getContext('2d');
+    c.setTransform(S, 0, 0, S, 0, 0);
+    heatPngDraw(c, pl);
+    return { canvas: cv, filename: heatPngFilename(pl.M.mode) };
+  }
+  /* Pretendard 웹폰트가 실제로 로드된 뒤에 그린다 — document.fonts.ready + 'loaded' 확인(최대 2.5초 기다린다) */
+  function heatFontReady() {
+    return new Promise(function (resolve) {
+      var done = false, fin = function (v) { if (!done) { done = true; resolve(v); } };
+      setTimeout(function () { fin(false); }, 2500);
+      try {
+        if (document.fonts && document.fonts.load) {
+          var sample = '같은 수도권인데 저평가 점수 0123456789 만원/㎡';
+          var specs = ['500 13px Pretendard', '600 13px Pretendard', '700 13px Pretendard', '800 27px Pretendard'];
+          Promise.all(specs.map(function (f) { return document.fonts.load(f, sample); })).then(function () {
+            return document.fonts.ready;
+          }).then(function () {
+            var ok = false;
+            try { ok = !!document.fonts.check('800 27px Pretendard', sample); } catch (e) { ok = false; }
+            fin(ok);
+          }, function () { fin(false); });
+        } else fin(false);
+      } catch (e) { fin(false); }
+    });
+  }
+  function heatSavePng() {
+    heatFontReady().then(function () { heatSavePngNow(); });
+  }
+  function heatSavePngNow() {
+    var out;
+    try { out = heatBuildPng(); }
+    catch (e) { toast('이미지를 만들지 못했어요 · 다시 한 번 눌러 주세요', '⚠️'); return; }
+    if (!out) { toast('히트맵이 없어 이미지를 만들지 못했어요', '⚠️'); return; }
+    var cv = out.canvas, name = out.filename;
+    function done(url, revoke) {
+      try {
+        var a = document.createElement('a');
+        a.href = url; a.download = name; a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () {
+          if (a.parentNode) a.parentNode.removeChild(a);
+          if (revoke && window.URL && window.URL.revokeObjectURL) { try { window.URL.revokeObjectURL(url); } catch (e) { } }
+        }, 1500);
+        toast('히트맵 PNG 저장 — ' + name + ' (' + cv.width + '×' + cv.height + ')', '🖼️');
+      } catch (e) { toast('저장이 막혔어요 · 다시 한 번 눌러 주세요', '🖼️'); }
+    }
+    if (cv.toBlob) {
+      cv.toBlob(function (blob) {
+        if (blob && window.URL && window.URL.createObjectURL) done(window.URL.createObjectURL(blob), true);
+        else done(cv.toDataURL('image/png'), false);
+      }, 'image/png');
+    } else done(cv.toDataURL('image/png'), false);
   }
   function hmDetailHtml() {
     var pick = TVS.S.re.pick, r = null;
@@ -731,6 +988,9 @@
         TVS.setRe({ heat: m });
         reheatAll();
       };
+    });
+    card.querySelectorAll('[data-hm-save]').forEach(function (b) {
+      b.onclick = function () { sfx('tick'); heatSavePng(); };
     });
     card.querySelectorAll('[data-hm]').forEach(function (el) {
       el.onclick = function () {
@@ -1739,6 +1999,6 @@
   window.TUIO = {
     openRoom: openRoom, openStaff: openStaff, openCEO: openCEO, close: close,
     openStock: openStock, openETF: openETF, openRE: openRE, openBond: openBond, openCommodity: openCommodity, openAtrium: openAtrium,
-    openLounge: openLounge, openSim: openSim
+    openLounge: openLounge, openSim: openSim, heatSavePng: heatSavePng, heatBuildPng: heatBuildPng, heatFontReady: heatFontReady
   };
 })();
