@@ -262,7 +262,7 @@
           '<div class="am' + (f.up ? '' : ' down') + '">' + f.amt + '</div></div>' +
           '<div style="font-size:9px;color:#7C8B85;margin:-3px 0 7px 105px">' + esc(f.msg) + '</div>';
       }).join('') +
-      '<div class="miniH">🔎 주도 종목 · 현재가<span class="sp"></span><span class="x">국내 12/24 종가(15:30) · 미국 12/24 조기폐장 마감 · 12/25 성탄절·12/26~27 주말 휴장 · 12/25 도쿄 닛케이 60,245.04 −0.61% · 12/27 오전 비트코인 66,610,000원 −0.96%</span></div>' +
+      '<div class="miniH">🔎 주도 종목 · 현재가<span class="sp"></span><span class="x">국내 12/24 종가(15:30) · 미국 12/24 조기폐장 마감 · 12/25 성탄절·12/26~27 주말 휴장 · 12/25 도쿄 닛케이 60,245.04 −0.61% · 12/27 오후 비트코인 66,753,000원 +0.27%</span></div>' +
       '<table class="stkTable"><tr><th>종목</th><th>시장</th><th>현재가</th><th>등락</th></tr>' +
       md.stocks.map(function (s) {
         return '<tr><td><b>' + s.name + '</b><br><span class="cd">' + s.code + ' · ' + s.tag + '</span></td>' +
@@ -1281,7 +1281,7 @@
       '<ul>' + c.report.insights.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<div class="actionBox">🎯 <b>오늘의 액션</b> · ' + esc(c.report.action) + '</div>' +
       '<div class="riskBox"><b>⚠️ 리스크</b><br>' + c.report.risks.map(esc).join('<br>') + '</div></div>' +
-      '<div class="miniH">🧷 원자재 상품 — 국내 상장<span class="sp"></span><span class="x">국내 12/24 종가(15:30) · 미국 12/24 조기폐장 마감 · 12/25 성탄절·12/26~27 주말 휴장 · 12/25 도쿄 닛케이 60,245.04 −0.61% · 12/27 오전 비트코인 66,610,000원 −0.96%</span></div>' +
+      '<div class="miniH">🧷 원자재 상품 — 국내 상장<span class="sp"></span><span class="x">국내 12/24 종가(15:30) · 미국 12/24 조기폐장 마감 · 12/25 성탄절·12/26~27 주말 휴장 · 12/25 도쿄 닛케이 60,245.04 −0.61% · 12/27 오후 비트코인 66,753,000원 +0.27%</span></div>' +
       '<table class="stkTable"><tr><th>상품</th><th>시장</th><th>가격</th><th>비고</th></tr>' +
       c.products.map(function (p) {
         return '<tr><td><b>' + esc(p.name) + '</b></td><td><span class="tag">' + esc(p.mkt) + '</span></td>' +
