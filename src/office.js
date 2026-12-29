@@ -855,7 +855,7 @@ var TVE = window.TVE || {};
 
     /* ===== 📈 주식 본부 — TRADING DESK ===== */
     rug(2.0, 19.9, 7.2, 2.9, 'rgba(86,112,140,.26)', 'rgba(180,140,80,.35)');
-    boardY(5.9, 9.95, 17.78, 2.35, 4.35, 'KOSDAQ · NASDAQ LIVE', '12/29 장전 · 뉴욕 12/28 다우 −0.11%·S&P500 −0.16%·나스닥 −0.38%·SOX +0.84% · NXT 삼성전자 178,700 0.00%·SK하이닉스 1,155,000 +1.85% · 야간선물 787.25 +1.10%', '#8FE9C0', true);
+    boardY(5.9, 9.95, 17.78, 2.35, 4.35, 'KOSDAQ · NASDAQ LIVE', '12/29 장 마감 · 코스피 5,238.44 +1.93%·코스닥 761.80 +3.27%·삼성전자 181,100 +1.34%·SK하이닉스 1,157,000 +2.03% · 2차전지 +11.15%·삼성SDI +11.9% · 뉴욕 12/28 마감 다우 −0.11%·S&P500 −0.16%·나스닥 −0.38%·SOX +0.84%', '#8FE9C0', true);
     warTable(2.2, 20.4, 6.6, [3.4, 5.5, 7.6]);
     prop(2.0, 18.45, function () {
       var s = cam.s;
@@ -942,7 +942,7 @@ var TVE = window.TVE || {};
 
     /* ===== 🏦 채권·외환 데스크 ===== */
     rug(25.3, 10.4, 6.6, 3.0, 'rgba(88,102,148,.24)', 'rgba(180,140,80,.30)');
-    boardY(25.5, 32.5, 7.92, 2.35, 4.35, 'BOND CURVE · FX LIVE', '미10Y 5.03% · 국고10Y 3.63% · 원·달러 1,338.8 · 원·엔 822.28', '#B9C6FF', false);
+    boardY(25.5, 32.5, 7.92, 2.35, 4.35, 'BOND CURVE · FX LIVE', '미10Y 5.06% · 국고10Y 3.70% · 원·달러 1,330.3 · 원·엔 822.25', '#B9C6FF', false);
     warTable(25.6, 11.0, 5.8, [26.6, 28.4, 30.2]);
     prop(32.0, 16.2, function () {
       rect3(31.6, 15.4, 0.9, 1.6, 0, 1.1, MAT.deskTop, MAT.deskRight, MAT.deskFront, 'rgba(200,162,74,.3)');
@@ -1326,10 +1326,10 @@ var TVE = window.TVE || {};
     /* 대형 지수 보드 — 북벽 (대표실 뒤 / ETF 뒤) */
     wallBoardY(1.6, 8.2, 0.06, 3.5, 5.55, 'KOSPI · KOSDAQ LIVE',
       tickerRows(['KOSPI', 'KOSDAQ', 'USD/KRW'],
-        [['KOSPI', '5,139.09', '−2.05%', false], ['KOSDAQ', '737.70', '+0.06%', true], ['USD/KRW', '1,338.8', '+0.22%', true]]));
+        [['KOSPI', '5,238.44', '+1.93%', true], ['KOSDAQ', '761.80', '+3.27%', true], ['USD/KRW', '1,330.3', '−0.41%', false]]));
     wallBoardY(26.8, 32.6, 0.06, 3.5, 5.55, 'NASDAQ · S&P · DOW',
       tickerRows(['NASDAQ', 'S&P500', 'DOW'],
-        [['NASDAQ', '25,187.15', '+0.63%', true], ['S&P500', '7,430.93', '+0.71%', true], ['DOW', '50,539.15', '+0.86%', true]]));
+        [['NASDAQ', '25,090.63', '−0.38%', false], ['S&P500', '7,418.97', '−0.16%', false], ['DOW', '50,481.92', '−0.11%', false]]));
     /* CNN 공포·탐욕 게이지 (서쪽 벽) — data.js 의 fearGreed 값을 그대로 읽는다 */
     var fg = (typeof TVS !== 'undefined' && TVS.fearGreed) ? TVS.fearGreed() : {
       score: 50, shown: 50, label: 'Neutral', ratingKo: '중립', previousClose: null,
