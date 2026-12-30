@@ -262,7 +262,7 @@
           '<div class="am' + (f.up ? '' : ' down') + '">' + f.amt + '</div></div>' +
           '<div style="font-size:9px;color:#7C8B85;margin:-3px 0 7px 105px">' + esc(f.msg) + '</div>';
       }).join('') +
-      '<div class="miniH">🔎 주도 종목 · 현재가<span class="sp"></span><span class="x">국내 12/29 종가(15:30) · 미국 12/28 마감 · 도쿄 12/29 닛케이 60,755.81 +1.35% · 12/29 16:05 비트코인 65,675,000원 −0.59% · 삼성전자 181,100 +1.34%·SK하이닉스 1,157,000 +2.03% · 코스피 5,238.44 +1.93%·코스닥 761.80 +3.27%</span></div>' +
+      '<div class="miniH">🔎 주도 종목 · 현재가<span class="sp"></span><span class="x">국내 12/30 종가(15:30) · 미국 12/29 마감 · 도쿄 12/30 대납 닛케이 61,060.46 +0.50% · 12/30 16:13 비트코인 65,470,000원 +0.95% · 삼성전자 176,100 −2.76%·SK하이닉스 1,124,000 −2.85% · 코스피 5,177.80 −1.16%·코스닥 779.11 +2.27%</span></div>' +
       '<table class="stkTable"><tr><th>종목</th><th>시장</th><th>현재가</th><th>등락</th></tr>' +
       md.stocks.map(function (s) {
         return '<tr><td><b>' + s.name + '</b><br><span class="cd">' + s.code + ' · ' + s.tag + '</span></td>' +
@@ -1255,7 +1255,7 @@
           '<td>' + esc(r.high) + '</td><td class="' + (r.cheap ? 'up' : 'down') + '">' + esc(r.now) + '</td>' +
           '<td class="down">' + esc(r.from) + '</td><td class="' + (String(r.year).charAt(0) === '−' || String(r.year).charAt(0) === '-' ? 'down' : 'up') + '">' + esc(r.year) + '</td></tr>';
       }).join('') + '</table>' +
-      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 고점 대비 낙폭이 크다는 것과 지금이 바닥이라는 것은 다릅니다. 금·은은 금리와 달러(미 10년 5.06%, 실질 2.85%, 달러인덱스 106.46)가, 구리는 LME 재고(351,200t·12,000달러, 12/29 재개)와 중국 재고 흐름이, 유가는 공급(호르무즈 유조선 2척 피격·이란 “제재 해제 없이는 협상 않는다”·미 SPR 2억 5,570만 배럴 사상 최저·2027 공급 과잉 전망)이 방향을 정합니다.</div>' +
+      '<div class="riskBox" style="margin-top:8px"><b>읽는 법</b> — 고점 대비 낙폭이 크다는 것과 지금이 바닥이라는 것은 다릅니다. 금·은은 금리와 달러(미 10년 5.07%, 실질 2.85%, 달러인덱스 106.78)가, 구리는 LME 재고(350,750t·11,995달러 12/29 공식)와 중국 재고·양산항 프리미엄 흐름이, 유가는 공급(API 원유 재고 +850.8만 배럴 급증·이란 “제재 해제 없이는 협상 않는다”·미 SPR 2억 5,570만 배럴 사상 최저·2027 공급 과잉 전망)이 방향을 정합니다.</div>' +
       '<div class="cmdDrv">' + c.drivers.map(function (d) {
         return '<div class="pat"><div class="en">' + d.emoji + ' ' + esc(d.k) + '<br><b>' + esc(d.v) + '</b></div>' +
           '<div class="ko">' + esc(d.d) + '</div></div>';
@@ -1281,7 +1281,7 @@
       '<ul>' + c.report.insights.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<div class="actionBox">🎯 <b>오늘의 액션</b> · ' + esc(c.report.action) + '</div>' +
       '<div class="riskBox"><b>⚠️ 리스크</b><br>' + c.report.risks.map(esc).join('<br>') + '</div></div>' +
-      '<div class="miniH">🧷 원자재 상품 — 국내 상장<span class="sp"></span><span class="x">국내 12/29 종가(15:30) · 미국 12/28 마감 · 도쿄 12/29 닛케이 60,755.81 +1.35% · 12/29 16:05 비트코인 65,675,000원 −0.59% · 삼성전자 181,100 +1.34%·SK하이닉스 1,157,000 +2.03% · 코스피 5,238.44 +1.93%·코스닥 761.80 +3.27%</span></div>' +
+      '<div class="miniH">🧷 원자재 상품 — 국내 상장<span class="sp"></span><span class="x">국내 12/30 종가(15:30) · 미국 12/29 마감 · 도쿄 12/30 대납 닛케이 61,060.46 +0.50% · 12/30 16:13 비트코인 65,470,000원 +0.95% · 삼성전자 176,100 −2.76%·SK하이닉스 1,124,000 −2.85% · 코스피 5,177.80 −1.16%·코스닥 779.11 +2.27%</span></div>' +
       '<table class="stkTable"><tr><th>상품</th><th>시장</th><th>가격</th><th>비고</th></tr>' +
       c.products.map(function (p) {
         return '<tr><td><b>' + esc(p.name) + '</b></td><td><span class="tag">' + esc(p.mkt) + '</span></td>' +
